@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ContextType xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" xmi:id="_uPGjACe6EfGSU6N4fTly2w" confirmationNeeded="false" name="Default">
+  <contextParameter xmi:id="__f0c4Ce6EfGSU6N4fTly2w" comment="" name="projet_path" prompt="projet_path?" promptNeeded="false" repositoryContextId="built-in" type="id_Directory" value="C:/Users/HP/Desktop/Projet eventzilla/"/>
+</talendfile:ContextType>
