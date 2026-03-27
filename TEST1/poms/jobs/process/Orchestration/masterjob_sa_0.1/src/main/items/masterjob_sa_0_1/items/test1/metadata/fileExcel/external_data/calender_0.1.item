@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMetadata="http://www.talend.org/metadata/connection/2010" xmlns:orgomg.cwm.resource.record="http:///orgomg/cwm/resource/record.ecore">
+  <TalendMetadata:FileExcelConnection xmi:id="_mbSn0AhSEfGVZJZPG2z2Ag" name="calender" id="_mbCJIAhSEfGVZJZPG2z2Ag" dataPackage="_mbSn0QhSEfGVZJZPG2z2Ag" Server="Localhost 127.0.0.1" FilePath="C:/Users/HP/Desktop/projet_eventzilla/external_data2/eventzella_advanced_raw_data_20260209_183100.xlsx" Encoding="UTF-8" UseHeader="true" HeaderValue="1" FirstLineCaption="true" SheetName="4_Calendar_Availability_Raw" firstColumn="1" thousandSeparator="','" decimalSeparator="'.'" selectAllSheets="true" sheetList="4_Calendar_Availability_Raw:w&#xA;">
+    <sheetColumns>A</sheetColumns>
+    <sheetColumns>B</sheetColumns>
+    <sheetColumns>C</sheetColumns>
+    <sheetColumns>D</sheetColumns>
+    <sheetColumns>E</sheetColumns>
+    <sheetColumns>F</sheetColumns>
+    <sheetColumns>G</sheetColumns>
+    <sheetColumns>H</sheetColumns>
+    <sheetColumns>I</sheetColumns>
+    <sheetColumns>J</sheetColumns>
+  </TalendMetadata:FileExcelConnection>
+  <orgomg.cwm.resource.record:RecordFile xmi:id="_mbSn0QhSEfGVZJZPG2z2Ag" name="default" dataManager="_mbSn0AhSEfGVZJZPG2z2Ag">
+    <ownedElement xsi:type="TalendMetadata:MetadataTable" xmi:id="_mbSn0ghSEfGVZJZPG2z2Ag" id="_f3vbQAhSEfGVZJZPG2z2Ag" label="metadata">
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_mbUdAAhSEfGVZJZPG2z2Ag" label="slot_id" length="20" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_mbUdAQhSEfGVZJZPG2z2Ag" label="provider_id" length="10" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_mbUdAghSEfGVZJZPG2z2Ag" label="date" length="28" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_mbUdAwhSEfGVZJZPG2z2Ag" label="time_start" length="5" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_mbUdBAhSEfGVZJZPG2z2Ag" label="time_end" length="5" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_mbUdBQhSEfGVZJZPG2z2Ag" label="capacity" length="1" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_mbUdBghSEfGVZJZPG2z2Ag" label="status" length="9" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_mbUdBwhSEfGVZJZPG2z2Ag" label="booked_count" length="1" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_mbUdCAhSEfGVZJZPG2z2Ag" label="service_type" length="7" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_mbUdCQhSEfGVZJZPG2z2Ag" label="price" length="17" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+    </ownedElement>
+  </orgomg.cwm.resource.record:RecordFile>
+</xmi:XMI>

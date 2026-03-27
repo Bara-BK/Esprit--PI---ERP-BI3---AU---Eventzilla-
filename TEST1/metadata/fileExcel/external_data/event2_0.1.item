@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMetadata="http://www.talend.org/metadata/connection/2010" xmlns:orgomg.cwm.resource.record="http:///orgomg/cwm/resource/record.ecore">
+  <TalendMetadata:FileExcelConnection xmi:id="_giKvsAj_EfG6FKVIFuamZQ" name="event2" dataPackage="_giKvsQj_EfG6FKVIFuamZQ" Server="Localhost 127.0.0.1" FilePath="C:/Users/HP/Desktop/projet_eventzilla/external_data2/EventZella_Raw_Data_For_KPIs_20260210_214121.xlsx" Encoding="UTF-8" UseHeader="true" HeaderValue="1" FirstLineCaption="true" SheetName="7_Remplissage_Cal_Raw" firstColumn="1" thousandSeparator="','" decimalSeparator="'.'" sheetList="7_Remplissage_Cal_Raw:w&#xA;">
+    <sheetColumns>A</sheetColumns>
+    <sheetColumns>B</sheetColumns>
+    <sheetColumns>C</sheetColumns>
+    <sheetColumns>D</sheetColumns>
+    <sheetColumns>E</sheetColumns>
+  </TalendMetadata:FileExcelConnection>
+  <orgomg.cwm.resource.record:RecordFile xmi:id="_giKvsQj_EfG6FKVIFuamZQ" name="default" dataManager="_giKvsAj_EfG6FKVIFuamZQ">
+    <ownedElement xsi:type="TalendMetadata:MetadataTable" xmi:id="_giKvsgj_EfG6FKVIFuamZQ" id="_V16oYAj_EfG6FKVIFuamZQ" label="metadata">
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_giKvswj_EfG6FKVIFuamZQ" label="Event_ID" length="23" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_giKvtAj_EfG6FKVIFuamZQ" label="Evenement" length="83" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_giKvtQj_EfG6FKVIFuamZQ" label="Date_Snapshot" length="10" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+    </ownedElement>
+  </orgomg.cwm.resource.record:RecordFile>
+</xmi:XMI>

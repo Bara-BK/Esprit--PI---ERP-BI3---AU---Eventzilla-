@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMetadata="http://www.talend.org/metadata/connection/2010" xmlns:orgomg.cwm.resource.record="http:///orgomg/cwm/resource/record.ecore">
+  <TalendMetadata:FileExcelConnection xmi:id="_QaZFwAj9EfG6FKVIFuamZQ" name="transaction" id="_QaIAAAj9EfG6FKVIFuamZQ" dataPackage="_QaZFwQj9EfG6FKVIFuamZQ" Server="Localhost 127.0.0.1" FilePath="C:/Users/HP/Desktop/projet_eventzilla/external_data2/EventZella_Raw_Data_For_KPIs_20260210_214121.xlsx" Encoding="UTF-8" UseHeader="true" HeaderValue="1" FirstLineCaption="true" SheetName="1_Delai_Reponse_Raw" firstColumn="1" thousandSeparator="','" decimalSeparator="'.'" sheetList="3_LTV_Transactions_Raw:w&#xA;">
+    <sheetColumns>A</sheetColumns>
+    <sheetColumns>B</sheetColumns>
+    <sheetColumns>C</sheetColumns>
+    <sheetColumns>D</sheetColumns>
+    <sheetColumns>E</sheetColumns>
+    <sheetColumns>F</sheetColumns>
+  </TalendMetadata:FileExcelConnection>
+  <orgomg.cwm.resource.record:RecordFile xmi:id="_QaZFwQj9EfG6FKVIFuamZQ" name="default" dataManager="_QaZFwAj9EfG6FKVIFuamZQ">
+    <ownedElement xsi:type="TalendMetadata:MetadataTable" xmi:id="_QaZFwgj9EfG6FKVIFuamZQ" id="_K3hTEAj9EfG6FKVIFuamZQ" label="metadata">
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_QaZFwwj9EfG6FKVIFuamZQ" label="Transaction_ID" length="13" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_QaZFxAj9EfG6FKVIFuamZQ" label="User_ID" length="32" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_QaZFxQj9EfG6FKVIFuamZQ" label="Date_Transaction" length="26" talendType="id_Date" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_QaZFxgj9EfG6FKVIFuamZQ" label="Montant" length="17" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+    </ownedElement>
+  </orgomg.cwm.resource.record:RecordFile>
+</xmi:XMI>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMetadata="http://www.talend.org/metadata/connection/2010" xmlns:orgomg.cwm.resource.record="http:///orgomg/cwm/resource/record.ecore">
+  <TalendMetadata:FileExcelConnection xmi:id="_2_16ERSZEfGeK6SQj43Mlw" name="reviews" id="_2_16EBSZEfGeK6SQj43Mlw" dataPackage="_2_16EhSZEfGeK6SQj43Mlw" Server="Localhost 127.0.0.1" FilePath="C:/Users/HP/Desktop/projet_eventzilla/external_data2/EventZella_KPIs_Specifiques_20260210_214122.xlsx" Encoding="UTF-8" UseHeader="true" HeaderValue="1" FirstLineCaption="true" SheetName="KPI3_Satisfaction" firstColumn="1" thousandSeparator="','" decimalSeparator="'.'" sheetList="KPI3_Satisfaction:w&#xA;">
+    <sheetColumns>A</sheetColumns>
+    <sheetColumns>B</sheetColumns>
+    <sheetColumns>C</sheetColumns>
+    <sheetColumns>D</sheetColumns>
+  </TalendMetadata:FileExcelConnection>
+  <orgomg.cwm.resource.record:RecordFile xmi:id="_2_16EhSZEfGeK6SQj43Mlw" name="default" dataManager="_2_16ERSZEfGeK6SQj43Mlw">
+    <ownedElement xsi:type="TalendMetadata:MetadataTable" xmi:id="_2_16ExSZEfGeK6SQj43Mlw" id="_zvnfcBSZEfGeK6SQj43Mlw" label="metadata">
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2_16FBSZEfGeK6SQj43Mlw" label="concurrent" length="26" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2_16FRSZEfGeK6SQj43Mlw" label="score_satisfaction_client" length="1" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2_16FhSZEfGeK6SQj43Mlw" label="commentaire" length="326" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2_16FxSZEfGeK6SQj43Mlw" label="client" length="32" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+    </ownedElement>
+  </orgomg.cwm.resource.record:RecordFile>
+</xmi:XMI>

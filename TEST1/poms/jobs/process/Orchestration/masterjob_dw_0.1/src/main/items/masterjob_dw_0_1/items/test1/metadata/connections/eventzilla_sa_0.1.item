@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMetadata="http://www.talend.org/metadata/connection/2010" xmlns:orgomg.cwm.resource.relational="http:///orgomg/cwm/resource/relational.ecore">
+  <TalendMetadata:DatabaseConnection xmi:id="_RVchsP0pEfCPW9rnDL76Sw" name="eventzilla_sa" id="_GTU4EP0pEfCPW9rnDL76Sw" label="eventzilla_sa" dataPackage="_3WCWwCcUEfGCRubIDXq0-w" DatabaseType="PostgreSQL" DriverClass="org.postgresql.Driver" URL="jdbc:postgresql://host.docker.internal:5432/sa_eventzilla?" dbVersionString="V9_X" Port="5432" Username="postgres" Password="enc:system.encryption.key.v1:45vA5PjicZJZoNPcskbOBWnwGIHg+0QGURmVuhL21TS4Lzwx" ServerName="host.docker.internal" DatasourceName="" FileFieldName="" SID="sa_eventzilla" SqlSynthax="" StringQuote="" NullChar="" DbmsId="postgres_id" ProductId="POSTGRESQL" AdditionalParams="" StandardSQL="true" SQLMode="false" UiSchema="">
+    <taggedValue xmi:id="_RVchsf0pEfCPW9rnDL76Sw" tag="Is Conn Need Reload" value="true"/>
+    <taggedValue xmi:id="_RXmd0P0pEfCPW9rnDL76Sw" tag="package filter" value=""/>
+    <taggedValue xmi:id="_RXuZoP0pEfCPW9rnDL76Sw" tag="Status" value=""/>
+    <taggedValue xmi:id="_RXuZof0pEfCPW9rnDL76Sw" tag="Version" value="0.1"/>
+    <taggedValue xmi:id="_RXuZov0pEfCPW9rnDL76Sw" tag="Purpose" value=""/>
+    <taggedValue xmi:id="_RXuZo_0pEfCPW9rnDL76Sw" tag="Description" value=""/>
+    <taggedValue xmi:id="_RXuZpP0pEfCPW9rnDL76Sw" tag="Author" value=""/>
+    <taggedValue xmi:id="_RXuZpf0pEfCPW9rnDL76Sw" tag="otherParameter"/>
+    <taggedValue xmi:id="_RYsC8P0pEfCPW9rnDL76Sw" tag="DB ProductName" value="PostgreSQL"/>
+    <taggedValue xmi:id="_RYsC8f0pEfCPW9rnDL76Sw" tag="DB ProductVersion" value="18.1"/>
+    <taggedValue xmi:id="_RYsC8v0pEfCPW9rnDL76Sw" tag="DB IdentifierQuoteString" value="&quot;"/>
+    <parameters xmi:id="_RVchsv0pEfCPW9rnDL76Sw" key="CONN_PARA_KEY_USERNAME" value="postgres"/>
+    <parameters xmi:id="_fRKgMAkSEfGa2fPxikEhlQ" key="CONN_PARA_KEY_MAPRDB_TABLE_NS_MAPPING" value=""/>
+  </TalendMetadata:DatabaseConnection>
+  <orgomg.cwm.resource.relational:Catalog xmi:id="_3WCWwCcUEfGCRubIDXq0-w" name="sa_eventzilla" dataManager="_RVchsP0pEfCPW9rnDL76Sw">
+    <ownedElement xsi:type="orgomg.cwm.resource.relational:Schema" xmi:id="_3WCWwScUEfGCRubIDXq0-w" name="information_schema"/>
+    <ownedElement xsi:type="orgomg.cwm.resource.relational:Schema" xmi:id="_3WCWwicUEfGCRubIDXq0-w" name="pg_catalog"/>
+    <ownedElement xsi:type="orgomg.cwm.resource.relational:Schema" xmi:id="_3WCWwycUEfGCRubIDXq0-w" name="public"/>
+  </orgomg.cwm.resource.relational:Catalog>
+</xmi:XMI>
