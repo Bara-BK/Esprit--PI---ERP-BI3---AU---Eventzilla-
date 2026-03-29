@@ -44,7 +44,7 @@
     <elementParameter field="TEXT" name="PROPERTIES_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:GtaSqKp1jRwlo8NFedMBzrvlWn8M4ANZtBPUPh2I" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS_IMPLICIT_CONTEXT" value="enc:system.encryption.key.v1:cVzQUw/rl9e1DBD0WS0nsyBHxN3uFRVAl+K98Ric" show="false"/>
     <elementParameter field="FILE" name="DBFILE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="DBTABLE_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="QUERY_CONDITION_IMPLICIT_CONTEXT" value="&quot;&quot;" show="false"/>
@@ -79,7 +79,7 @@
     <elementParameter field="TEXT" name="PROPERTIES" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;" show="false"/>
     <elementParameter field="TEXT" name="USER" value="&quot;&quot;" show="false"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:rZRiajSlAqtWm1oEtA8Kf0CWqVvJo8LmoFW50p42" show="false"/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:bfZUigCSLX4wlUJXhUdmjiEz+3Ih8WLE+sZ7FNv/" show="false"/>
     <elementParameter field="FILE" name="DBFILE" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_STATS" value="&quot;&quot;" show="false"/>
     <elementParameter field="DBTABLE" name="TABLE_LOGS" value="&quot;&quot;" show="false"/>
@@ -121,7 +121,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;sa_eventzilla&quot;"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
     <elementParameter field="TEXT" name="USER" value="&quot;postgres&quot;"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:QnZgywY38rNWxkWSV/uAw9ZTEdtymAAYnSCSwVW2dvItsx1a8Rg="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:6D7xAvcO9GGsTVj+zXoxwm01Gc3F/Iy2SO0s9DNF3q0+NhBu5fI="/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;sa_reservations&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -279,13 +279,12 @@
       <column comment="" key="false" length="-1" name="isbooked" nullable="true" pattern="" precision="-1" sourceType="" type="id_Integer" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="isavailable" nullable="true" pattern="" precision="-1" sourceType="" type="id_Integer" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="count" nullable="true" pattern="" precision="-1" sourceType="" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="final_price" nullable="true" pattern="" precision="-1" sourceType="" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="ticket_price" nullable="true" pattern="" precision="-1" sourceType="" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="is_annulee" nullable="true" pattern="" precision="-1" sourceType="" type="id_Integer" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="is_acceptee" nullable="true" pattern="" precision="-1" sourceType="" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="delai_reponse" nullable="true" pattern="" precision="-1" sourceType="" type="id_Integer" originalLength="-1" usefulColumn="true"/>
     </metadata>
     <nodeData xsi:type="TalendMapper:MapperData">
-      <uiProperties/>
+      <uiProperties shellMaximized="true"/>
       <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
       <outputTables sizeState="INTERMEDIATE" name="out4">
         <mapperTableEntries name="date_id" expression="row8.date_id " type="id_Integer" nullable="true"/>
@@ -295,11 +294,10 @@
         <mapperTableEntries name="bookedcount" expression="out3.booked_count != null &amp;&amp; !out3.booked_count.trim().isEmpty() &#xD;&#xA;? Integer.parseInt(out3.booked_count.trim()) &#xD;&#xA;: 0 " type="id_Integer" nullable="true"/>
         <mapperTableEntries name="isbooked" expression="out3.status != null &amp;&amp; out3.status.equalsIgnoreCase(&quot;booked&quot;) ? 1 : 0 " type="id_Integer" nullable="true"/>
         <mapperTableEntries name="isavailable" expression="out3.status != null &amp;&amp; out3.status.equalsIgnoreCase(&quot;available&quot;) ? 1 : 0 " type="id_Integer" nullable="true"/>
-        <mapperTableEntries name="count" expression="row14.reservations == null || row14.reservations &lt; 0 ? 0 : row14.reservations " type="id_Integer" nullable="true"/>
-        <mapperTableEntries name="final_price" expression="out1.final_price " type="id_BigDecimal" nullable="true"/>
+        <mapperTableEntries name="count" expression="out3.count != null &amp;&amp; !out3.count.trim().isEmpty() &#xD;&#xA;? Integer.parseInt(out3.count.trim()) &#xD;&#xA;: 0 " type="id_Integer" nullable="true"/>
+        <mapperTableEntries name="ticket_price" expression="out1.final_price " type="id_BigDecimal" nullable="true"/>
         <mapperTableEntries name="is_annulee" expression="out1.status != null &amp;&amp; out1.status.equalsIgnoreCase(&quot;cancelled&quot;) ? 1 : 0 " type="id_Integer" nullable="true"/>
         <mapperTableEntries name="is_acceptee" expression="out1.status != null &amp;&amp; out1.status.equalsIgnoreCase(&quot;confirmed&quot;) ? 1 : 0 " type="id_Integer" nullable="true"/>
-        <mapperTableEntries name="delai_reponse" type="id_Integer" nullable="true"/>
       </outputTables>
       <inputTables sizeState="INTERMEDIATE" name="out1" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
         <mapperTableEntries name="id_reservation" type="id_Integer"/>
@@ -335,11 +333,12 @@
         <mapperTableEntries name="beneficiaire_id" type="id_Integer"/>
         <mapperTableEntries name="beneficiare_bk" expression="row7.id_beneficiary  " type="id_String" nullable="true" operator="="/>
       </inputTables>
-      <inputTables sizeState="INTERMEDIATE" name="out3" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
+      <inputTables sizeState="INTERMEDIATE" name="out3" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE" innerJoin="true">
         <mapperTableEntries name="provider_id" expression="row10.prestataire_bk " type="id_String" nullable="true" operator="="/>
         <mapperTableEntries name="booked_count" type="id_String" nullable="true"/>
         <mapperTableEntries name="status" type="id_String" nullable="true"/>
         <mapperTableEntries name="date" type="id_String" nullable="true"/>
+        <mapperTableEntries name="count" type="id_String" nullable="true"/>
       </inputTables>
       <inputTables sizeState="INTERMEDIATE" name="row14" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
         <mapperTableEntries name="id" type="id_Integer"/>
@@ -362,7 +361,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;sa_eventzilla&quot;"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
     <elementParameter field="TEXT" name="USER" value="&quot;postgres&quot;"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:fw3ydEmTbKt3wIGaipmIkfK+weKAm2EYTIK3nQ5iZKzjbhXdRR0="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:INiAcqfqXvdRuhTQpwa9g7Qtc8QXQdyvXkXOVrWdNmCz59dz3KM="/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;sa_services&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -492,7 +491,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;sa_eventzilla&quot;"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
     <elementParameter field="TEXT" name="USER" value="&quot;postgres&quot;"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:UghhiGKyKkE+TA4SiHoRy78lAfyMG6908yzApcd/T3G7f+NBCco="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:ww3i+Fgaijvex0znRM7Cjtkc0xqPJ8BR6GN047ckypDXg4J1SSg="/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;sa_events&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -565,7 +564,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;dw_eventzilla&quot;"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
     <elementParameter field="TEXT" name="USER" value="&quot;postgres&quot;"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:RXXvJAN3hn0bapXy92sqv0hpjdP7DskUmX35MPNjpeOUTlUszC8="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:t+WvCuSbGcKbdcH9bvGgm8i/AGML+k7QktZcLzuN4K6hi9eUJ+E="/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;dim_date&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -608,7 +607,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;dw_eventzilla&quot;"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
     <elementParameter field="TEXT" name="USER" value="&quot;postgres&quot;"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:mVaGUjNIZmvBsRhQoRzswUOlT9mGbWtsRlx8766e+mQlNDFxyA8="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:AC/xqoOUKTiQj5t1EWQgh+25JLGKLtDzJKOU5+1AP+8XGks0BzE="/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;dim_evenement&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -651,7 +650,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;dw_eventzilla&quot;"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
     <elementParameter field="TEXT" name="USER" value="&quot;postgres&quot;"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:MCt4pniFtUHbhar0eE17GH9yrZgVrdZQ4+PpADotex4b8hb4PCw="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:P1yV+fdMTGIZWj97+pih2QocKaS/f9YyFEPCr4Aft06b5B7rfbE="/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;dim_prestataire&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -694,7 +693,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;dw_eventzilla&quot;"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
     <elementParameter field="TEXT" name="USER" value="&quot;postgres&quot;"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:+rBVxpE4VE5flpXRHQag7ZCrtn7i5SIk6mSIeyGo9fQVvLTI3+Y="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:eWM9YWkU4bAfIc0vcomVoqx+TLVqmMu8MBiOBjnvJCBs4goj31E="/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;dim_beneficiaire&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -737,13 +736,13 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;sa_eventzilla&quot;"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
     <elementParameter field="TEXT" name="USER" value="&quot;postgres&quot;"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:9v7xRAhyZQXqHpP+RcPMPiLeenJ8U0GbkfAOzjinNxist0NFqDE="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:jNVG1iH1VmEaSfUwqxBi7Yg3Wd/wx1O1CxzXhA2C15Mk3aqBC/g="/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;sa_prestataire_calendar&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:QUERYSTORE_TYPE" value="BUILT_IN"/>
     <elementParameter field="GUESS_SCHEMA" name="GUESS_SCHEMA" value="&quot;&quot;"/>
-    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;SELECT &#xD;&#xA;    provider_id, &#xD;&#xA;    booked_count, &#xD;&#xA;    status,&#xD;&#xA;    date &#xD;&#xA;FROM sa_prestataire_calendar&quot;"/>
+    <elementParameter field="MEMO_SQL" name="QUERY" value="&quot;SELECT &#xD;&#xA;    provider_id, &#xD;&#xA;    booked_count, &#xD;&#xA;    status,&#xD;&#xA;    date,&#xD;&#xA;    capacity&#xD;&#xA;FROM sa_prestataire_calendar&quot;"/>
     <elementParameter field="LABEL" name="NOTE" value="This option only applies when deploying and running in the Talend Runtime"/>
     <elementParameter field="CHECK" name="SPECIFY_DATASOURCE_ALIAS" value="false"/>
     <elementParameter field="TEXT" name="DATASOURCE_ALIAS" value="&quot;&quot;" show="false"/>
@@ -763,6 +762,8 @@
       <elementValue elementRef="TRIM" value="false"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="date"/>
       <elementValue elementRef="TRIM" value="false"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="capacity"/>
+      <elementValue elementRef="TRIM" value="false"/>
     </elementParameter>
     <elementParameter field="TEXT" name="LABEL" value="eventzilla_sa"/>
     <elementParameter field="TEXT" name="CONNECTION_FORMAT" value="row"/>
@@ -771,6 +772,7 @@
       <column comment="" key="false" length="255" name="booked_count" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="255" name="status" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="255" name="date" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="255" name="capacity" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
   <node componentName="tFilterRow" componentVersion="0.102" offsetLabelX="0" offsetLabelY="0" posX="256" posY="320">
@@ -798,18 +800,21 @@
       <column comment="" key="false" length="255" name="booked_count" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="255" name="status" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="255" name="date" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="255" name="capacity" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
     <metadata connector="FILTER" name="FILTER">
       <column comment="" key="false" length="500" name="provider_id" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="255" name="booked_count" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="255" name="status" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="255" name="date" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="255" name="capacity" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
     <metadata connector="REJECT" name="REJECT">
       <column comment="" key="false" length="500" name="provider_id" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="255" name="booked_count" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="255" name="status" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="255" name="date" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="255" name="capacity" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
   </node>
@@ -832,21 +837,24 @@
       <column comment="" key="false" length="255" name="booked_count" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="255" name="status" nullable="true" pattern="" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="255" name="date" nullable="true" pattern="&quot;dd-MM-yyyy&quot;" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="count" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
     <nodeData xsi:type="TalendMapper:MapperData">
-      <uiProperties/>
+      <uiProperties shellMaximized="true"/>
       <varTables sizeState="INTERMEDIATE" name="Var" minimized="true"/>
       <outputTables sizeState="INTERMEDIATE" name="out3">
         <mapperTableEntries name="provider_id" expression="row6.provider_id " type="id_String" nullable="true"/>
         <mapperTableEntries name="booked_count" expression="row6.booked_count.replaceAll(&quot;[^0-9]&quot;, &quot;&quot;) " type="id_String" nullable="true"/>
         <mapperTableEntries name="status" expression="(&quot;booked&quot;.equalsIgnoreCase(row6.status.trim()) || &quot;available&quot;.equalsIgnoreCase(row6.status.trim())) ? row6.status.trim() : null " type="id_String" nullable="true"/>
         <mapperTableEntries name="date" expression="row6.date " type="id_String" nullable="true"/>
+        <mapperTableEntries name="count" expression="row6.capacity.replaceAll(&quot;[^0-9]&quot;, &quot;&quot;) " type="id_String" nullable="true"/>
       </outputTables>
       <inputTables sizeState="INTERMEDIATE" name="row6" matchingMode="UNIQUE_MATCH" lookupMode="LOAD_ONCE">
         <mapperTableEntries name="provider_id" type="id_String" nullable="true"/>
         <mapperTableEntries name="booked_count" type="id_String" nullable="true"/>
         <mapperTableEntries name="status" type="id_String" nullable="true"/>
         <mapperTableEntries name="date" type="id_String" nullable="true"/>
+        <mapperTableEntries name="capacity" type="id_String" nullable="true"/>
       </inputTables>
     </nodeData>
   </node>
@@ -863,7 +871,7 @@
     <elementParameter field="TEXT" name="TYPE" value="POSTGRESQL" show="false"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
     <elementParameter field="TEXT" name="USER" value="&quot;postgres&quot;"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:muGUvF/ztIyf+AFVMnWn5MlH8iTvrvQR7TJI0kyoZWzXS4BqXI4="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:Fg7K/YXYvR+FNP228GyFKmbegs4EX/3t6+XxfiV2BFiIGxBEiMg="/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;fact_reservation&quot;"/>
     <elementParameter field="CLOSED_LIST" name="TABLE_ACTION" value="NONE"/>
     <elementParameter field="CLOSED_LIST" name="DATA_ACTION" value="UPDATE_OR_INSERT"/>
@@ -925,7 +933,7 @@
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="final_price"/>
+      <elementValue elementRef="SCHEMA_COLUMN" value="ticket_price"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
@@ -936,11 +944,6 @@
       <elementValue elementRef="UPDATABLE" value="true"/>
       <elementValue elementRef="INSERTABLE" value="true"/>
       <elementValue elementRef="SCHEMA_COLUMN" value="is_acceptee"/>
-      <elementValue elementRef="UPDATE_KEY" value="false"/>
-      <elementValue elementRef="DELETE_KEY" value="false"/>
-      <elementValue elementRef="UPDATABLE" value="true"/>
-      <elementValue elementRef="INSERTABLE" value="true"/>
-      <elementValue elementRef="SCHEMA_COLUMN" value="delai_reponse"/>
       <elementValue elementRef="UPDATE_KEY" value="false"/>
       <elementValue elementRef="DELETE_KEY" value="false"/>
       <elementValue elementRef="UPDATABLE" value="true"/>
@@ -962,10 +965,9 @@
       <column comment="" key="false" length="-1" name="isbooked" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="isavailable" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="count" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="final_price" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="ticket_price" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="is_annulee" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="is_acceptee" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="delai_reponse" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
     </metadata>
     <metadata connector="REJECT" name="REJECT">
       <column comment="" key="true" length="-1" name="date_id" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
@@ -976,10 +978,9 @@
       <column comment="" key="false" length="-1" name="isbooked" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="isavailable" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="count" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="final_price" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
+      <column comment="" key="false" length="-1" name="ticket_price" nullable="true" pattern="" precision="-1" sourceType="NUMERIC" type="id_BigDecimal" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="is_annulee" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
       <column comment="" key="false" length="-1" name="is_acceptee" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
-      <column comment="" key="false" length="-1" name="delai_reponse" nullable="true" pattern="" precision="-1" sourceType="INT4" type="id_Integer" originalLength="-1" usefulColumn="true"/>
       <column defaultValue="" key="false" length="255" name="errorCode" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
       <column defaultValue="" key="false" length="255" name="errorMessage" nullable="true" precision="0" sourceType="VARCHAR" type="id_String" originalLength="-1" usefulColumn="true"/>
     </metadata>
@@ -997,7 +998,7 @@
     <elementParameter field="TEXT" name="DBNAME" value="&quot;sa_eventzilla&quot;"/>
     <elementParameter field="TEXT" name="SCHEMA_DB" value="&quot;&quot;"/>
     <elementParameter field="TEXT" name="USER" value="&quot;postgres&quot;"/>
-    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:bx3fjkVMCXx//Nrc5G5VHsRqRug7f+hdW2scwahk8xhONS7G2hk="/>
+    <elementParameter field="PASSWORD" name="PASS" value="enc:system.encryption.key.v1:p+faaLUgnYLHkoMOja7UeFf3RViZxWG+dYgp0rhE2zIZEN33/Eo="/>
     <elementParameter field="DBTABLE" name="TABLE" value="&quot;sa_visitors&quot;"/>
     <elementParameter field="QUERYSTORE_TYPE" name="QUERYSTORE" value="&quot;&quot;"/>
     <elementParameter field="TECHNICAL" name="QUERYSTORE:REPOSITORY_QUERYSTORE_TYPE" value="" show="false"/>
@@ -1130,6 +1131,11 @@
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="row6" show="false"/>
   </connection>
   <connection connectorName="FLOW" label="out3" lineStyle="8" metaname="out3" offsetLabelX="0" offsetLabelY="0" source="tMap_3" target="tMap_4">
+    <elementParameter field="TABLE" name="TRACES_CONNECTION_FILTER" show="false">
+      <elementValue elementRef="TRACE_COLUMN" value="count"/>
+      <elementValue elementRef="TRACE_COLUMN_CHECKED" value="true"/>
+      <elementValue elementRef="TRACE_COLUMN_CONDITION" value=""/>
+    </elementParameter>
     <elementParameter field="CHECK" name="MONITOR_CONNECTION" value="false"/>
     <elementParameter field="TEXT" name="UNIQUE_NAME" value="out3" show="false"/>
   </connection>
