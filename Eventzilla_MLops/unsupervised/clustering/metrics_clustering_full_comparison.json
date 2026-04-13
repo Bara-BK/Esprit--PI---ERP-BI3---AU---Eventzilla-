@@ -1,0 +1,36 @@
+{
+  "category": "Unsupervised Clustering + Anomaly Detection",
+  "n_models": 3,
+  "models": {
+    "CL4 \u2014 HAC Ward": {
+      "Model": "Hierarchical_HAC_Ward",
+      "k": 2,
+      "Silhouette": 0.436,
+      "Davies_Bouldin": 0.9558,
+      "Linkage": "ward",
+      "PCA_components": 10,
+      "Labeled_pct": 30,
+      "Method": "Ward HAC with SSL-validated k selection (label purity)"
+    },
+    "CL5 \u2014 Spectral Clustering": {
+      "Model": "Spectral_Clustering",
+      "k": 2,
+      "Silhouette": 0.4726,
+      "Davies_Bouldin": 0.8741,
+      "Affinity": "nearest_neighbors (sparse)",
+      "PCA_components": 10,
+      "Labeled_pct": 30,
+      "Method": "Spectral Clustering graph Laplacian + SSL k selection via label purity"
+    },
+    "CL6 \u2014 Isolation Forest": {
+      "Model": "Isolation_Forest",
+      "n_estimators": 200,
+      "contamination": 0.02,
+      "n_anomalies": 1177,
+      "anomaly_pct": 2.0,
+      "SSL_precision": 0.7127,
+      "Labeled_pct": 30,
+      "Method": "Isolation Forest anomaly detection + SSL contamination tuning"
+    }
+  }
+}

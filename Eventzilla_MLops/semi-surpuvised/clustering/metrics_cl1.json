@@ -1,0 +1,9 @@
+{
+  "Model": "Constrained_KMeans",
+  "k": 2,
+  "Silhouette": 0.1331,
+  "Davies_Bouldin": 2.4832,
+  "Inertia": 878195.56,
+  "Labeled_pct": 30,
+  "Method": "Label-seeded centroid initialisation (SSL)"
+}

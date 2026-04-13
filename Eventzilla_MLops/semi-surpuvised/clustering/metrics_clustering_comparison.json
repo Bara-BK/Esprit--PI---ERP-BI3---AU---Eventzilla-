@@ -1,0 +1,35 @@
+{
+  "category": "Semi-Supervised Clustering",
+  "models": {
+    "CL1 \u2014 Constrained K-Means": {
+      "k": 2.0,
+      "n_clusters": NaN,
+      "Silhouette": 0.1331,
+      "Davies_Bouldin": 2.4832,
+      "Inertia": 878195.56,
+      "BIC": NaN,
+      "noise_pct": NaN,
+      "Labeled_pct": 30
+    },
+    "CL2 \u2014 Label-Seeded GMM": {
+      "k": 8.0,
+      "n_clusters": NaN,
+      "Silhouette": 0.0549,
+      "Davies_Bouldin": 3.9361,
+      "Inertia": NaN,
+      "BIC": 1791036.53,
+      "noise_pct": NaN,
+      "Labeled_pct": 30
+    },
+    "CL3 \u2014 DBSCAN + SSL": {
+      "k": NaN,
+      "n_clusters": 2.0,
+      "Silhouette": 0.4744,
+      "Davies_Bouldin": 0.8651,
+      "Inertia": NaN,
+      "BIC": NaN,
+      "noise_pct": 0.46,
+      "Labeled_pct": 30
+    }
+  }
+}

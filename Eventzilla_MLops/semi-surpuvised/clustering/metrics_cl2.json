@@ -1,0 +1,9 @@
+{
+  "Model": "LabelSeeded_GMM",
+  "k": 8,
+  "Silhouette": 0.0549,
+  "Davies_Bouldin": 3.9361,
+  "BIC": 1791036.53,
+  "Labeled_pct": 30,
+  "Method": "Label-seeded GMM means initialisation (SSL)"
+}

@@ -1,0 +1,10 @@
+{
+  "Model": "Isolation_Forest",
+  "n_estimators": 200,
+  "contamination": 0.02,
+  "n_anomalies": 1177,
+  "anomaly_pct": 2.0,
+  "SSL_precision": 0.7127,
+  "Labeled_pct": 30,
+  "Method": "Isolation Forest anomaly detection + SSL contamination tuning"
+}

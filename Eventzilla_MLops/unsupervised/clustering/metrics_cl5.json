@@ -1,0 +1,10 @@
+{
+  "Model": "Spectral_Clustering",
+  "k": 2,
+  "Silhouette": 0.4726,
+  "Davies_Bouldin": 0.8741,
+  "Affinity": "nearest_neighbors (sparse)",
+  "PCA_components": 10,
+  "Labeled_pct": 30,
+  "Method": "Spectral Clustering graph Laplacian + SSL k selection via label purity"
+}

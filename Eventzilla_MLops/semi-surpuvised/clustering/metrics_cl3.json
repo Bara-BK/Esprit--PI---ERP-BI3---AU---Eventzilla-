@@ -1,0 +1,11 @@
+{
+  "Model": "DBSCAN_SSL",
+  "eps": 2.405,
+  "min_samples": 10,
+  "n_clusters": 2,
+  "noise_pct": 0.46,
+  "Silhouette": 0.4744,
+  "Davies_Bouldin": 0.8651,
+  "Labeled_pct": 30,
+  "Method": "DBSCAN density clustering + label propagation post-processing (SSL)"
+}

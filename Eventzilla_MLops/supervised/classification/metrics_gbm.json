@@ -1,0 +1,9 @@
+{
+  "Model": "GradientBoosting",
+  "Accuracy": 0.5702,
+  "Precision": 0.417,
+  "Recall": 0.5817,
+  "F1-Score": 0.4858,
+  "ROC-AUC": 0.6076,
+  "CV-AUC": 0.6108
+}

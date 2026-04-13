@@ -1,0 +1,12 @@
+{
+  "Model": "SelfTraining_HistGBM",
+  "Accuracy": 0.5046,
+  "Precision": 0.3897,
+  "Recall": 0.7407,
+  "F1-Score": 0.5107,
+  "ROC-AUC": 0.5933,
+  "Base_AUC": 0.5752,
+  "Improvement": 0.0181,
+  "Labeled_pct": 20,
+  "Threshold": 0.75
+}

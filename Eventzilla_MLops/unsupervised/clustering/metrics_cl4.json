@@ -1,0 +1,10 @@
+{
+  "Model": "Hierarchical_HAC_Ward",
+  "k": 2,
+  "Silhouette": 0.436,
+  "Davies_Bouldin": 0.9558,
+  "Linkage": "ward",
+  "PCA_components": 10,
+  "Labeled_pct": 30,
+  "Method": "Ward HAC with SSL-validated k selection (label purity)"
+}

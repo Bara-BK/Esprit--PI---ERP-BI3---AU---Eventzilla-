@@ -1,0 +1,9 @@
+{
+  "Model": "LabelSpreading",
+  "Accuracy": 0.6234,
+  "Precision": 0.3861,
+  "Recall": 0.1342,
+  "F1-Score": 0.1991,
+  "ROC-AUC": 0.5452,
+  "Labeled_pct": 40
+}

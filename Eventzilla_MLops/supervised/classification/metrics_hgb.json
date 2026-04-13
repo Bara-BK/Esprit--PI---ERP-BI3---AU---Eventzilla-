@@ -1,0 +1,9 @@
+{
+  "Model": "HistGradientBoosting",
+  "Accuracy": 0.383,
+  "Precision": 0.3576,
+  "Recall": 0.9642,
+  "F1-Score": 0.5217,
+  "ROC-AUC": 0.6119,
+  "CV-AUC": 0.6123
+}
