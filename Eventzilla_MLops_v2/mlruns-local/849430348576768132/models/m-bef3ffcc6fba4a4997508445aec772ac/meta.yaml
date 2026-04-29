@@ -1,0 +1,10 @@
+artifact_location: file:C:/Users/HP/Desktop/Eventzilla_Talend/Eventzilla_MLops_v2/mlruns-local/849430348576768132/models/m-bef3ffcc6fba4a4997508445aec772ac/artifacts
+creation_timestamp: 1777235402635
+experiment_id: '849430348576768132'
+last_updated_timestamp: 1777235421128
+model_id: m-bef3ffcc6fba4a4997508445aec772ac
+model_type: null
+name: best_reg_ridge
+source_run_id: 9184dd84538e4a8cac53b4036559ae8d
+status: 2
+status_message: null

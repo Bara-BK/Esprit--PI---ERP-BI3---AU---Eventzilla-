@@ -1,0 +1,10 @@
+artifact_location: file:C:/Users/HP/Desktop/Eventzilla_Talend/Eventzilla_MLops_v2/mlruns-local/620112204224290540/models/m-cbe6aa2a37d942d5be578e4cec062232/artifacts
+creation_timestamp: 1777235428125
+experiment_id: '620112204224290540'
+last_updated_timestamp: 1777235441211
+model_id: m-cbe6aa2a37d942d5be578e4cec062232
+model_type: null
+name: best_cl_kmeans
+source_run_id: 9c0cfa10f8df45748fdd39d3eab8bfb7
+status: 2
+status_message: null

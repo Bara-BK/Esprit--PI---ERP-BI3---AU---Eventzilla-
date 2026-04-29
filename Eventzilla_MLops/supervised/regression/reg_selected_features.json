@@ -1,1 +1,9 @@
-["log_ticket_price", "prov_avg_price", "price_budget_ratio", "svctype_enc", "prov_confirm_hist", "subcat_enc", "city_enc", "event_type_enc"]
+[
+  "log_ticket_price",
+  "log_budget",
+  "fill_rate",
+  "price_budget_ratio",
+  "event_type_enc",
+  "prov_confirm_hist",
+  "prov_avg_price"
+]

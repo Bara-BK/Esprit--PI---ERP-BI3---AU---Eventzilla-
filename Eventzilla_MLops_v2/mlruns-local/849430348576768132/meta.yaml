@@ -1,0 +1,8 @@
+artifact_location: file:C:/Users/HP/Desktop/Eventzilla_Talend/Eventzilla_MLops_v2/mlruns-local/849430348576768132
+creation_time: 1777235374138
+experiment_id: '849430348576768132'
+last_update_time: 1777235374138
+lifecycle_stage: active
+name: eventzilla-regression
+trace_location: null
+workspace: default

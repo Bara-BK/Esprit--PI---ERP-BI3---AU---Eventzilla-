@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Users/HP/Desktop/Eventzilla_Talend/Eventzilla_MLops_v2/mlruns-local/849430348576768132/b21e18ed72d74c34803e23e843860c03/artifacts
+end_time: 1777235489325
+entry_point_name: ''
+experiment_id: '849430348576768132'
+lifecycle_stage: active
+run_id: b21e18ed72d74c34803e23e843860c03
+run_name: regression-retrain
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1777235476995
+status: 3
+tags: []
+user_id: Bara

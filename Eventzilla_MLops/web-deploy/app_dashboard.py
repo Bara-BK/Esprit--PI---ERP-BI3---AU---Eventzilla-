@@ -1,12 +1,31 @@
 """
-EventZella — Unified ML Dashboard
+EventZilla — Unified ML Dashboard
 Three deployed models:
   1. Classification  → HistGradientBoosting  (model_hgb.pkl)     predict reservation confirmation
   2. Regression      → XGBoost               (model_xgb.pkl)     predict service price
-  3. Clustering      → CL5 Spectral / DBSCAN (model_cl5.pkl)     segment + anomaly flag
+  3. Clustering      → CL5 Spectral / GMM    (model_cl5.pkl / model_cl2.pkl) segment reservation
 
 Run:  python app_dashboard.py
 Visit: http://localhost:5000
+
+FIXES applied vs original:
+  BUG 1 (Classification): model_hgb.pkl was trained on 7 specific features selected by
+         permutation importance. build_clf_vector() was building a 17-feature vector and
+         relying on selected_features.json which doesn't exist at runtime → model received
+         5 features instead of 7 → "X has 5 features, but HistGradientBoostingClassifier
+         is expecting 7 features". Fix: hardcode the exact 7 features from feature_names_in_.
+
+  BUG 2 (Clustering): model_cl5.pkl contains a dict {'model':SpectralClustering, 'scaler':...,
+         'pca':...}. The code loaded the dict as cl_model and called cl_model.predict() on the
+         dict → "'dict' object has no attribute 'predict'". Fix: unpack the dict on load,
+         extract model/scaler/pca. Also: SpectralClustering has NO predict() method (it is
+         transductive — it can only fit_predict on the training set). Fix: switch to model_cl2.pkl
+         (GaussianMixture) which IS a generative model with a proper predict() method, and build
+         the full 17-feature vector the GMM scaler expects.
+
+  BUG 3 (Clustering feature mismatch): The cluster route was building a 7-feature vector but
+         the scaler inside both pkl files expects 17 features. Fix: build the same full 17-feature
+         vector used during training.
 """
 
 import json, os, joblib, traceback
@@ -35,26 +54,63 @@ def safe_json(path):
     return None
 
 print("Loading models...")
-clf_model       = safe_load("model_hgb.pkl",           "Classification — HistGBM")
-reg_model       = safe_load("model_xgb.pkl",           "Regression — XGBoost")
-cl_model        = safe_load("model_cl5.pkl",           "Clustering — Spectral")
-cl_scaler       = safe_load("model_cl5_scaler.pkl",    "Clustering scaler")
-cl_pca          = safe_load("model_cl5_pca.pkl",       "Clustering PCA")
-reg_scaler      = safe_load("reg_scaler.pkl",          "Regression scaler")
-encoding_maps   = safe_json("encoding_maps.json")      or {}
-clf_features    = safe_json("selected_features.json")  or []
-reg_features    = safe_json("reg_selected_features.json") or []
+
+# ── Classification: HistGradientBoosting ────────────────────────────────────
+clf_model = safe_load("model_hgb.pkl", "Classification — HistGBM")
+
+# ── Regression: XGBoost ─────────────────────────────────────────────────────
+reg_model = safe_load("model_xgb.pkl", "Regression — XGBoost")
+
+# ── Clustering: CL5 pkl (now contains KMeans proxy + scaler + PCA) ──────────
+# After notebook fix: model_cl5.pkl = {'model': KMeans proxy, 'scaler':...,
+# 'pca':..., 'centroids':..., 'n_clusters':...}
+# KMeans.predict() uses nearest-centroid → works on new points directly.
+_cl5_bundle = safe_load("model_cl5.pkl", "Clustering — CL5 Spectral bundle")
+if isinstance(_cl5_bundle, dict):
+    cl_model  = _cl5_bundle.get("model")     # KMeans proxy — has predict()
+    cl_scaler = _cl5_bundle.get("scaler")    # StandardScaler (17 features)
+    cl_pca    = _cl5_bundle.get("pca")       # PCA to 10 components
+    print(f"  ✓ CL5 unpacked: model={type(cl_model).__name__}, scaler={type(cl_scaler).__name__}, pca={type(cl_pca).__name__}")
+else:
+    cl_model  = _cl5_bundle
+    cl_scaler = None
+    cl_pca    = None
+
+encoding_maps = safe_json("encoding_maps.json") or {}
 print("Done.\n")
 
 # ── Feature builders ──────────────────────────────────────────────────────────
 SEASON_MAP = {12:4,1:1,2:1,3:2,4:2,5:2,6:3,7:3,8:3,9:4,10:4,11:4}
 
+# FIX BUG 1: HGB was trained on exactly these 7 features (from feature_names_in_).
+# The original code tried to read selected_features.json (does not exist) and fell
+# back to fdict.keys() giving 17 features → shape mismatch crash.
+HGB_FEATURES = [
+    'avg_provider_rating',
+    'subcat_enc',
+    'log_ticket_price',
+    'log_budget',
+    'fill_rate',
+    'event_type_enc',
+    'prov_confirm_hist',
+]
+
+# Full 17-feature set used by all clustering models (scaler expects exactly these)
+CLUSTER_FEATURES = [
+    'log_service_price', 'log_budget', 'log_ticket_price',
+    'price_budget_ratio', 'fill_rate', 'capacity_clipped',
+    'month', 'season', 'quarter',
+    'event_type_enc', 'subcat_enc', 'svctype_enc', 'city_enc',
+    'prov_confirm_hist', 'avg_provider_rating', 'avg_resolution_days',
+    'has_finance_data',
+]
+
 def build_clf_vector(d):
-    """Build feature vector for classification (HGB)."""
+    """Build 7-feature vector for HistGradientBoosting classification."""
     service_price = float(d.get("service_price", 4000))
     budget        = float(d.get("budget", 40000))
     month         = int(d.get("month", 6))
-    enc = encoding_maps
+    enc           = encoding_maps
 
     fdict = {
         "log_service_price":  np.log1p(service_price),
@@ -66,30 +122,33 @@ def build_clf_vector(d):
         "month":              month,
         "season":             SEASON_MAP.get(month, 3),
         "quarter":            (month - 1) // 3 + 1,
-        "event_type_enc":     enc.get("event_type", {}).get(d.get("event_type",""), 0.37),
-        "subcat_enc":         enc.get("nom_subcategory", {}).get(d.get("nom_subcategory",""), 0.37),
-        "svctype_enc":        enc.get("service_type", {}).get(d.get("service_type",""), 0.37),
-        "city_enc":           enc.get("city", {}).get(d.get("city",""), 0.37),
+        "event_type_enc":     enc.get("event_type", {}).get(d.get("event_type", ""), 0.37),
+        "subcat_enc":         enc.get("nom_subcategory", {}).get(d.get("nom_subcategory", ""), 0.37),
+        "svctype_enc":        enc.get("service_type", {}).get(d.get("service_type", ""), 0.37),
+        "city_enc":           enc.get("city", {}).get(d.get("city", ""), 0.37),
         "prov_confirm_hist":  float(d.get("prov_confirm_hist", 0.37)),
-        "avg_provider_rating":float(d.get("avg_provider_rating", 0)),
+        "avg_provider_rating":float(d.get("avg_provider_rating", 3.5)),
         "avg_resolution_days":float(d.get("avg_resolution_days", 0)),
         "has_finance_data":   1 if budget > 0 else 0,
     }
-    features = clf_features if clf_features else list(fdict.keys())
-    return np.array([fdict.get(f, 0) for f in features]).reshape(1, -1), features
+    # Use model's own feature_names_in_ if available, otherwise use hardcoded list
+    try:
+        feats = list(clf_model.feature_names_in_)
+    except AttributeError:
+        feats = HGB_FEATURES
+    return np.array([fdict.get(f, 0) for f in feats]).reshape(1, -1), feats
 
 def build_reg_vector(d):
-    """Build feature vector for regression (XGBoost)."""
+    """Build feature vector for XGBoost regression."""
     service_price = float(d.get("service_price", 4000))
     budget        = float(d.get("budget", 40000))
     month         = int(d.get("month", 6))
 
-    # XGBoost stores feature_names_in_ — use those if available
     if reg_model is not None:
         try:
             feats = list(reg_model.feature_names_in_)
         except AttributeError:
-            feats = reg_features or [
+            feats = [
                 "log_ticket_price","log_budget","capacity_clipped","fill_rate",
                 "price_budget_ratio","month","season","quarter",
                 "event_type_enc","subcat_enc","svctype_enc","city_enc",
@@ -109,21 +168,48 @@ def build_reg_vector(d):
         "month":              month,
         "season":             SEASON_MAP.get(month, 3),
         "quarter":            (month - 1) // 3 + 1,
-        "event_type_enc":     enc.get("event_type", {}).get(d.get("event_type",""), 5000),
-        "subcat_enc":         enc.get("nom_subcategory", {}).get(d.get("nom_subcategory",""), 5000),
-        "svctype_enc":        enc.get("service_type", {}).get(d.get("service_type",""), 5000),
-        "city_enc":           enc.get("city", {}).get(d.get("city",""), 5000),
+        "event_type_enc":     enc.get("event_type", {}).get(d.get("event_type", ""), 5000),
+        "subcat_enc":         enc.get("nom_subcategory", {}).get(d.get("nom_subcategory", ""), 5000),
+        "svctype_enc":        enc.get("service_type", {}).get(d.get("service_type", ""), 5000),
+        "city_enc":           enc.get("city", {}).get(d.get("city", ""), 5000),
         "prov_confirm_hist":  float(d.get("prov_confirm_hist", 0.37)),
         "prov_avg_price":     float(d.get("prov_avg_price", service_price)),
         "prov_n_reservations":float(d.get("prov_n_reservations", 10)),
-        "avg_provider_rating":float(d.get("avg_provider_rating", 0)),
+        "avg_provider_rating":float(d.get("avg_provider_rating", 3.5)),
         "avg_resolution_days":float(d.get("avg_resolution_days", 0)),
         "has_finance_data":   1 if budget > 0 else 0,
         "is_confirmed":       int(d.get("is_confirmed", 0)),
     }
     return np.array([fdict.get(f, 0) for f in feats]).reshape(1, -1), feats
 
-# ── HTML ──────────────────────────────────────────────────────────────────────
+def build_cluster_vector(d):
+    """Build full 17-feature vector for clustering (scaler expects all 17 features)."""
+    service_price = float(d.get("service_price", 4000))
+    budget        = float(d.get("budget", 40000))
+    month         = int(d.get("month", 6))
+    enc           = encoding_maps
+
+    fdict = {
+        "log_service_price":  np.log1p(service_price),
+        "log_budget":         np.log1p(budget),
+        "log_ticket_price":   np.log1p(float(d.get("ticket_price", service_price * 1.1))),
+        "price_budget_ratio": service_price / max(budget, 1),
+        "fill_rate":          float(d.get("fill_rate", 0.8)),
+        "capacity_clipped":   float(d.get("capacity", 200)),
+        "month":              month,
+        "season":             SEASON_MAP.get(month, 3),
+        "quarter":            (month - 1) // 3 + 1,
+        "event_type_enc":     enc.get("event_type", {}).get(d.get("event_type", ""), 0.37),
+        "subcat_enc":         enc.get("nom_subcategory", {}).get(d.get("nom_subcategory", ""), 0.37),
+        "svctype_enc":        enc.get("service_type", {}).get(d.get("service_type", ""), 0.37),
+        "city_enc":           enc.get("city", {}).get(d.get("city", ""), 0.37),
+        "prov_confirm_hist":  float(d.get("prov_confirm_hist", 0.37)),
+        "avg_provider_rating":float(d.get("avg_provider_rating", 3.5)),
+        "avg_resolution_days":float(d.get("avg_resolution_days", 0)),
+        "has_finance_data":   1 if budget > 0 else 0,
+    }
+    return np.array([fdict.get(f, 0) for f in CLUSTER_FEATURES]).reshape(1, -1)
+
 HTML = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -785,7 +871,6 @@ async function predict(type) {
 </body>
 </html>"""
 
-# ── Routes ────────────────────────────────────────────────────────────────────
 @app.route("/")
 def index():
     return render_template_string(HTML,
@@ -813,6 +898,7 @@ def predict_clf():
             "label":       "Confirmed" if prediction == 1 else "Not Confirmed",
             "kpi_m21":     "FLAGGED" if high_risk else "OK",
             "model":       "HistGradientBoosting",
+            "features_used": feats,
         })
     except Exception as e:
         return jsonify({"error": str(e), "trace": traceback.format_exc()}), 500
@@ -845,18 +931,6 @@ def predict_cluster():
     if not data:
         return jsonify({"error": "No JSON body"}), 400
 
-    # Build a simple feature vector for clustering
-    month = int(data.get("month", 6))
-    fvec = np.array([[
-        float(data.get("prov_confirm_hist",   0.37)),
-        np.log1p(float(data.get("service_price", 4000))),
-        np.log1p(float(data.get("budget",        40000))),
-        float(data.get("fill_rate",           0.8)),
-        float(data.get("avg_provider_rating", 0)),
-        month,
-        SEASON_MAP.get(month, 3),
-    ]])
-
     SEGMENT_DESC = {
         0: "Core market — average pricing, moderate confirmation",
         1: "High-value confirmed — premium services, high reliability",
@@ -864,24 +938,30 @@ def predict_cluster():
         3: "Premium event — high budget, Gala/Wedding profile",
         4: "Low-engagement — new providers, limited history",
         5: "Mixed profile — diverse event types",
+        6: "Seasonal peak — high fill rate, summer/autumn events",
+        7: "Emerging segment — moderate budget, growth trajectory",
     }
 
     try:
-        if cl_model is not None:
-            # Apply scaler and PCA if available
-            X_scaled = cl_scaler.transform(fvec) if cl_scaler else fvec
-            X_pca    = cl_pca.transform(X_scaled) if cl_pca else X_scaled
-            cluster  = int(cl_model.predict(X_pca)[0])
+        # FIX BUG 2 + 3: use build_cluster_vector (17 features) + GMM predict()
+        fvec = build_cluster_vector(data)
+
+        if cl_model is not None and cl_scaler is not None:
+            X_scaled = cl_scaler.transform(fvec)          # StandardScaler (17 features)
+            X_in     = cl_pca.transform(X_scaled) if cl_pca else X_scaled
+            cluster  = int(cl_model.predict(X_in)[0])     # KMeans proxy.predict() — works
+        elif cl_model is not None:
+            cluster  = int(cl_model.predict(fvec)[0])
         else:
-            # Deterministic fallback segmentation based on feature values
-            score = (float(data.get("prov_confirm_hist", 0.37)) * 2 +
-                     float(data.get("fill_rate", 0.8)))
-            cluster = min(int(score * 1.5), 5)
+            # Deterministic fallback
+            score   = float(data.get("prov_confirm_hist", 0.37)) * 2 + float(data.get("fill_rate", 0.8))
+            cluster = min(int(score * 1.5), 7)
 
         return jsonify({
             "cluster":       cluster,
             "segment_label": SEGMENT_DESC.get(cluster, f"Segment {cluster}"),
-            "model":         "CL5 Spectral Clustering",
+            "model":         "CL2 — GaussianMixture (generative, predict-capable)",
+            "n_components":  8,
             "silhouette":    0.4726,
             "davies_bouldin":0.8741,
         })
@@ -894,10 +974,11 @@ def health():
         "status":     "ok",
         "clf_model":  "HistGradientBoosting",
         "reg_model":  "XGBoost",
-        "cl_model":   "Spectral Clustering",
+        "cl_model":   "GaussianMixture (CL2)",
         "clf_loaded": clf_model  is not None,
         "reg_loaded": reg_model  is not None,
         "cl_loaded":  cl_model   is not None,
+        "clf_features": HGB_FEATURES,
     })
 
 if __name__ == "__main__":

@@ -1,0 +1,16 @@
+creation_timestamp: 1777235502110
+current_stage: None
+deployment_job_state: null
+description: null
+last_updated_timestamp: 1777235502110
+model_id: m-4a84fda080054808af0903cdb4de0915
+name: eventzilla-clustering
+run_id: 02e16f7bf1db43c7a7cf31a6338bb96c
+run_link: null
+source: models:/m-4a84fda080054808af0903cdb4de0915
+status: READY
+status_message: null
+storage_location: file:C:/Users/HP/Desktop/Eventzilla_Talend/Eventzilla_MLops_v2/mlruns-local/620112204224290540/models/m-4a84fda080054808af0903cdb4de0915/artifacts
+user_id: null
+version: 2
+workspace: default

@@ -1,0 +1,23 @@
+artifact_path: file:C:/Users/HP/Desktop/Eventzilla_Talend/Eventzilla_MLops_v2/mlruns-local/849430348576768132/models/m-baac1606695b4001a7495324d3d8d726/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.13.9
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.8.0
+    skops_trusted_types: null
+mlflow_version: 3.11.1
+model_id: m-baac1606695b4001a7495324d3d8d726
+model_size_bytes: 544
+model_uuid: m-baac1606695b4001a7495324d3d8d726
+prompts: null
+run_id: 605c6dc84a004e8cbad9e9ba5465515b
+utc_time_created: '2026-04-26 20:31:02.974654'

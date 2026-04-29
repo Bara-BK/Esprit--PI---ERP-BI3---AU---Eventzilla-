@@ -1,0 +1,16 @@
+creation_timestamp: 1777235460685
+current_stage: None
+deployment_job_state: null
+description: null
+last_updated_timestamp: 1777235460685
+model_id: m-285588c5d7864c6a9fe21b141fd20290
+name: eventzilla-regression
+run_id: 30f6eae61cfb4448b507059d5145bb2b
+run_link: null
+source: models:/m-285588c5d7864c6a9fe21b141fd20290
+status: READY
+status_message: null
+storage_location: file:C:/Users/HP/Desktop/Eventzilla_Talend/Eventzilla_MLops_v2/mlruns-local/849430348576768132/models/m-285588c5d7864c6a9fe21b141fd20290/artifacts
+user_id: null
+version: 2
+workspace: default

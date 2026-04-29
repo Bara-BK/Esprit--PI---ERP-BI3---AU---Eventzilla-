@@ -1,0 +1,21 @@
+2026-04-26 22:06:42	favorite_dag	airflow	
+{1 item
+"method":"POST"
+}
+2026-04-26 00:18:34	trigger_dag_run	airflow	
+{3 items
+"conf":{}0 items
+"logical_date":"2026-04-25T23:18:33.000Z"
+"method":"POST"
+}
+2026-04-25 23:51:34	trigger_dag_run	airflow	
+{3 items
+"conf":{}0 items
+"logical_date":"2026-04-25T22:51:32.000Z"
+"method":"POST"
+}
+2026-04-25 23:51:34	patch_dag	airflow	
+{2 items
+"is_paused":false
+"method":"PATCH"
+}

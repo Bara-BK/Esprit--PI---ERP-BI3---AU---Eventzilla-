@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventZilla MLOps — Prediction Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f1117;
+      --surface:   #1a1d2e;
+      --border:    #2e3150;
+      --accent:    #6c63ff;
+      --accent2:   #00d4aa;
+      --danger:    #ff4d6d;
+      --text:      #e2e8f0;
+      --muted:     #8892a4;
+      --radius:    12px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    header h1 { font-size: 2rem; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    header p  { color: var(--muted); margin-top: 0.4rem; font-size: 0.95rem; }
+
+    .api-bar {
+      display: flex; gap: 0.75rem; align-items: center;
+      max-width: 700px; margin: 0 auto 2rem;
+    }
+    .api-bar input {
+      flex: 1; padding: 0.6rem 1rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--text); font-size: 0.9rem;
+    }
+    .api-bar button {
+      padding: 0.6rem 1.2rem; border-radius: var(--radius);
+      background: var(--accent); border: none; color: #fff;
+      cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    }
+    .api-bar button:hover { opacity: 0.85; }
+    #health-badge {
+      padding: 0.35rem 0.8rem; border-radius: 20px; font-size: 0.8rem;
+      font-weight: 600; background: #1e2a1e; color: #4ade80;
+      border: 1px solid #22c55e;
+    }
+    #health-badge.down { background: #2a1e1e; color: var(--danger); border-color: var(--danger); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .card h2 span { font-size: 1.3rem; }
+
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem; margin-top: 0.8rem; }
+    input[type=number], select {
+      width: 100%; padding: 0.5rem 0.75rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); font-size: 0.9rem;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+
+    .btn {
+      display: block; width: 100%; margin-top: 1.2rem;
+      padding: 0.65rem; border-radius: var(--radius);
+      border: none; cursor: pointer;
+      font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-reg { background: var(--accent); color: #fff; }
+    .btn-cl  { background: var(--accent2); color: #000; }
+    .btn-ret { background: #ff9f43; color: #000; }
+
+    .result-box {
+      margin-top: 1.2rem; padding: 1rem;
+      background: var(--bg); border-radius: 8px;
+      border: 1px solid var(--border); font-size: 0.88rem;
+      min-height: 60px;
+    }
+    .result-box.hidden { display: none; }
+
+    .price-big { font-size: 2rem; font-weight: 800; color: var(--accent2); }
+    .label-chip {
+      display: inline-block; padding: 0.2rem 0.7rem; border-radius: 20px;
+      font-size: 0.78rem; font-weight: 600; margin: 0.2rem;
+    }
+    .chip-normal  { background: #1e2a1e; color: #4ade80; border: 1px solid #22c55e; }
+    .chip-anomaly { background: #2a1e1e; color: var(--danger); border: 1px solid var(--danger); }
+    .chip-cluster { background: #1e1e2a; color: var(--accent); border: 1px solid var(--accent); }
+    .err { color: var(--danger); }
+    .spinner { display: inline-block; width: 16px; height: 16px;
+      border: 2px solid #fff3; border-top-color: #fff;
+      border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .retrain-row { display: flex; gap: 0.75rem; align-items: flex-end; }
+    .retrain-row select { flex: 1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ EventZilla MLOps Dashboard</h1>
+  <p>Regression • Clustering • Anomaly Detection — 9 models, 2 objectives</p>
+</header>
+
+<!-- API base URL bar -->
+<div class="api-bar">
+  <input id="apiBase" value="http://localhost:8000" placeholder="API base URL" />
+  <button onclick="checkHealth()">Check Health</button>
+  <span id="health-badge" class="down">—</span>
+</div>
+
+<div class="grid">
+
+  <!-- ── Regression card ── -->
+  <div class="card">
+    <h2><span>📈</span> Predict Service Price</h2>
+    <p style="color:var(--muted);font-size:.82rem">Uses the best of Ridge / Lasso / RandomForest / XGBoost (REG1–REG3)</p>
+
+    <div class="two-col">
+      <div>
+        <label>Booked Count</label>
+        <input type="number" id="r_bookedcount" value="15" min="0" />
+      </div>
+      <div>
+        <label>Capacity</label>
+        <input type="number" id="r_capacity" value="200" min="1" />
+      </div>
+      <div>
+        <label>Ticket Price (TND)</label>
+        <input type="number" id="r_ticket_price" value="80" min="0" step="0.01" />
+      </div>
+      <div>
+        <label>Budget (TND)</label>
+        <input type="number" id="r_budget" value="8000" min="0" step="100" />
+      </div>
+      <div>
+        <label>Month</label>
+        <input type="number" id="r_month" value="6" min="1" max="12" />
+      </div>
+      <div>
+        <label>Quarter</label>
+        <input type="number" id="r_quarter" value="2" min="1" max="4" />
+      </div>
+      <div>
+        <label>Year</label>
+        <input type="number" id="r_year" value="2024" />
+      </div>
+      <div>
+        <label>Avg Provider Rating</label>
+        <input type="number" id="r_rating" value="4.2" min="1" max="5" step="0.1" />
+      </div>
+      <div>
+        <label>Avg Resolution Days</label>
+        <input type="number" id="r_resolution" value="3" min="0" step="0.5" />
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <label>Service Type</label>
+        <select id="r_service_type_enc">
+          <option value="0">Catering</option>
+          <option value="1" selected>Photography</option>
+          <option value="2">Music</option>
+          <option value="3">Decoration</option>
+          <option value="4">Security</option>
+        </select>
+      </div>
+      <div>
+        <label>City</label>
+        <select id="r_city_enc">
+          <option value="0" selected>Tunis</option>
+          <option value="1">Sfax</option>
+          <option value="2">Sousse</option>
+          <option value="3">Bizerte</option>
+          <option value="4">Nabeul</option>
+        </select>
+      </div>
+      <div>
+        <label>Event Type</label>
+        <select id="r_event_type_enc">
+          <option value="0">Birthday</option>
+          <option value="1">Corporate</option>
+          <option value="2" selected>Wedding</option>
+          <option value="3">Gala</option>
+          <option value="4">Conference</option>
+        </select>
+      </div>
+      <div>
+        <label>Subcategory</label>
+        <select id="r_subcategory_enc">
+          <option value="0" selected>Premium</option>
+          <option value="1">Standard</option>
+          <option value="2">Budget</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-reg" onclick="predictRegression()">🔮 Predict Price</button>
+
+    <div class="result-box hidden" id="reg-result"></div>
+  </div>
+
+  <!-- ── Clustering card ── -->
+  <div class="card">
+    <h2><span>🔵</span> Cluster Assignment + Anomaly</h2>
+    <p style="color:var(--muted);font-size:.82rem">KMeans (CL1) · GMM (CL2) · Isolation Forest (CL6)</p>
+
+    <p style="color:var(--muted);font-size:.8rem;margin-top:.75rem">
+      Uses the same feature inputs as regression. Fill the form on the left,
+      then click below to cluster the same reservation.
+    </p>
+
+    <button class="btn btn-cl" onclick="predictClustering()">🧩 Assign Cluster</button>
+
+    <div class="result-box hidden" id="cl-result"></div>
+  </div>
+
+  <!-- ── Retrain card ── -->
+  <div class="card">
+    <h2><span>🔄</span> Retrain Pipeline</h2>
+    <p style="color:var(--muted);font-size:.82rem">
+      Triggers the full end-to-end pipeline: preprocess → train → evaluate → save → MLflow log.
+    </p>
+
+    <div class="retrain-row" style="margin-top:1rem">
+      <div style="flex:1">
+        <label>Objective</label>
+        <select id="ret_objective">
+          <option value="all">All (regression + clustering)</option>
+          <option value="regression">Regression only</option>
+          <option value="clustering">Clustering only</option>
+        </select>
+      </div>
+      <button class="btn btn-ret" style="width:auto;padding:.6rem 1.2rem" onclick="triggerRetrain()">▶ Run</button>
+    </div>
+
+    <div class="result-box hidden" id="ret-result"></div>
+  </div>
+
+  <!-- ── Model Info card ── -->
+  <div class="card">
+    <h2><span>ℹ️</span> Model Info</h2>
+    <button class="btn" style="background:var(--border);color:var(--text)" onclick="fetchModelInfo()">Fetch Info</button>
+    <div class="result-box hidden" id="info-result"></div>
+  </div>
+
+</div>
+
+<script>
+  const base = () => document.getElementById('apiBase').value.replace(/\/$/, '');
+
+  function getFeatures() {
+    return {
+      bookedcount:         +document.getElementById('r_bookedcount').value,
+      capacity:            +document.getElementById('r_capacity').value,
+      ticket_price:        +document.getElementById('r_ticket_price').value,
+      month:               +document.getElementById('r_month').value,
+      quarter:             +document.getElementById('r_quarter').value,
+      year:                +document.getElementById('r_year').value,
+      budget:              +document.getElementById('r_budget').value,
+      avg_provider_rating: +document.getElementById('r_rating').value,
+      avg_resolution_days: +document.getElementById('r_resolution').value,
+      service_type_enc:    +document.getElementById('r_service_type_enc').value,
+      city_enc:            +document.getElementById('r_city_enc').value,
+      event_type_enc:      +document.getElementById('r_event_type_enc').value,
+      subcategory_enc:     +document.getElementById('r_subcategory_enc').value,
+    };
+  }
+
+  async function checkHealth() {
+    const badge = document.getElementById('health-badge');
+    badge.textContent = '…';
+    badge.className = '';
+    try {
+      const r = await fetch(`${base()}/health`);
+      const d = await r.json();
+      badge.textContent = d.status === 'ok' ? '✅ Online' : '⚠ Partial';
+      badge.className = d.regression_ready && d.clustering_ready ? '' : 'down';
+    } catch {
+      badge.textContent = '❌ Offline';
+      badge.className = 'down';
+    }
+  }
+
+  async function predictRegression() {
+    const box = document.getElementById('reg-result');
+    box.classList.remove('hidden');
+    box.innerHTML = '<span class="spinner"></span> Predicting…';
+    try {
+      const r = await fetch(`${base()}/predict/regression`, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(getFeatures()),
+      });
+      if (!r.ok) throw new Error(await r.text());
+      const d = await r.json();
+      box.innerHTML = `
+        <div class="price-big">${d.predicted_service_price.toLocaleString('fr-TN', {style:'currency', currency:'TND', maximumFractionDigits:0})}</div>
+        <div style="color:var(--muted);font-size:.8rem;margin-top:.4rem">Model: <b style="color:var(--text)">${d.model}</b></div>
+      `;
+    } catch(e) {
+      box.innerHTML = `<span class="err">Error: ${e.message}</span>`;
+    }
+  }
+
+  async function predictClustering() {
+    const box = document.getElementById('cl-result');
+    box.classList.remove('hidden');
+    box.innerHTML = '<span class="spinner"></span> Clustering…';
+    try {
+      const r = await fetch(`${base()}/predict/clustering`, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(getFeatures()),
+      });
+      if (!r.ok) throw new Error(await r.text());
+      const d = await r.json();
+      const isAnomaly = d.anomaly_label === -1;
+      box.innerHTML = `
+        <span class="label-chip chip-cluster">KMeans cluster: ${d.kmeans_cluster}</span>
+        <span class="label-chip chip-cluster">GMM cluster: ${d.gmm_cluster}</span>
+        <span class="label-chip ${isAnomaly ? 'chip-anomaly' : 'chip-normal'}">
+          ${isAnomaly ? '⚠ ANOMALY' : '✅ Normal'}
+        </span>
+        <div style="color:var(--muted);font-size:.8rem;margin-top:.5rem">
+          Anomaly score: <b style="color:var(--text)">${d.anomaly_score}</b> &nbsp;|&nbsp;
+          GMM confidence: <b style="color:var(--text)">${(d.gmm_probability*100).toFixed(1)}%</b>
+        </div>
+      `;
+    } catch(e) {
+      box.innerHTML = `<span class="err">Error: ${e.message}</span>`;
+    }
+  }
+
+  async function triggerRetrain() {
+    const box = document.getElementById('ret-result');
+    const obj = document.getElementById('ret_objective').value;
+    box.classList.remove('hidden');
+    box.innerHTML = '<span class="spinner"></span> Training… (this may take a minute)';
+    try {
+      const r = await fetch(`${base()}/retrain`, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({objective: obj}),
+      });
+      if (!r.ok) throw new Error(await r.text());
+      const d = await r.json();
+      box.innerHTML = `
+        <div style="color:#4ade80;font-weight:700">✅ ${d.message}</div>
+        <pre style="font-size:.78rem;margin-top:.5rem;overflow:auto;max-height:180px">${JSON.stringify(d.metrics, null, 2)}</pre>
+      `;
+      checkHealth();
+    } catch(e) {
+      box.innerHTML = `<span class="err">Error: ${e.message}</span>`;
+    }
+  }
+
+  async function fetchModelInfo() {
+    const box = document.getElementById('info-result');
+    box.classList.remove('hidden');
+    box.innerHTML = '<span class="spinner"></span>';
+    try {
+      const r = await fetch(`${base()}/model/info`);
+      const d = await r.json();
+      box.innerHTML = `
+        <b>Regression:</b><br>${d.regression_models.map(m=>`· ${m}`).join('<br>')}
+        <br><br><b>Clustering:</b><br>${d.clustering_models.map(m=>`· ${m}`).join('<br>')}
+        <br><br><b>Features (${d.feature_names.length}):</b><br>
+        <span style="color:var(--muted);font-size:.78rem">${d.feature_names.join(', ')}</span>
+      `;
+    } catch(e) {
+      box.innerHTML = `<span class="err">Error: ${e.message}</span>`;
+    }
+  }
+
+  // Auto-check on load
+  checkHealth();
+</script>
+</body>
+</html>
