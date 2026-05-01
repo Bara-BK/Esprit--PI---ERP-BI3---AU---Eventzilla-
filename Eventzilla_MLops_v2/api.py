@@ -40,13 +40,17 @@ from prometheus_client import (
 from pydantic import BaseModel, Field
 
 from main import (
+    BEST_CLF_PATH,
     BEST_REG_PATH,
+    CLF_SCALER_PATH,
     CL_SCALER_PATH,
+    EXPERIMENT_CLF,
     EXPERIMENT_CL,
     EXPERIMENT_REG,
     KMEANS_PATH,
     NUMERIC_FEATURES,
     REG_SCALER_PATH,
+    predict_classification,
     predict_clustering,
     predict_regression,
     retrain,
@@ -91,6 +95,14 @@ RETRAIN_COUNT = Counter(
     "eventzilla_retrains_total",
     "Total retrain cycles",
     ["objective", "status"],
+)
+CLASSIFICATION_PREDICTION_COUNT = Counter(
+    "eventzilla_classification_predictions_total",
+    "Total classification predictions served",
+)
+CONFIRMATION_RISK_COUNT = Counter(
+    "eventzilla_high_risk_predictions_total",
+    "Reservations flagged as high-risk (KPI M21)",
 )
 MODEL_INFO_GAUGE = Info("eventzilla_model", "Active model information")
 
@@ -159,6 +171,16 @@ class ClusteringResponse(BaseModel):
     features:         Dict[str, float]
 
 
+class ClassificationResponse(BaseModel):
+    confirmation_probability: float
+    prediction:   int      # 1 = Confirmed, 0 = Not Confirmed
+    label:        str
+    high_risk:    bool     # True when prob < 0.35 — triggers KPI M21
+    kpi_m21:      str      # "FLAGGED" or "OK"
+    model:        str
+    features:     Dict[str, float]
+
+
 class BatchRegressionRequest(BaseModel):
     samples: List[FeatureInput]
 
@@ -170,7 +192,7 @@ class BatchRegressionResponse(BaseModel):
 class RetrainRequest(BaseModel):
     objective: str = Field(
         "all",
-        description="'regression', 'clustering', or 'all'",
+        description="'classification', 'regression', 'clustering', or 'all'",
         example="all",
     )
 
@@ -183,16 +205,18 @@ class RetrainResponse(BaseModel):
 
 
 class HealthResponse(BaseModel):
-    status:            str
-    regression_ready:  bool
-    clustering_ready:  bool
+    status:                str
+    classification_ready:  bool
+    regression_ready:      bool
+    clustering_ready:      bool
 
 
 class ModelInfoResponse(BaseModel):
-    regression_models:  List[str]
-    clustering_models:  List[str]
-    feature_names:      List[str]
-    experiments:        Dict[str, str]
+    classification_models: List[str]
+    regression_models:     List[str]
+    clustering_models:     List[str]
+    feature_names:         List[str]
+    experiments:           Dict[str, str]
 
 
 # ── Lifespan ───────────────────────────────────────────────────────────────────
@@ -200,14 +224,19 @@ class ModelInfoResponse(BaseModel):
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     log.info("Starting EventZilla Multi-Model API ...")
+    clf_ready = os.path.exists(BEST_CLF_PATH) and os.path.exists(CLF_SCALER_PATH)
     reg_ready = os.path.exists(BEST_REG_PATH) and os.path.exists(REG_SCALER_PATH)
     cl_ready  = os.path.exists(KMEANS_PATH) and os.path.exists(CL_SCALER_PATH)
     MODEL_INFO_GAUGE.info({
-        "regression_ready": str(reg_ready),
-        "clustering_ready": str(cl_ready),
-        "regression_experiment": EXPERIMENT_REG,
-        "clustering_experiment": EXPERIMENT_CL,
+        "classification_ready": str(clf_ready),
+        "regression_ready":     str(reg_ready),
+        "clustering_ready":     str(cl_ready),
+        "classification_experiment": EXPERIMENT_CLF,
+        "regression_experiment":     EXPERIMENT_REG,
+        "clustering_experiment":     EXPERIMENT_CL,
     })
+    if not clf_ready:
+        log.warning("No classification models found. Call POST /retrain first.")
     if not reg_ready:
         log.warning("No regression models found. Call POST /retrain first.")
     if not cl_ready:
@@ -221,11 +250,12 @@ app = FastAPI(
     title="EventZilla MLOps API",
     description=(
         "Multi-model REST API for EventZilla DW.\n\n"
+        "**Classification (CLF1–CLF3):** predict reservation confirmation (`is_acceptee`).\n"
         "**Regression (REG1–REG3):** predict `service_price`.\n"
-        "**Clustering (CL1–CL6):** segment reservations + anomaly detection.\n\n"
+        "**Clustering (CL1, CL2, CL6):** segment reservations + anomaly detection.\n\n"
         "Metrics available at `/metrics` for Prometheus."
     ),
-    version="1.0.0",
+    version="2.0.0",
     lifespan=lifespan,
 )
 
@@ -269,28 +299,59 @@ def metrics():
 
 @app.get("/health", response_model=HealthResponse, tags=["System"])
 def health():
-    """Liveness + readiness check for both model groups."""
+    """Liveness + readiness check for all three model groups."""
+    clf_ready = os.path.exists(BEST_CLF_PATH) and os.path.exists(CLF_SCALER_PATH)
     reg_ready = os.path.exists(BEST_REG_PATH) and os.path.exists(REG_SCALER_PATH)
     cl_ready  = os.path.exists(KMEANS_PATH) and os.path.exists(CL_SCALER_PATH)
-    return {"status": "ok", "regression_ready": reg_ready, "clustering_ready": cl_ready}
+    return {
+        "status": "ok",
+        "classification_ready": clf_ready,
+        "regression_ready":     reg_ready,
+        "clustering_ready":     cl_ready,
+    }
 
 
 @app.get("/model/info", response_model=ModelInfoResponse, tags=["System"])
 def model_info():
     """Return information about all available models and features."""
     return {
+        "classification_models": [
+            "LogisticRegression (CLF1)",
+            "HistGradientBoosting (CLF2)",
+            "GradientBoosting (CLF3)",
+        ],
         "regression_models": ["Ridge (REG1)", "Lasso (REG1)", "RandomForest (REG2)", "XGBoost (REG3)"],
         "clustering_models": [
-            "KMeans-Constrained (CL1)", "GMM-SemiSupervised (CL2)",
-            "DBSCAN+LabelProp (CL3)", "HAC (CL4)",
-            "SpectralClustering (CL5)", "IsolationForest (CL6)",
+            "KMeans-Constrained (CL1)",
+            "GMM-SemiSupervised (CL2)",
+            "IsolationForest (CL6)",
         ],
         "feature_names": NUMERIC_FEATURES,
         "experiments": {
-            "regression": EXPERIMENT_REG,
-            "clustering": EXPERIMENT_CL,
+            "classification": EXPERIMENT_CLF,
+            "regression":     EXPERIMENT_REG,
+            "clustering":     EXPERIMENT_CL,
         },
     }
+
+
+@app.post("/predict/classification", response_model=ClassificationResponse, tags=["Prediction"])
+def predict_clf(req: FeatureInput):
+    """
+    Predict reservation confirmation probability (is_acceptee).
+    Returns risk score, label (Confirmed / Not Confirmed), and KPI M21 flag.
+    Best model is auto-selected from LogisticRegression / HistGBM / GradientBoosting.
+    """
+    try:
+        result = predict_classification(req.to_list())
+        CLASSIFICATION_PREDICTION_COUNT.inc()
+        if result["high_risk"]:
+            CONFIRMATION_RISK_COUNT.inc()
+        return result
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Classification error: {exc}")
 
 
 @app.post("/predict/regression", response_model=RegressionResponse, tags=["Prediction"])
@@ -359,18 +420,19 @@ def trigger_retrain(req: RetrainRequest):
     objective: 'regression' | 'clustering' | 'all'
     """
     objective = req.objective
-    if objective not in ("regression", "clustering", "all"):
+    if objective not in ("classification", "regression", "clustering", "all"):
         raise HTTPException(
             status_code=422,
-            detail="objective must be 'regression', 'clustering', or 'all'",
+            detail="objective must be 'classification', 'regression', 'clustering', or 'all'",
         )
     try:
         log.info("Retrain triggered: objective=%s", objective)
         metrics = retrain(objective)
         RETRAIN_COUNT.labels(objective=objective, status="success").inc()
         MODEL_INFO_GAUGE.info({
-            "regression_ready": str(os.path.exists(BEST_REG_PATH)),
-            "clustering_ready": str(os.path.exists(KMEANS_PATH)),
+            "classification_ready": str(os.path.exists(BEST_CLF_PATH)),
+            "regression_ready":     str(os.path.exists(BEST_REG_PATH)),
+            "clustering_ready":     str(os.path.exists(KMEANS_PATH)),
         })
         return {
             "status":    "success",

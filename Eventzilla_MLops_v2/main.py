@@ -1,8 +1,13 @@
 """
 MLOps Workshop - main.py (EventZilla Edition)
-Multi-model pipeline: 3 Regression + 6 Clustering models on EventZilla DW data.
+Multi-model pipeline: 3 Classification + 4 Regression + 3 Clustering models.
 
 Objectives:
+  CLASSIFICATION  (target: is_acceptee — reservation confirmation)
+    CLF1 — Logistic Regression
+    CLF2 — HistGradientBoosting
+    CLF3 — GradientBoosting
+
   REGRESSION  (target: service_price)
     REG1 — Ridge & Lasso
     REG2 — Random Forest Regressor
@@ -11,19 +16,15 @@ Objectives:
   CLUSTERING  (target: reservation segmentation / anomaly detection)
     CL1 — Constrained K-Means (Semi-Supervised)
     CL2 — Semi-Supervised GMM
-    CL3 — DBSCAN + Label Propagation
-    CL4 — Hierarchical Agglomerative Clustering
-    CL5 — Spectral Clustering
     CL6 — Isolation Forest (Anomaly Detection)
 
 Public surface:
-  preprocess()            -> data splits + scaler
-  train(objective)        -> train one objective group ("regression" | "clustering")
-  evaluate(objective)     -> evaluate saved models for that group
-  predict_regression(f)   -> regression inference (uses best saved reg model)
-  predict_clustering(f)   -> cluster assignment (uses best saved cl model)
-  retrain(objective)      -> full cycle for one objective
-  retrain_all()           -> full cycle for every objective
+  preprocess()               -> data splits + scaler
+  predict_classification(f)  -> confirm/risk prediction (best saved clf model)
+  predict_regression(f)      -> regression inference (best saved reg model)
+  predict_clustering(f)      -> cluster assignment (best saved cl model)
+  retrain(objective)         -> full cycle for one objective
+  retrain_all()              -> full cycle for every objective
 """
 
 import argparse
@@ -43,25 +44,27 @@ import mlflow
 import mlflow.sklearn
 import numpy as np
 import pandas as pd
-from sklearn.cluster import (
-    AgglomerativeClustering,
-    DBSCAN,
-    KMeans,
-    SpectralClustering,
+from sklearn.cluster import KMeans
+from sklearn.ensemble import (
+    GradientBoostingClassifier,
+    HistGradientBoostingClassifier,
+    IsolationForest,
+    RandomForestRegressor,
 )
-from sklearn.ensemble import IsolationForest, RandomForestRegressor
-from sklearn.linear_model import Lasso, Ridge
+from sklearn.linear_model import Lasso, LogisticRegression, Ridge
 from sklearn.metrics import (
+    accuracy_score,
     davies_bouldin_score,
+    f1_score,
     mean_absolute_error,
     mean_squared_error,
     r2_score,
+    roc_auc_score,
     silhouette_score,
 )
 from sklearn.mixture import GaussianMixture
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder, StandardScaler
-from sklearn.semi_supervised import LabelPropagation
 
 warnings.filterwarnings("ignore")
 
@@ -102,15 +105,12 @@ XGB_LR           = float(os.getenv("XGB_LR", 0.1))
 # Clustering
 KMEANS_K      = int(os.getenv("KMEANS_K", 3))
 GMM_K         = int(os.getenv("GMM_K", 3))
-DBSCAN_EPS    = float(os.getenv("DBSCAN_EPS", 1.5))
-DBSCAN_MIN    = int(os.getenv("DBSCAN_MIN_SAMPLES", 10))
-HAC_K         = int(os.getenv("HAC_K", 3))
-# Max rows for memory-heavy clustering (Spectral builds an N×N matrix)
-CLUSTERING_MAX_SAMPLES = int(os.getenv("CLUSTERING_MAX_SAMPLES", 5000))
-SPECTRAL_K    = int(os.getenv("SPECTRAL_K", 3))
 IF_CONTAM     = float(os.getenv("IF_CONTAMINATION", 0.05))
+# Max rows for memory-heavy clustering
+CLUSTERING_MAX_SAMPLES = int(os.getenv("CLUSTERING_MAX_SAMPLES", 5000))
 
 # ── Experiment names ───────────────────────────────────────────────────────────
+EXPERIMENT_CLF = "eventzilla-classification"
 EXPERIMENT_REG = "eventzilla-regression"
 EXPERIMENT_CL  = "eventzilla-clustering"
 
@@ -128,12 +128,16 @@ REG_SCALER_PATH = os.path.join(MODEL_DIR, "reg_scaler.pkl")
 # We track the "best" regression model path for the /predict endpoint
 BEST_REG_PATH   = os.path.join(MODEL_DIR, "best_reg_model.pkl")
 
+# Classification
+LR_PATH        = os.path.join(MODEL_DIR, "clf_lr.pkl")
+HGB_PATH       = os.path.join(MODEL_DIR, "clf_hgb.pkl")
+GBM_PATH       = os.path.join(MODEL_DIR, "clf_gbm.pkl")
+CLF_SCALER_PATH = os.path.join(MODEL_DIR, "clf_scaler.pkl")
+BEST_CLF_PATH  = os.path.join(MODEL_DIR, "best_clf_model.pkl")
+
 # Clustering
 KMEANS_PATH    = os.path.join(MODEL_DIR, "kmeans.pkl")
 GMM_PATH       = os.path.join(MODEL_DIR, "gmm.pkl")
-DBSCAN_PATH    = os.path.join(MODEL_DIR, "dbscan.pkl")
-HAC_PATH       = os.path.join(MODEL_DIR, "hac.pkl")
-SPECTRAL_PATH  = os.path.join(MODEL_DIR, "spectral.pkl")
 IF_PATH        = os.path.join(MODEL_DIR, "isolation_forest.pkl")
 CL_SCALER_PATH = os.path.join(MODEL_DIR, "cl_scaler.pkl")
 
@@ -328,7 +332,165 @@ def preprocess():
 
     return X_tr, X_te, y_tr, y_te, X_cl, labels_partial, reg_scaler, cl_scaler, df
 
+# ── Classification training ───────────────────────────────────────────────────
+
+CLF_TARGET = "is_acceptee"
+
+# All 17 features used by the notebooks (same as ALL_FEATURES in Model1/2/3)
+CLF_FEATURES = [
+    "log_service_price", "log_budget", "log_ticket_price",
+    "price_budget_ratio", "fill_rate", "capacity_clipped",
+    "month", "season", "quarter",
+    "event_type_enc", "subcat_enc", "svctype_enc", "city_enc",
+    "prov_confirm_hist", "avg_provider_rating", "avg_resolution_days",
+    "has_finance_data",
+]
+
+
+def _build_clf_features(df: pd.DataFrame) -> np.ndarray:
+    """Build the 17-feature matrix that all 3 classification models expect."""
+    from sklearn.preprocessing import LabelEncoder
+    out = df.copy()
+    # Log transforms
+    for col in ["service_price", "budget", "ticket_price"]:
+        if col in out.columns:
+            out[f"log_{col}"] = np.log1p(out[col].clip(lower=0))
+        else:
+            out[f"log_{col}"] = 0.0
+    # Derived
+    svc_price = out.get("service_price", pd.Series(0, index=out.index))
+    budget_col = out.get("budget", pd.Series(1, index=out.index))
+    capacity   = out.get("capacity", pd.Series(200, index=out.index))
+    booked     = out.get("bookedcount", pd.Series(0, index=out.index))
+    out["price_budget_ratio"] = svc_price / budget_col.clip(lower=1)
+    out["fill_rate"]          = booked / capacity.clip(lower=1)
+    out["capacity_clipped"]   = capacity.clip(upper=capacity.quantile(0.99) if len(capacity) > 1 else 1000)
+    out["season"]             = out["month"].map({12: 4, 1: 1, 2: 1, 3: 2, 4: 2, 5: 2,
+                                                   6: 3, 7: 3, 8: 3, 9: 4, 10: 4, 11: 4})
+    out["has_finance_data"]   = (budget_col > 0).astype(int)
+    # Target-encode categoricals using confirmation rate
+    if CLF_TARGET in out.columns:
+        for raw, enc in [("service_type", "svctype_enc"), ("city", "city_enc"),
+                         ("event_type", "event_type_enc"),
+                         ("nom_subcategory", "subcat_enc")]:
+            if raw in out.columns:
+                rate = out.groupby(raw)[CLF_TARGET].transform("mean")
+                out[enc] = rate
+            elif enc not in out.columns:
+                out[enc] = 0.0
+        # Provider historical confirm rate
+        prov_hist = out.groupby("prestataire_id")[CLF_TARGET].transform("mean")             if "prestataire_id" in out.columns else pd.Series(0.37, index=out.index)
+        out["prov_confirm_hist"] = prov_hist
+    else:
+        for enc in ["svctype_enc", "city_enc", "event_type_enc", "subcat_enc", "prov_confirm_hist"]:
+            if enc not in out.columns:
+                out[enc] = 0.0
+    return out[CLF_FEATURES].fillna(0).values.astype(float)
+
+
+def _train_classification(X_tr, y_tr, log_mlflow: bool = True) -> dict:
+    """Train LogisticRegression, HistGBM, and GradientBoosting classifiers."""
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.utils.class_weight import compute_sample_weight
+
+    models = {}
+    sw = compute_sample_weight("balanced", y_tr)
+
+    # CLF1 — Logistic Regression (needs scaling)
+    clf_scaler = StandardScaler()
+    X_scaled = clf_scaler.fit_transform(X_tr)
+    lr = LogisticRegression(
+        C=0.1, penalty="l2", solver="liblinear",
+        class_weight="balanced", max_iter=1000, random_state=RANDOM_STATE,
+    )
+    lr.fit(X_scaled, y_tr)
+    models["lr"] = (lr, clf_scaler)   # tuple: (model, scaler)
+    if log_mlflow:
+        mlflow.log_param("lr_C", 0.1)
+        mlflow.log_param("lr_penalty", "l2")
+    log.info("CLF1 — Logistic Regression trained")
+
+    # CLF2 — HistGradientBoosting (no scaling needed)
+    hgb = HistGradientBoostingClassifier(
+        max_iter=200, max_depth=5, learning_rate=0.05,
+        random_state=RANDOM_STATE,
+    )
+    hgb.fit(X_tr, y_tr, sample_weight=sw)
+    models["hgb"] = hgb
+    if log_mlflow:
+        mlflow.log_param("hgb_max_iter", 200)
+        mlflow.log_param("hgb_max_depth", 5)
+    log.info("CLF2 — HistGradientBoosting trained")
+
+    # CLF3 — GradientBoosting
+    gbm = GradientBoostingClassifier(
+        n_estimators=100, max_depth=4, learning_rate=0.1,
+        random_state=RANDOM_STATE,
+    )
+    gbm.fit(X_tr, y_tr, sample_weight=sw)
+    models["gbm"] = gbm
+    if log_mlflow:
+        mlflow.log_param("gbm_n_estimators", 100)
+        mlflow.log_param("gbm_max_depth", 4)
+    log.info("CLF3 — GradientBoosting trained")
+
+    return models, clf_scaler
+
+
+def _eval_classification(models_bundle: tuple, X_te, y_te, log_mlflow: bool = True) -> dict:
+    """Evaluate all classifiers; returns metrics dict with _best key."""
+    models, clf_scaler = models_bundle
+    metrics: dict = {}
+    best_name, best_auc = None, -1.0
+
+    for name, model_obj in models.items():
+        # LR is a (model, scaler) tuple
+        if isinstance(model_obj, tuple):
+            model, scaler = model_obj
+            X_in = scaler.transform(X_te)
+        else:
+            model, X_in = model_obj, X_te
+
+        y_prob = model.predict_proba(X_in)[:, 1]
+        y_pred = model.predict(X_in)
+        auc   = float(roc_auc_score(y_te, y_prob))
+        acc   = float(accuracy_score(y_te, y_pred))
+        f1    = float(f1_score(y_te, y_pred, zero_division=0))
+        metrics[name] = {"roc_auc": round(auc, 4), "accuracy": round(acc, 4), "f1": round(f1, 4)}
+        log.info("[%s] ROC-AUC=%.4f  Acc=%.4f  F1=%.4f", name, auc, acc, f1)
+
+        if log_mlflow:
+            mlflow.log_metric(f"{name}_roc_auc", auc)
+            mlflow.log_metric(f"{name}_accuracy", acc)
+            mlflow.log_metric(f"{name}_f1", f1)
+
+        if auc > best_auc:
+            best_auc, best_name = auc, name
+
+    metrics["_best"] = best_name
+    log.info("Best classification model: %s (ROC-AUC=%.4f)", best_name, best_auc)
+    return metrics
+
+
+def _save_classification_models(models_bundle: tuple, best_name: str):
+    """Persist all classifiers and the shared scaler."""
+    models, clf_scaler = models_bundle
+    path_map = {"lr": LR_PATH, "hgb": HGB_PATH, "gbm": GBM_PATH}
+    for name, model_obj in models.items():
+        # For LR, save only the model part (scaler saved separately)
+        obj = model_obj[0] if isinstance(model_obj, tuple) else model_obj
+        joblib.dump(obj, path_map[name])
+        log.info("Saved %s -> %s", name, path_map[name])
+    joblib.dump(clf_scaler, CLF_SCALER_PATH)
+    log.info("Saved clf_scaler -> %s", CLF_SCALER_PATH)
+    best_obj = models[best_name]
+    best_model = best_obj[0] if isinstance(best_obj, tuple) else best_obj
+    joblib.dump(best_model, BEST_CLF_PATH)
+    log.info("Best classification model (%s) saved -> %s", best_name, BEST_CLF_PATH)
+
+
 # ── Regression training ────────────────────────────────────────────────────────
+
 
 def _train_regression(X_tr, y_tr, log_mlflow: bool = True) -> dict:
     """Train Ridge, Lasso, RandomForest (and XGBoost if available)."""
@@ -411,9 +573,8 @@ def _eval_regression(models: dict, X_te, y_te, log_mlflow: bool = True) -> dict:
 # ── Clustering training ────────────────────────────────────────────────────────
 
 def _train_clustering(X_cl, labels_partial, log_mlflow: bool = True) -> dict:
-    """Train all 6 clustering models."""
+    """Train CL1 (KMeans), CL2 (GMM), CL6 (IsolationForest)."""
     models = {}
-    labeled_mask = labels_partial != -1
 
     # ── CL1: Constrained K-Means (label-seeded init) ──
     labeled_0 = X_cl[(labels_partial == 0)]
@@ -423,7 +584,6 @@ def _train_clustering(X_cl, labels_partial, log_mlflow: bool = True) -> dict:
         seeds.append(labeled_0.mean(axis=0))
     if len(labeled_1) > 0:
         seeds.append(labeled_1.mean(axis=0))
-    # Fill remaining centroids randomly
     n_extra = max(0, KMEANS_K - len(seeds))
     rng = np.random.default_rng(RANDOM_STATE)
     extra = X_cl[rng.choice(len(X_cl), n_extra, replace=False)]
@@ -450,48 +610,14 @@ def _train_clustering(X_cl, labels_partial, log_mlflow: bool = True) -> dict:
     if log_mlflow:
         mlflow.log_param("gmm_k", GMM_K)
 
-    # ── CL3: DBSCAN + Label Propagation ──
-    dbscan = DBSCAN(eps=DBSCAN_EPS, min_samples=DBSCAN_MIN)
-    dbscan.fit(X_cl)
-    # Store label propagation model if enough labeled data
-    lp_model = None
-    if labeled_mask.sum() > 10:
-        lp = LabelPropagation(kernel="rbf", max_iter=500)
-        try:
-            lp.fit(X_cl, labels_partial)
-            lp_model = lp
-        except Exception as exc:
-            log.warning("LabelPropagation failed: %s", exc)
-    models["dbscan"] = (dbscan, lp_model)
-    if log_mlflow:
-        mlflow.log_param("dbscan_eps", DBSCAN_EPS)
-        mlflow.log_param("dbscan_min_samples", DBSCAN_MIN)
-
-    # ── CL4: Hierarchical Agglomerative Clustering ──
-    hac = AgglomerativeClustering(n_clusters=HAC_K, linkage="ward")
-    hac.fit(X_cl)
-    models["hac"] = hac
-    if log_mlflow:
-        mlflow.log_param("hac_k", HAC_K)
-
-    # ── CL5: Spectral Clustering ──
-    spectral = SpectralClustering(
-        n_clusters=SPECTRAL_K, affinity="rbf",
-        random_state=RANDOM_STATE, n_init=5,
-    )
-    spectral.fit(X_cl)
-    models["spectral"] = spectral
-    if log_mlflow:
-        mlflow.log_param("spectral_k", SPECTRAL_K)
-
-    # ── CL6: Isolation Forest ──
+    # ── CL6: Isolation Forest (Anomaly Detection) ──
     iso = IsolationForest(contamination=IF_CONTAM, random_state=RANDOM_STATE, n_jobs=-1)
     iso.fit(X_cl)
     models["isolation_forest"] = iso
     if log_mlflow:
         mlflow.log_param("if_contamination", IF_CONTAM)
 
-    log.info("Clustering models trained: %s", [k for k in models if k != "dbscan" or True])
+    log.info("Clustering models trained: %s", list(models.keys()))
     return models
 
 
@@ -515,19 +641,9 @@ def _eval_clustering(models: dict, X_cl, log_mlflow: bool = True) -> dict:
             mlflow.log_metric(f"{name}_davies_bouldin", db)
         return {"silhouette": sil, "davies_bouldin": db}
 
-    # KMeans
     results["kmeans"] = _safe_metrics(models["kmeans"].labels_, "kmeans")
-    # GMM
     gmm_labels = models["gmm"].predict(X_cl)
     results["gmm"] = _safe_metrics(gmm_labels, "gmm")
-    # DBSCAN
-    dbscan_obj, _ = models["dbscan"]
-    results["dbscan"] = _safe_metrics(dbscan_obj.labels_, "dbscan")
-    # HAC
-    results["hac"] = _safe_metrics(models["hac"].labels_, "hac")
-    # Spectral
-    results["spectral"] = _safe_metrics(models["spectral"].labels_, "spectral")
-    # Isolation Forest: use predicted labels (1 = normal, -1 = anomaly)
     if_labels = models["isolation_forest"].predict(X_cl)
     results["isolation_forest"] = _safe_metrics(if_labels, "isolation_forest")
 
@@ -552,33 +668,62 @@ def _save_clustering_models(models: dict, cl_scaler):
     mapping = {
         "kmeans":           KMEANS_PATH,
         "gmm":              GMM_PATH,
-        "hac":              HAC_PATH,
-        "spectral":         SPECTRAL_PATH,
         "isolation_forest": IF_PATH,
     }
     for name, path in mapping.items():
         if name in models:
             joblib.dump(models[name], path)
             log.info("Saved %s -> %s", name, path)
-    if "dbscan" in models:
-        joblib.dump(models["dbscan"], DBSCAN_PATH)
-        log.info("Saved dbscan -> %s", DBSCAN_PATH)
     joblib.dump(cl_scaler, CL_SCALER_PATH)
 
 # ── Public API: retrain ────────────────────────────────────────────────────────
 
 def retrain(objective: str = "all"):
     """
-    Full retrain cycle for 'regression', 'clustering', or 'all'.
+    Full retrain cycle for 'classification', 'regression', 'clustering', or 'all'.
     Returns dict with metrics for the objective(s) trained.
     """
-    assert objective in ("regression", "clustering", "all"), \
-        f"objective must be 'regression', 'clustering', or 'all', got '{objective}'"
+    assert objective in ("classification", "regression", "clustering", "all"), \
+        f"objective must be 'classification', 'regression', 'clustering', or 'all', got '{objective}'"
 
     mlflow.set_tracking_uri(_resolve_mlflow_tracking_uri())
     results = {}
 
-    X_tr, X_te, y_tr, y_te, X_cl, labels_partial, reg_scaler, cl_scaler, _ = preprocess()
+    X_tr, X_te, y_tr, y_te, X_cl, labels_partial, reg_scaler, cl_scaler, df_raw = preprocess()
+
+    # ── Classification ──
+    if objective in ("classification", "all"):
+        # Build classification feature matrix from raw data
+        clf_features_tr = _build_clf_features(df_raw.iloc[:int(len(df_raw) * (1 - TEST_SIZE))])
+        clf_features_te = _build_clf_features(df_raw.iloc[int(len(df_raw) * (1 - TEST_SIZE)):])
+        y_clf_tr = df_raw[CLF_TARGET].iloc[:int(len(df_raw) * (1 - TEST_SIZE))].astype(int).values
+        y_clf_te = df_raw[CLF_TARGET].iloc[int(len(df_raw) * (1 - TEST_SIZE)):].astype(int).values
+
+        mlflow.set_experiment(EXPERIMENT_CLF)
+        with mlflow.start_run(run_name="classification-retrain"):
+            mlflow.log_param("objective", "classification")
+            mlflow.log_param("test_size", TEST_SIZE)
+            clf_bundle = _train_classification(clf_features_tr, y_clf_tr, log_mlflow=True)
+            clf_metrics = _eval_classification(clf_bundle, clf_features_te, y_clf_te, log_mlflow=True)
+
+            best_clf = clf_metrics["_best"]
+            _save_classification_models(clf_bundle, best_clf)
+
+            # Log best model artifact
+            models_dict, _ = clf_bundle
+            best_obj = models_dict[best_clf]
+            best_model_obj = best_obj[0] if isinstance(best_obj, tuple) else best_obj
+            mlflow.sklearn.log_model(best_model_obj, f"best_clf_{best_clf}")
+            run_id = mlflow.active_run().info.run_id
+            log.info("Classification MLflow run_id: %s", run_id)
+            try:
+                mv = mlflow.register_model(
+                    f"runs:/{run_id}/best_clf_{best_clf}", "eventzilla-classification"
+                )
+                log.info("Registered classification model version %s", mv.version)
+            except Exception as exc:
+                log.warning("Classification model registration skipped: %s", exc)
+        results["classification"] = clf_metrics
 
     # ── Regression ──
     if objective in ("regression", "all"):
@@ -673,6 +818,51 @@ def retrain_all():
 
 # ── Public API: predict ────────────────────────────────────────────────────────
 
+def predict_classification(features: list) -> dict:
+    """
+    Predict reservation confirmation probability using the best saved classifier.
+    features: list of floats matching NUMERIC_FEATURES order (same as regression).
+    Internally converts to the 17-feature CLF_FEATURES space.
+    """
+    if not os.path.exists(BEST_CLF_PATH):
+        raise FileNotFoundError(
+            f"No classification model at {BEST_CLF_PATH}. Run retrain first."
+        )
+    model = joblib.load(BEST_CLF_PATH)
+    # Build a single-row DataFrame from NUMERIC_FEATURES, then derive CLF_FEATURES
+    row = dict(zip(NUMERIC_FEATURES, features))
+    df_row = pd.DataFrame([row])
+    # Map encoded ints back to category names for target-encoding logic
+    # (we skip actual re-encoding here and pass numeric codes as-is)
+    df_row["service_price"] = df_row.get("ticket_price", 0)  # approximate
+    df_row["prestataire_id"] = 0
+    df_row[CLF_TARGET] = 0  # dummy — not used in inference path
+    X = _build_clf_features(df_row)
+
+    # LR needs the saved scaler
+    if os.path.exists(CLF_SCALER_PATH):
+        scaler = joblib.load(CLF_SCALER_PATH)
+        try:
+            X_in = scaler.transform(X)
+        except Exception:
+            X_in = X
+    else:
+        X_in = X
+
+    prob = float(model.predict_proba(X_in)[0, 1])
+    prediction = int(model.predict(X_in)[0])
+    high_risk = prob < 0.35
+    return {
+        "confirmation_probability": round(prob, 4),
+        "prediction": prediction,
+        "label": "Confirmed" if prediction == 1 else "Not Confirmed",
+        "high_risk": high_risk,
+        "kpi_m21": "FLAGGED" if high_risk else "OK",
+        "model": type(model).__name__,
+        "features": dict(zip(NUMERIC_FEATURES, features)),
+    }
+
+
 def predict_regression(features: list) -> dict:
     """
     Inference with the best saved regression model.
@@ -728,10 +918,10 @@ if __name__ == "__main__":
     parser.add_argument(
         "command",
         choices=["preprocess", "retrain", "retrain-all",
-                 "predict-regression", "predict-clustering"],
+                 "predict-classification", "predict-regression", "predict-clustering"],
     )
     parser.add_argument("--objective", default="all",
-                        choices=["regression", "clustering", "all"])
+                        choices=["classification", "regression", "clustering", "all"])
     parser.add_argument(
         "--features",
         type=str,
