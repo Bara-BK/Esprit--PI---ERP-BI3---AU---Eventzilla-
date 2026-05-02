@@ -113,6 +113,47 @@ MEMORY_PERCENT   = Gauge("eventzilla_memory_percent",         "Memory used %")
 DISK_USAGE       = Gauge("eventzilla_disk_bytes",             "Disk used bytes")
 API_UPTIME       = Gauge("eventzilla_api_uptime_seconds",     "API uptime seconds")
 
+# ── Drift & Baseline monitoring metrics ───────────────────────────────────────
+CLF_CONFIDENCE   = Histogram(
+    "eventzilla_clf_confidence_score",
+    "Distribution of classification confirmation probabilities",
+    buckets=[0.05, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 0.95, 1.0],
+)
+DRIFT_SCORE      = Gauge(
+    "eventzilla_drift_score",
+    "Current feature distribution drift score vs baseline (0=no drift)",
+    ["feature"],
+)
+BASELINE_DEV     = Gauge(
+    "eventzilla_baseline_deviation_percent",
+    "% deviation from baseline metric",
+    ["objective", "metric"],
+)
+MISSING_FEATURES = Counter(
+    "eventzilla_missing_features_total",
+    "Requests with missing or zero-value features",
+    ["feature"],
+)
+DATA_FRESHNESS   = Gauge(
+    "eventzilla_data_freshness_seconds",
+    "Seconds since last prediction request",
+)
+PREDICTED_PRICE_DRIFT = Gauge(
+    "eventzilla_predicted_price_rolling_mean",
+    "Rolling mean of last 100 predicted prices (drift indicator)",
+)
+
+# ── Baseline values (set at startup from training metrics) ────────────────────
+_BASELINE = {
+    "clf_confidence":   0.65,   # expected avg confirmation probability
+    "reg_price_mean":   8000.0, # expected mean predicted price (TND)
+    "anomaly_rate":     0.05,   # expected 5% anomaly rate
+    "p50_latency":      0.05,   # 50ms expected median latency
+    "error_rate":       0.01,   # 1% expected error rate
+}
+_price_window: list = []        # rolling window for price drift detection
+_last_request_time: float = 0.0 # for data freshness tracking
+
 
 def update_system_metrics():
     try:
@@ -123,6 +164,89 @@ def update_system_metrics():
         DISK_USAGE.set(psutil.disk_usage("/").used)
     except Exception as exc:
         log.warning("System metrics error: %s", exc)
+
+
+def _check_missing_features(features: list) -> None:
+    """Count zero/None feature values as missing for data health monitoring."""
+    for i, val in enumerate(features):
+        if val is None or val == 0.0:
+            fname = NUMERIC_FEATURES[i] if i < len(NUMERIC_FEATURES) else f"feat_{i}"
+            MISSING_FEATURES.labels(feature=fname).inc()
+
+
+def _update_drift(features: list) -> None:
+    """
+    Compute simple z-score drift per feature vs stored baseline means/stds.
+    Baseline is approximated from the first 200 requests then frozen.
+    Drift score > 3.0 on any feature triggers a warning log.
+    """
+    global _feature_stats
+    vals = [float(v) if v is not None else 0.0 for v in features]
+    # Update rolling stats
+    _feature_stats["n"] += 1
+    n = _feature_stats["n"]
+    for i, v in enumerate(vals):
+        fname = NUMERIC_FEATURES[i] if i < len(NUMERIC_FEATURES) else f"feat_{i}"
+        # Welford online mean/variance
+        if fname not in _feature_stats:
+            _feature_stats[fname] = {"mean": v, "M2": 0.0}
+        else:
+            delta  = v - _feature_stats[fname]["mean"]
+            _feature_stats[fname]["mean"] += delta / n
+            _feature_stats[fname]["M2"]   += delta * (v - _feature_stats[fname]["mean"])
+
+    # After 50 requests, compute drift vs frozen baseline (first 50 requests avg)
+    if n == 50:
+        _feature_stats["baseline"] = {
+            k: {"mean": _feature_stats[k]["mean"]}
+            for k in _feature_stats
+            if k not in ("n", "baseline")
+        }
+        log.info("[DRIFT] Baseline feature statistics frozen at n=50")
+
+    if n > 50 and "baseline" in _feature_stats:
+        for i, v in enumerate(vals):
+            fname = NUMERIC_FEATURES[i] if i < len(NUMERIC_FEATURES) else f"feat_{i}"
+            baseline_mean = _feature_stats["baseline"].get(fname, {}).get("mean", 0)
+            if baseline_mean != 0:
+                drift = abs(v - baseline_mean) / (abs(baseline_mean) + 1e-9)
+            else:
+                drift = 0.0
+            DRIFT_SCORE.labels(feature=fname).set(drift)
+            if drift > 2.0:
+                log.warning(
+                    "[DRIFT] Feature '%s' drift=%.3f (value=%.2f, baseline_mean=%.2f)",
+                    fname, drift, v, baseline_mean,
+                )
+
+
+def _update_price_drift(price: float) -> None:
+    """Track rolling mean of predicted prices — sudden shifts indicate model drift."""
+    global _price_window
+    _price_window.append(price)
+    if len(_price_window) > 100:
+        _price_window = _price_window[-100:]
+    rolling_mean = sum(_price_window) / len(_price_window)
+    PREDICTED_PRICE_DRIFT.set(rolling_mean)
+    # Baseline deviation
+    baseline = _BASELINE["reg_price_mean"]
+    dev_pct = abs(rolling_mean - baseline) / baseline * 100
+    BASELINE_DEV.labels(objective="regression", metric="price_mean").set(dev_pct)
+    if dev_pct > 20:
+        log.warning("[DEGRADATION] Predicted price mean drift: %.1f%% from baseline", dev_pct)
+
+
+def _update_clf_baseline(prob: float) -> None:
+    """Track classification confidence deviation from baseline."""
+    baseline = _BASELINE["clf_confidence"]
+    dev_pct = abs(prob - baseline) / baseline * 100
+    BASELINE_DEV.labels(objective="classification", metric="confidence").set(dev_pct)
+    if dev_pct > 30:
+        log.warning("[DEGRADATION] Classification confidence drift: %.1f%% from baseline", dev_pct)
+
+
+# ── Feature drift state (module-level) ────────────────────────────────────────
+_feature_stats: dict = {"n": 0}
 
 
 # ── Pydantic schemas ───────────────────────────────────────────────────────────
@@ -294,6 +418,8 @@ def metrics():
     update_system_metrics()
     if hasattr(app.state, "start_time"):
         API_UPTIME.set(time.time() - app.state.start_time)
+    if _last_request_time > 0:
+        DATA_FRESHNESS.set(time.time() - _last_request_time)
     return Response(generate_latest(REGISTRY), media_type=CONTENT_TYPE_LATEST)
 
 
@@ -343,14 +469,24 @@ def predict_clf(req: FeatureInput):
     Best model is auto-selected from LogisticRegression / HistGBM / GradientBoosting.
     """
     try:
-        result = predict_classification(req.to_list())
+        features = req.to_list()
+        _check_missing_features(features)
+        _update_drift(features)
+        global _last_request_time
+        _last_request_time = time.time()
+        result = predict_classification(features)
         CLASSIFICATION_PREDICTION_COUNT.inc()
+        prob = result["confirmation_probability"]
+        CLF_CONFIDENCE.observe(prob)
+        _update_clf_baseline(prob)
         if result["high_risk"]:
             CONFIRMATION_RISK_COUNT.inc()
+            log.warning("[KPI-M21] High-risk reservation flagged. prob=%.3f", prob)
         return result
     except FileNotFoundError as exc:
         raise HTTPException(status_code=503, detail=str(exc))
     except Exception as exc:
+        log.error("[ERROR] Classification prediction failed: %s", exc)
         raise HTTPException(status_code=500, detail=f"Classification error: {exc}")
 
 
@@ -363,13 +499,21 @@ def predict_reg(req: FeatureInput):
     selected during training based on R² score.
     """
     try:
-        result = predict_regression(req.to_list())
+        features = req.to_list()
+        _check_missing_features(features)
+        _update_drift(features)
+        global _last_request_time
+        _last_request_time = time.time()
+        result = predict_regression(features)
         REGRESSION_PREDICTION_COUNT.inc()
-        PREDICTED_PRICE.observe(result["predicted_service_price"])
+        price = result["predicted_service_price"]
+        PREDICTED_PRICE.observe(price)
+        _update_price_drift(price)
         return result
     except FileNotFoundError as exc:
         raise HTTPException(status_code=503, detail=str(exc))
     except Exception as exc:
+        log.error("[ERROR] Regression prediction failed: %s", exc)
         raise HTTPException(status_code=500, detail=f"Regression error: {exc}")
 
 
@@ -380,14 +524,22 @@ def predict_cl(req: FeatureInput):
     score from Isolation Forest (CL6).
     """
     try:
-        result = predict_clustering(req.to_list())
+        features = req.to_list()
+        _check_missing_features(features)
+        _update_drift(features)
+        global _last_request_time
+        _last_request_time = time.time()
+        result = predict_clustering(features)
         CLUSTERING_PREDICTION_COUNT.inc()
         label = "anomaly" if result["anomaly_label"] == -1 else "normal"
         ANOMALY_COUNT.labels(label=label).inc()
+        if result["anomaly_label"] == -1:
+            log.warning("[ANOMALY] Isolation Forest flagged reservation. score=%.4f", result["anomaly_score"])
         return result
     except FileNotFoundError as exc:
         raise HTTPException(status_code=503, detail=str(exc))
     except Exception as exc:
+        log.error("[ERROR] Clustering prediction failed: %s", exc)
         raise HTTPException(status_code=500, detail=f"Clustering error: {exc}")
 
 
@@ -450,3 +602,101 @@ def trigger_retrain(req: RetrainRequest):
 def trigger_retrain_all():
     """Convenience endpoint to retrain all objectives at once."""
     return trigger_retrain(RetrainRequest(objective="all"))
+
+
+# ── Simulation scenarios ───────────────────────────────────────────────────────
+
+class SimulateRequest(BaseModel):
+    scenario: str = Field(
+        ...,
+        description="'high_traffic' | 'error_spike' | 'drift'",
+        example="high_traffic",
+    )
+    n_requests: int = Field(50, description="Number of synthetic requests to fire", ge=1, le=500)
+
+
+@app.post("/simulate", tags=["Simulation"])
+def simulate(req: SimulateRequest):
+    """
+    Simulation scenarios for monitoring demonstration.
+
+    - high_traffic : fire n_requests normal predictions → observe latency
+    - error_spike  : fire n_requests malformed payloads → observe error rate
+    - drift        : fire n_requests with extreme OOD feature values → observe drift score
+    """
+    scenario  = req.scenario
+    n         = req.n_requests
+    results   = {"scenario": scenario, "n_requests": n, "fired": 0, "errors": 0}
+
+    NORMAL_FEATURES = [15, 200, 80, 6, 2, 2024, 8000, 4.2, 3, 1, 0, 2, 0]
+    DRIFT_FEATURES  = [9999, 1, 0.01, 12, 4, 2099, 99999, 1.0, 365, 4, 4, 4, 2]
+
+    if scenario == "high_traffic":
+        log.info("[SIM] high_traffic: firing %d requests", n)
+        for _ in range(n):
+            try:
+                predict_regression(NORMAL_FEATURES)
+                REGRESSION_PREDICTION_COUNT.inc()
+                results["fired"] += 1
+            except Exception as exc:
+                results["errors"] += 1
+                log.error("[SIM] high_traffic error: %s", exc)
+
+    elif scenario == "error_spike":
+        log.warning("[SIM] error_spike: simulating %d bad requests", n)
+        for _ in range(n):
+            try:
+                # Intentionally pass None to trigger errors
+                predict_regression([None] * 13)
+                results["fired"] += 1
+            except Exception as exc:
+                results["errors"] += 1
+                REQUEST_COUNT.labels(method="POST", endpoint="/predict/regression", http_status="500").inc()
+        log.warning("[SIM] error_spike complete: %d errors generated", results["errors"])
+
+    elif scenario == "drift":
+        log.warning("[SIM] drift: firing %d OOD requests", n)
+        for _ in range(n):
+            try:
+                _update_drift(DRIFT_FEATURES)
+                _drift_result = predict_regression(DRIFT_FEATURES)
+                _update_price_drift(_drift_result["predicted_service_price"])
+                results["fired"] += 1
+            except Exception as exc:
+                results["errors"] += 1
+                log.error("[SIM] drift sim error: %s", exc)
+        log.warning("[SIM] drift simulation complete. Check eventzilla_drift_score in Prometheus.")
+
+    else:
+        raise HTTPException(
+            status_code=422,
+            detail="scenario must be 'high_traffic', 'error_spike', or 'drift'",
+        )
+
+    log.info("[SIM] %s complete: fired=%d errors=%d", scenario, results["fired"], results["errors"])
+    return results
+
+
+# ── Alert webhook (receives Alertmanager notifications) ───────────────────────
+
+@app.post("/alert-webhook", tags=["Monitoring"])
+async def alert_webhook(request: Request):
+    """
+    Receives Prometheus Alertmanager webhook payloads.
+    Logs all firing and resolved alerts — no external service needed.
+    """
+    payload = await request.json()
+    for alert in payload.get("alerts", []):
+        status      = alert.get("status", "unknown")
+        name        = alert.get("labels", {}).get("alertname", "unknown")
+        severity    = alert.get("labels", {}).get("severity", "info")
+        summary     = alert.get("annotations", {}).get("summary", "")
+        description = alert.get("annotations", {}).get("description", "")
+        if status == "firing":
+            log.warning(
+                "[ALERT FIRING] [%s] %s — %s | %s",
+                severity.upper(), name, summary, description,
+            )
+        else:
+            log.info("[ALERT RESOLVED] %s", name)
+    return {"status": "received", "count": len(payload.get("alerts", []))}

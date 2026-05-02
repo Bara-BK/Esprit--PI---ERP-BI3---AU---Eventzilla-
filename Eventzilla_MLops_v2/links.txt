@@ -1,7 +1,12 @@
-Web App  http://localhost:8501
+Web App      http://localhost:8501
 API + Docs   http://localhost:8000/docs
-MLflow   http://localhost:5000
+MLflow       http://localhost:5000
 
-Grafana   http://localhost:3000 (admin/admin)
+Grafana      http://localhost:3000 (admin/admin)
 
-Prometheushttp://localhost:9090
+Prometheus   http://localhost:9090
+
+Alertmanager http://localhost:9093
+
+
+

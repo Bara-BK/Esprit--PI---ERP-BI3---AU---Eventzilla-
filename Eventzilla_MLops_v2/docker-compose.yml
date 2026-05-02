@@ -5,12 +5,14 @@
 #    mlflow      → experiment tracking UI         (port 5000)
 #    trainer     → run full retrain cycle once
 #    api         → REST prediction API            (port 8000)
+#    alertmanager→ alert routing                  (port 9093)
 #    prometheus  → metrics scraper                (port 9090)
 #    grafana     → live monitoring dashboards     (port 3000)
 #
 #  After `docker compose up`:
 #    MLflow      → http://localhost:5000
 #    API + Docs  → http://localhost:8000/docs
+#    Alertmanager→ http://localhost:9093
 #    Prometheus  → http://localhost:9090
 #    Grafana     → http://localhost:3000  (admin / admin)
 #
@@ -75,13 +77,9 @@ services:
       - XGB_N_ESTIMATORS=${XGB_N_ESTIMATORS:-100}
       - XGB_MAX_DEPTH=${XGB_MAX_DEPTH:-6}
       - XGB_LR=${XGB_LR:-0.1}
-      # Clustering hyperparams
+      # Clustering hyperparams (active models only)
       - KMEANS_K=${KMEANS_K:-3}
       - GMM_K=${GMM_K:-3}
-      - DBSCAN_EPS=${DBSCAN_EPS:-0.5}
-      - DBSCAN_MIN_SAMPLES=${DBSCAN_MIN_SAMPLES:-10}
-      - HAC_K=${HAC_K:-3}
-      - SPECTRAL_K=${SPECTRAL_K:-3}
       - IF_CONTAMINATION=${IF_CONTAMINATION:-0.05}
       - MODEL_DIR=/app/models
       - ARTIFACT_DIR=/mlruns/tmp-artifacts
@@ -125,6 +123,21 @@ services:
       retries: 5
     restart: unless-stopped
 
+  # ── Alertmanager ──────────────────────────────────────────────────────────
+  alertmanager:
+    image: prom/alertmanager:latest
+    command:
+      - "--config.file=/etc/alertmanager/alertmanager.yml"
+      - "--storage.path=/alertmanager"
+      - "--log.level=info"
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+
   # ── Prometheus ─────────────────────────────────────────────────────────────
   prometheus:
     image: prom/prometheus:latest
@@ -132,13 +145,16 @@ services:
       - "--config.file=/etc/prometheus/prometheus.yml"
       - "--storage.tsdb.path=/prometheus"
       - "--storage.tsdb.retention.time=7d"
+      - "--web.enable-lifecycle"
     ports:
       - "9090:9090"
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerting_rules.yml:/etc/prometheus/alerting_rules.yml:ro
       - prometheus_data:/prometheus
     depends_on:
       - api
+      - alertmanager
     restart: unless-stopped
 
   # ── Grafana ────────────────────────────────────────────────────────────────
