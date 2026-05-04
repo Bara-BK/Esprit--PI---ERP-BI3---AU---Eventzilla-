@@ -1,6 +1,6 @@
 """
 monitoring/simulate_scenarios.py
-EventZilla MLOps — Production incident simulation script.
+EventZilla MLOps  Production incident simulation script.
 
 Usage (run from project root with stack running):
   python monitoring/simulate_scenarios.py --scenario high_traffic
@@ -63,15 +63,15 @@ def post(endpoint: str, payload: dict, timeout: int = 5) -> tuple[int, dict]:
 
 
 def banner(text: str):
-    print(f"\n{'═'*60}")
+    print(f"\n{'='*60}")
     print(f"  {text}")
-    print(f"{'═'*60}")
+    print(f"{'='*60}")
 
 
-# ── Scenario 1: High Traffic ───────────────────────────────────────────────────
+#  Scenario 1: High Traffic 
 def scenario_high_traffic(n: int = 200):
-    banner(f"SCENARIO 1 — HIGH TRAFFIC ({n} concurrent requests)")
-    print("→ Fires rapid regression predictions. Watch latency rise in Grafana.")
+    banner(f"SCENARIO 1  HIGH TRAFFIC ({n} concurrent requests)")
+    print(" Fires rapid regression predictions. Watch latency rise in Grafana.")
     print("  Expected: p95 latency increases, request rate spikes\n")
 
     success = errors = 0
@@ -92,14 +92,14 @@ def scenario_high_traffic(n: int = 200):
 
     elapsed = time.time() - start
     rps     = n / elapsed
-    print(f"\n  ✅ Done: {success} OK / {errors} ERR | {rps:.1f} req/s | {elapsed:.1f}s total")
-    print("  → Check Grafana: Request Rate + Latency Percentiles panels")
+    print(f"\n  Done: {success} OK / {errors} ERR | {rps:.1f} req/s | {elapsed:.1f}s total")
+    print("   Check Grafana: Request Rate + Latency Percentiles panels")
 
 
-# ── Scenario 2: Error Spike ────────────────────────────────────────────────────
+#  Scenario 2: Error Spike 
 def scenario_error_spike(n: int = 50):
-    banner(f"SCENARIO 2 — ERROR SPIKE ({n} malformed requests)")
-    print("→ Sends invalid payloads. Watch 4xx/5xx error rate rise in Grafana.")
+    banner(f"SCENARIO 2  ERROR SPIKE ({n} malformed requests)")
+    print(" Sends invalid payloads. Watch 4xx/5xx error rate rise in Grafana.")
     print("  Expected: error rate >5%, HighErrorRate alert fires\n")
 
     errors_422 = errors_500 = success = 0
@@ -121,15 +121,15 @@ def scenario_error_spike(n: int = 50):
             print(f"  [{i+1}/{n}] 422={errors_422} 500={errors_500} 200={success}")
         time.sleep(0.05)
 
-    print(f"\n  ✅ Done: 422={errors_422} 500={errors_500} 200={success}")
-    print("  → Check Grafana: API Success Rate + Error Rate panels")
-    print("  → Check Prometheus: HighErrorRate alert should be pending/firing")
+    print(f"\n  Done: 422={errors_422} 500={errors_500} 200={success}")
+    print("   Check Grafana: API Success Rate + Error Rate panels")
+    print("   Check Prometheus: HighErrorRate alert should be pending/firing")
 
 
-# ── Scenario 3: Model Drift ────────────────────────────────────────────────────
+#  Scenario 3: Model Drift 
 def scenario_drift(n: int = 100):
-    banner(f"SCENARIO 3 — MODEL DRIFT ({n} OOD requests)")
-    print("→ Sends extreme out-of-distribution features.")
+    banner(f"SCENARIO 3  MODEL DRIFT ({n} OOD requests)")
+    print(" Sends extreme out-of-distribution features.")
     print("  Expected: drift_score spikes, baseline deviation >20%, alert fires\n")
 
     success = errors = 0
@@ -148,13 +148,13 @@ def scenario_drift(n: int = 100):
             print(f"  [{i+1}/{n}] success={success} errors={errors}")
         time.sleep(0.02)
 
-    print(f"\n  ✅ Done: {success} OK / {errors} ERR")
-    print("  → Check Grafana: Drift Score + Baseline Deviation panels")
-    print("  → Check Prometheus: FeatureDriftDetected / RegressionPriceDrift alerts")
-    print("  → Check API logs: [DRIFT] and [DEGRADATION] warnings")
+    print(f"\n  Done: {success} OK / {errors} ERR")
+    print("   Check Grafana: Drift Score + Baseline Deviation panels")
+    print("   Check Prometheus: FeatureDriftDetected / RegressionPriceDrift alerts")
+    print("   Check API logs: [DRIFT] and [DEGRADATION] warnings")
 
 
-# ── All scenarios ──────────────────────────────────────────────────────────────
+#  All scenarios 
 def run_all():
     banner("RUNNING ALL 3 SIMULATION SCENARIOS")
     print("Total estimated time: ~60 seconds\n")
@@ -192,9 +192,9 @@ if __name__ == "__main__":
     try:
         with urllib.request.urlopen(f"{API_BASE}/health", timeout=3) as r:
             health = json.loads(r.read())
-            print(f"✅ API is online: {health}")
+            print(f"[OK] API is online: {health}")
     except Exception as e:
-        print(f"❌ Cannot reach API at {API_BASE}: {e}")
+        print(f"[ERROR] Cannot reach API at {API_BASE}: {e}")
         print("   Make sure docker compose is running first.")
         raise SystemExit(1)
 

@@ -1,6 +1,6 @@
 """
 MLOps Workshop - api.py (EventZilla Edition)
-FastAPI REST API serving all 9 EventZilla models across 2 objectives.
+FastAPI REST API serving all 10 EventZilla models across 3 objectives.
 
 Endpoints:
   GET  /health
@@ -39,23 +39,7 @@ from prometheus_client import (
 )
 from pydantic import BaseModel, Field
 
-from main import (
-    BEST_CLF_PATH,
-    BEST_REG_PATH,
-    CLF_SCALER_PATH,
-    CL_SCALER_PATH,
-    EXPERIMENT_CLF,
-    EXPERIMENT_CL,
-    EXPERIMENT_REG,
-    KMEANS_PATH,
-    NUMERIC_FEATURES,
-    REG_SCALER_PATH,
-    predict_classification,
-    predict_clustering,
-    predict_regression,
-    retrain,
-    retrain_all,
-)
+import main
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger(__name__)
@@ -161,7 +145,11 @@ def update_system_metrics():
         mem = psutil.virtual_memory()
         MEMORY_USAGE.set(mem.used)
         MEMORY_PERCENT.set(mem.percent)
-        DISK_USAGE.set(psutil.disk_usage("/").used)
+        # Fixed BUG-8: Handle Windows disk path
+        disk_path = "/"
+        if os.name == 'nt':
+            disk_path = os.path.splitdrive(os.getcwd())[0] or "C:\\"
+        DISK_USAGE.set(psutil.disk_usage(disk_path).used)
     except Exception as exc:
         log.warning("System metrics error: %s", exc)
 
@@ -170,7 +158,7 @@ def _check_missing_features(features: list) -> None:
     """Count zero/None feature values as missing for data health monitoring."""
     for i, val in enumerate(features):
         if val is None or val == 0.0:
-            fname = NUMERIC_FEATURES[i] if i < len(NUMERIC_FEATURES) else f"feat_{i}"
+            fname = main.NUMERIC_FEATURES[i] if i < len(main.NUMERIC_FEATURES) else f"feat_{i}"
             MISSING_FEATURES.labels(feature=fname).inc()
 
 
@@ -186,7 +174,7 @@ def _update_drift(features: list) -> None:
     _feature_stats["n"] += 1
     n = _feature_stats["n"]
     for i, v in enumerate(vals):
-        fname = NUMERIC_FEATURES[i] if i < len(NUMERIC_FEATURES) else f"feat_{i}"
+        fname = main.NUMERIC_FEATURES[i] if i < len(main.NUMERIC_FEATURES) else f"feat_{i}"
         # Welford online mean/variance
         if fname not in _feature_stats:
             _feature_stats[fname] = {"mean": v, "M2": 0.0}
@@ -206,7 +194,7 @@ def _update_drift(features: list) -> None:
 
     if n > 50 and "baseline" in _feature_stats:
         for i, v in enumerate(vals):
-            fname = NUMERIC_FEATURES[i] if i < len(NUMERIC_FEATURES) else f"feat_{i}"
+            fname = main.NUMERIC_FEATURES[i] if i < len(main.NUMERIC_FEATURES) else f"feat_{i}"
             baseline_mean = _feature_stats["baseline"].get(fname, {}).get("mean", 0)
             if baseline_mean != 0:
                 drift = abs(v - baseline_mean) / (abs(baseline_mean) + 1e-9)
@@ -348,16 +336,16 @@ class ModelInfoResponse(BaseModel):
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     log.info("Starting EventZilla Multi-Model API ...")
-    clf_ready = os.path.exists(BEST_CLF_PATH) and os.path.exists(CLF_SCALER_PATH)
-    reg_ready = os.path.exists(BEST_REG_PATH) and os.path.exists(REG_SCALER_PATH)
-    cl_ready  = os.path.exists(KMEANS_PATH) and os.path.exists(CL_SCALER_PATH)
+    clf_ready = os.path.exists(main.BEST_CLF_PATH) and os.path.exists(main.CLF_SCALER_PATH)
+    reg_ready = os.path.exists(main.BEST_REG_PATH) and os.path.exists(main.REG_SCALER_PATH)
+    cl_ready  = os.path.exists(main.KMEANS_PATH) and os.path.exists(main.CL_SCALER_PATH)
     MODEL_INFO_GAUGE.info({
         "classification_ready": str(clf_ready),
         "regression_ready":     str(reg_ready),
         "clustering_ready":     str(cl_ready),
-        "classification_experiment": EXPERIMENT_CLF,
-        "regression_experiment":     EXPERIMENT_REG,
-        "clustering_experiment":     EXPERIMENT_CL,
+        "classification_experiment": main.EXPERIMENT_CLF,
+        "regression_experiment":     main.EXPERIMENT_REG,
+        "clustering_experiment":     main.EXPERIMENT_CL,
     })
     if not clf_ready:
         log.warning("No classification models found. Call POST /retrain first.")
@@ -426,9 +414,9 @@ def metrics():
 @app.get("/health", response_model=HealthResponse, tags=["System"])
 def health():
     """Liveness + readiness check for all three model groups."""
-    clf_ready = os.path.exists(BEST_CLF_PATH) and os.path.exists(CLF_SCALER_PATH)
-    reg_ready = os.path.exists(BEST_REG_PATH) and os.path.exists(REG_SCALER_PATH)
-    cl_ready  = os.path.exists(KMEANS_PATH) and os.path.exists(CL_SCALER_PATH)
+    clf_ready = os.path.exists(main.BEST_CLF_PATH) and os.path.exists(main.CLF_SCALER_PATH)
+    reg_ready = os.path.exists(main.BEST_REG_PATH) and os.path.exists(main.REG_SCALER_PATH)
+    cl_ready  = os.path.exists(main.KMEANS_PATH) and os.path.exists(main.CL_SCALER_PATH)
     return {
         "status": "ok",
         "classification_ready": clf_ready,
@@ -452,11 +440,11 @@ def model_info():
             "GMM-SemiSupervised (CL2)",
             "IsolationForest (CL6)",
         ],
-        "feature_names": NUMERIC_FEATURES,
+        "feature_names": main.NUMERIC_FEATURES,
         "experiments": {
-            "classification": EXPERIMENT_CLF,
-            "regression":     EXPERIMENT_REG,
-            "clustering":     EXPERIMENT_CL,
+            "classification": main.EXPERIMENT_CLF,
+            "regression":     main.EXPERIMENT_REG,
+            "clustering":     main.EXPERIMENT_CL,
         },
     }
 
@@ -474,7 +462,7 @@ def predict_clf(req: FeatureInput):
         _update_drift(features)
         global _last_request_time
         _last_request_time = time.time()
-        result = predict_classification(features)
+        result = main.predict_classification(features)
         CLASSIFICATION_PREDICTION_COUNT.inc()
         prob = result["confirmation_probability"]
         CLF_CONFIDENCE.observe(prob)
@@ -504,7 +492,7 @@ def predict_reg(req: FeatureInput):
         _update_drift(features)
         global _last_request_time
         _last_request_time = time.time()
-        result = predict_regression(features)
+        result = main.predict_regression(features)
         REGRESSION_PREDICTION_COUNT.inc()
         price = result["predicted_service_price"]
         PREDICTED_PRICE.observe(price)
@@ -529,7 +517,7 @@ def predict_cl(req: FeatureInput):
         _update_drift(features)
         global _last_request_time
         _last_request_time = time.time()
-        result = predict_clustering(features)
+        result = main.predict_clustering(features)
         CLUSTERING_PREDICTION_COUNT.inc()
         label = "anomaly" if result["anomaly_label"] == -1 else "normal"
         ANOMALY_COUNT.labels(label=label).inc()
@@ -558,7 +546,7 @@ def predict_reg_batch(req: BatchRegressionRequest):
     predictions = []
     for sample in req.samples:
         try:
-            predictions.append(predict_regression(sample.to_list()))
+            predictions.append(main.predict_regression(sample.to_list()))
             REGRESSION_PREDICTION_COUNT.inc()
         except FileNotFoundError as exc:
             raise HTTPException(status_code=503, detail=str(exc))
@@ -579,12 +567,12 @@ def trigger_retrain(req: RetrainRequest):
         )
     try:
         log.info("Retrain triggered: objective=%s", objective)
-        metrics = retrain(objective)
+        metrics = main.retrain(objective)
         RETRAIN_COUNT.labels(objective=objective, status="success").inc()
         MODEL_INFO_GAUGE.info({
-            "classification_ready": str(os.path.exists(BEST_CLF_PATH)),
-            "regression_ready":     str(os.path.exists(BEST_REG_PATH)),
-            "clustering_ready":     str(os.path.exists(KMEANS_PATH)),
+            "classification_ready": str(os.path.exists(main.BEST_CLF_PATH)),
+            "regression_ready":     str(os.path.exists(main.BEST_REG_PATH)),
+            "clustering_ready":     str(os.path.exists(main.KMEANS_PATH)),
         })
         return {
             "status":    "success",
@@ -635,7 +623,7 @@ def simulate(req: SimulateRequest):
         log.info("[SIM] high_traffic: firing %d requests", n)
         for _ in range(n):
             try:
-                predict_regression(NORMAL_FEATURES)
+                main.predict_regression(NORMAL_FEATURES)
                 REGRESSION_PREDICTION_COUNT.inc()
                 results["fired"] += 1
             except Exception as exc:
@@ -647,7 +635,7 @@ def simulate(req: SimulateRequest):
         for _ in range(n):
             try:
                 # Intentionally pass None to trigger errors
-                predict_regression([None] * 13)
+                main.predict_regression([None] * 13)
                 results["fired"] += 1
             except Exception as exc:
                 results["errors"] += 1
@@ -659,7 +647,7 @@ def simulate(req: SimulateRequest):
         for _ in range(n):
             try:
                 _update_drift(DRIFT_FEATURES)
-                _drift_result = predict_regression(DRIFT_FEATURES)
+                _drift_result = main.predict_regression(DRIFT_FEATURES)
                 _update_price_drift(_drift_result["predicted_service_price"])
                 results["fired"] += 1
             except Exception as exc:

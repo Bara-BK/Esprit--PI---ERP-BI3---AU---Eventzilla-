@@ -83,11 +83,15 @@ TEST_SIZE    = float(os.getenv("TEST_SIZE", 0.2))
 RANDOM_STATE = 42
 MODEL_DIR    = os.getenv("MODEL_DIR", "models")
 ARTIFACT_DIR = os.getenv("ARTIFACT_DIR", "artifacts")
-DB_URI       = os.getenv(
-    "DB_URI",
-    "postgresql://postgres:Bara2003@host.docker.internal:5432/dw_eventzilla"
-    "?client_encoding=utf8",
-)
+DB_URI       = os.getenv("DB_URI")
+if not DB_URI:
+    raise RuntimeError(
+        "DB_URI environment variable is not set. "
+        "Copy .env.example to .env, fill in DB_PASSWORD, then retry. "
+        "If you are running tests or a demo without a real database, "
+        "the synthetic-data fallback in _load_raw() will handle it — "
+        "but DB_URI must still be present (set it to any non-empty string)."
+    )
 
 # Ridge / Lasso
 RIDGE_ALPHA = float(os.getenv("RIDGE_ALPHA", 1.0))
@@ -133,6 +137,7 @@ LR_PATH        = os.path.join(MODEL_DIR, "clf_lr.pkl")
 HGB_PATH       = os.path.join(MODEL_DIR, "clf_hgb.pkl")
 GBM_PATH       = os.path.join(MODEL_DIR, "clf_gbm.pkl")
 CLF_SCALER_PATH = os.path.join(MODEL_DIR, "clf_scaler.pkl")
+CLF_ENCODING_PATH = os.path.join(MODEL_DIR, "clf_encoding.pkl")  # Fixed BUG-1 (persist encoding)
 BEST_CLF_PATH  = os.path.join(MODEL_DIR, "best_clf_model.pkl")
 
 # Clustering
@@ -347,16 +352,27 @@ CLF_FEATURES = [
 ]
 
 
-def _build_clf_features(df: pd.DataFrame) -> np.ndarray:
-    """Build the 17-feature matrix that all 3 classification models expect."""
-    from sklearn.preprocessing import LabelEncoder
+def _build_clf_features(df: pd.DataFrame, encoding_maps: dict = None, return_maps: bool = False) -> np.ndarray:
+    """
+    Build the 17-feature matrix.
+    If encoding_maps is None (training), it computes them.
+    If provided (inference), it applies them to avoid leakage (Fixed BUG-1).
+    """
     out = df.copy()
+    
+    # Fixed BUG-3: Handle missing service_price more robustly at inference
+    if "service_price" not in out.columns or (out["service_price"] == 0).all():
+        # If we have ticket_price and bookedcount, we can guestimate service_price better than 1:1
+        if "ticket_price" in out.columns and "bookedcount" in out.columns:
+             out["service_price"] = out["ticket_price"] * out["bookedcount"] * 1.5 
+             
     # Log transforms
     for col in ["service_price", "budget", "ticket_price"]:
         if col in out.columns:
             out[f"log_{col}"] = np.log1p(out[col].clip(lower=0))
         else:
             out[f"log_{col}"] = 0.0
+
     # Derived
     svc_price = out.get("service_price", pd.Series(0, index=out.index))
     budget_col = out.get("budget", pd.Series(1, index=out.index))
@@ -364,28 +380,62 @@ def _build_clf_features(df: pd.DataFrame) -> np.ndarray:
     booked     = out.get("bookedcount", pd.Series(0, index=out.index))
     out["price_budget_ratio"] = svc_price / budget_col.clip(lower=1)
     out["fill_rate"]          = booked / capacity.clip(lower=1)
-    out["capacity_clipped"]   = capacity.clip(upper=capacity.quantile(0.99) if len(capacity) > 1 else 1000)
+    
+    # Avoid quantile on single rows
+    if len(capacity) > 1:
+        cap_q = capacity.quantile(0.99)
+    else:
+        cap_q = 1000
+    out["capacity_clipped"]   = capacity.clip(upper=cap_q)
+    
     out["season"]             = out["month"].map({12: 4, 1: 1, 2: 1, 3: 2, 4: 2, 5: 2,
                                                    6: 3, 7: 3, 8: 3, 9: 4, 10: 4, 11: 4})
     out["has_finance_data"]   = (budget_col > 0).astype(int)
-    # Target-encode categoricals using confirmation rate
-    if CLF_TARGET in out.columns:
-        for raw, enc in [("service_type", "svctype_enc"), ("city", "city_enc"),
-                         ("event_type", "event_type_enc"),
-                         ("nom_subcategory", "subcat_enc")]:
+
+    # Target-encode categoricals (Fixed BUG-1, BUG-4)
+    target_cols = [
+        ("service_type", "svctype_enc"), ("city", "city_enc"),
+        ("event_type", "event_type_enc"), ("nom_subcategory", "subcat_enc")
+    ]
+    
+    new_maps = {}
+
+    for raw, enc in target_cols:
+        if encoding_maps is not None:
+            # Inference: apply stored map
             if raw in out.columns:
-                rate = out.groupby(raw)[CLF_TARGET].transform("mean")
-                out[enc] = rate
-            elif enc not in out.columns:
-                out[enc] = 0.0
-        # Provider historical confirm rate
-        prov_hist = out.groupby("prestataire_id")[CLF_TARGET].transform("mean")             if "prestataire_id" in out.columns else pd.Series(0.37, index=out.index)
-        out["prov_confirm_hist"] = prov_hist
+                out[enc] = out[raw].map(encoding_maps.get(enc, {})).fillna(0.37)
+            else:
+                out[enc] = 0.37
+        else:
+            # Training: compute map from target
+            if raw in out.columns and CLF_TARGET in out.columns:
+                m = out.groupby(raw)[CLF_TARGET].mean().to_dict()
+                new_maps[enc] = m
+                out[enc] = out[raw].map(m)
+            else:
+                out[enc] = 0.37
+                new_maps[enc] = {}
+
+    # Provider historical confirm rate
+    if encoding_maps is not None:
+        if "prestataire_id" in out.columns:
+            out["prov_confirm_hist"] = out["prestataire_id"].map(encoding_maps.get("prov_confirm_hist", {})).fillna(0.37)
+        else:
+            out["prov_confirm_hist"] = 0.37
     else:
-        for enc in ["svctype_enc", "city_enc", "event_type_enc", "subcat_enc", "prov_confirm_hist"]:
-            if enc not in out.columns:
-                out[enc] = 0.0
-    return out[CLF_FEATURES].fillna(0).values.astype(float)
+        if "prestataire_id" in out.columns and CLF_TARGET in out.columns:
+            m = out.groupby("prestataire_id")[CLF_TARGET].mean().to_dict()
+            new_maps["prov_confirm_hist"] = m
+            out["prov_confirm_hist"] = out["prestataire_id"].map(m)
+        else:
+            out["prov_confirm_hist"] = 0.37
+            new_maps["prov_confirm_hist"] = {}
+
+    X = out[CLF_FEATURES].fillna(0).values.astype(float)
+    if return_maps:
+        return X, new_maps
+    return X
 
 
 def _train_classification(X_tr, y_tr, log_mlflow: bool = True) -> dict:
@@ -628,24 +678,30 @@ def _eval_clustering(models: dict, X_cl, log_mlflow: bool = True) -> dict:
     idx = np.random.default_rng(RANDOM_STATE).choice(len(X_cl), sample_n, replace=False)
     X_s = X_cl[idx]
 
-    def _safe_metrics(labels, name):
-        unique = np.unique(labels[labels != -1])
+    def _safe_metrics(model, name):
+        # Fixed BUG-6: Re-predict on subsample X_s to ensure alignment
+        if hasattr(model, "predict"):
+            l = model.predict(X_s)
+        elif hasattr(model, "labels_") and len(model.labels_) == len(X_cl):
+            l = model.labels_[idx]
+        else:
+            return {}
+
+        unique = np.unique(l[l != -1])
         if len(unique) < 2:
             log.warning("[%s] Less than 2 clusters, skipping metrics.", name)
             return {}
-        sil = silhouette_score(X_s, labels[idx], metric="euclidean")
-        db  = davies_bouldin_score(X_s, labels[idx])
+        sil = silhouette_score(X_s, l, metric="euclidean")
+        db  = davies_bouldin_score(X_s, l)
         log.info("[%s] Silhouette=%.4f  Davies-Bouldin=%.4f", name, sil, db)
         if log_mlflow:
             mlflow.log_metric(f"{name}_silhouette", sil)
             mlflow.log_metric(f"{name}_davies_bouldin", db)
         return {"silhouette": sil, "davies_bouldin": db}
 
-    results["kmeans"] = _safe_metrics(models["kmeans"].labels_, "kmeans")
-    gmm_labels = models["gmm"].predict(X_cl)
-    results["gmm"] = _safe_metrics(gmm_labels, "gmm")
-    if_labels = models["isolation_forest"].predict(X_cl)
-    results["isolation_forest"] = _safe_metrics(if_labels, "isolation_forest")
+    results["kmeans"] = _safe_metrics(models["kmeans"], "kmeans")
+    results["gmm"] = _safe_metrics(models["gmm"], "gmm")
+    results["isolation_forest"] = _safe_metrics(models["isolation_forest"], "isolation_forest")
 
     return results
 
@@ -693,11 +749,17 @@ def retrain(objective: str = "all"):
 
     # ── Classification ──
     if objective in ("classification", "all"):
-        # Build classification feature matrix from raw data
-        clf_features_tr = _build_clf_features(df_raw.iloc[:int(len(df_raw) * (1 - TEST_SIZE))])
-        clf_features_te = _build_clf_features(df_raw.iloc[int(len(df_raw) * (1 - TEST_SIZE)):])
-        y_clf_tr = df_raw[CLF_TARGET].iloc[:int(len(df_raw) * (1 - TEST_SIZE))].astype(int).values
-        y_clf_te = df_raw[CLF_TARGET].iloc[int(len(df_raw) * (1 - TEST_SIZE)):].astype(int).values
+        # Fixed BUG-2: Use train_test_split for classification
+        df_clf_train, df_clf_test = train_test_split(
+            df_raw, test_size=TEST_SIZE, random_state=RANDOM_STATE
+        )
+        
+        # Build classification feature matrix (Fixed BUG-1: pass encoding maps)
+        clf_features_tr, encoding_maps = _build_clf_features(df_clf_train, return_maps=True)
+        clf_features_te = _build_clf_features(df_clf_test, encoding_maps=encoding_maps)
+        
+        y_clf_tr = df_clf_train[CLF_TARGET].astype(int).values
+        y_clf_te = df_clf_test[CLF_TARGET].astype(int).values
 
         mlflow.set_experiment(EXPERIMENT_CLF)
         with mlflow.start_run(run_name="classification-retrain"):
@@ -707,7 +769,10 @@ def retrain(objective: str = "all"):
             clf_metrics = _eval_classification(clf_bundle, clf_features_te, y_clf_te, log_mlflow=True)
 
             best_clf = clf_metrics["_best"]
+            # Save models and the encoding maps (Fixed BUG-1)
             _save_classification_models(clf_bundle, best_clf)
+            joblib.dump(encoding_maps, CLF_ENCODING_PATH)
+            mlflow.log_artifact(CLF_ENCODING_PATH, artifact_path="models")
 
             # Log best model artifact
             models_dict, _ = clf_bundle
@@ -832,19 +897,22 @@ def predict_classification(features: list) -> dict:
     # Build a single-row DataFrame from NUMERIC_FEATURES, then derive CLF_FEATURES
     row = dict(zip(NUMERIC_FEATURES, features))
     df_row = pd.DataFrame([row])
-    # Map encoded ints back to category names for target-encoding logic
-    # (we skip actual re-encoding here and pass numeric codes as-is)
-    df_row["service_price"] = df_row.get("ticket_price", 0)  # approximate
-    df_row["prestataire_id"] = 0
-    df_row[CLF_TARGET] = 0  # dummy — not used in inference path
-    X = _build_clf_features(df_row)
+    
+    # Load encoding maps if available (Fixed BUG-1)
+    enc_maps = None
+    if os.path.exists(CLF_ENCODING_PATH):
+        enc_maps = joblib.load(CLF_ENCODING_PATH)
+    
+    # Pass maps to avoid target leakage/dummy issues (Fixed BUG-4)
+    X = _build_clf_features(df_row, encoding_maps=enc_maps)
 
-    # LR needs the saved scaler
-    if os.path.exists(CLF_SCALER_PATH):
+    # LogisticRegression needs the saved scaler; tree-based models don't (and were trained unscaled)
+    if os.path.exists(CLF_SCALER_PATH) and type(model).__name__ == "LogisticRegression":
         scaler = joblib.load(CLF_SCALER_PATH)
         try:
             X_in = scaler.transform(X)
-        except Exception:
+        except Exception as exc:
+            log.warning("Scaling failed for LogisticRegression: %s", exc)
             X_in = X
     else:
         X_in = X
@@ -901,9 +969,10 @@ def predict_clustering(features: list) -> dict:
 
     # KMeans
     result["kmeans_cluster"]  = int(joblib.load(KMEANS_PATH).predict(X_s)[0])
-    # GMM
-    result["gmm_cluster"]     = int(joblib.load(GMM_PATH).predict(X_s)[0])
-    result["gmm_probability"] = float(joblib.load(GMM_PATH).predict_proba(X_s).max())
+    # GMM (Fixed BUG-5: load once)
+    gmm = joblib.load(GMM_PATH)
+    result["gmm_cluster"]     = int(gmm.predict(X_s)[0])
+    result["gmm_probability"] = float(gmm.predict_proba(X_s).max())
     # Isolation Forest
     iso = joblib.load(IF_PATH)
     result["anomaly_label"]   = int(iso.predict(X_s)[0])   # 1=normal, -1=anomaly
@@ -936,6 +1005,10 @@ if __name__ == "__main__":
         retrain(args.objective)
     elif args.command == "retrain-all":
         retrain_all()
+    elif args.command == "predict-classification":
+        # Fixed BUG-9: Add missing CLI handler
+        feats = [float(v) for v in args.features.split(",")]
+        print(json.dumps(predict_classification(feats), indent=2))
     elif args.command == "predict-regression":
         feats = [float(v) for v in args.features.split(",")]
         print(json.dumps(predict_regression(feats), indent=2))

@@ -104,10 +104,7 @@
       "type": "stat",
       "title": "Total Requests (all time)",
       "description": "Cumulative count of all HTTP requests received since API start",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 0,
         "y": 8,
@@ -160,10 +157,7 @@
       "type": "stat",
       "title": "Regression Predictions",
       "description": "Total regression (price) predictions served",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 4,
         "y": 8,
@@ -216,10 +210,7 @@
       "type": "stat",
       "title": "Classification Predictions",
       "description": "Total reservation confirmation predictions served",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 8,
         "y": 8,
@@ -272,10 +263,7 @@
       "type": "stat",
       "title": "Clustering Predictions",
       "description": "Total segmentation predictions served",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 12,
         "y": 8,
@@ -328,10 +316,7 @@
       "type": "stat",
       "title": "Retrains (success)",
       "description": "Number of completed retrain cycles",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 16,
         "y": 8,
@@ -388,10 +373,7 @@
       "type": "stat",
       "title": "API Uptime",
       "description": "Seconds since API process started",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 20,
         "y": 8,
@@ -452,10 +434,7 @@
       "type": "timeseries",
       "title": "Request Rate by Endpoint (req/s)",
       "description": "Request rate per endpoint over time. Spikes here correlate with high-traffic simulation scenarios.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 0,
         "y": 12,
@@ -515,10 +494,7 @@
       "type": "piechart",
       "title": "Prediction Type Distribution",
       "description": "Share of each prediction type. Useful to understand which model is most actively used.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 16,
         "y": 12,
@@ -607,10 +583,7 @@
       "type": "stat",
       "title": "Median Latency (p50)",
       "description": "50th percentile latency \u2014 typical user experience",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 0,
         "y": 23,
@@ -671,10 +644,7 @@
       "type": "stat",
       "title": "P95 Latency (SLA threshold)",
       "description": "95th percentile latency \u2014 alert fires if this exceeds 2s",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 6,
         "y": 23,
@@ -735,10 +705,7 @@
       "type": "stat",
       "title": "P99 Latency",
       "description": "99th percentile \u2014 worst-case latency experienced by 1% of requests",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 12,
         "y": 23,
@@ -799,10 +766,7 @@
       "type": "stat",
       "title": "Requests/sec (current)",
       "description": "Current request throughput",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 18,
         "y": 23,
@@ -863,10 +827,7 @@
       "type": "timeseries",
       "title": "Latency Percentiles Over Time \u2014 p50 / p95 / p99",
       "description": "When p95 crosses the 2s threshold (red line), HighP95Latency alert fires. Run high_traffic scenario to see the spike.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 0,
         "y": 27,
@@ -944,10 +905,7 @@
       "type": "bargauge",
       "title": "Current Latency by Endpoint",
       "description": "Breakdown of current p95 latency per endpoint. Useful to identify slow endpoints.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 16,
         "y": 27,
@@ -1033,10 +991,7 @@
       "type": "gauge",
       "title": "API Success Rate",
       "description": "Ratio of 2xx responses to all requests. Should stay above 95%.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 0,
         "y": 38,
@@ -1096,10 +1051,7 @@
       "type": "gauge",
       "title": "Current Error Rate",
       "description": "Current error rate. Alert fires above 5%. Run error_spike scenario to trigger.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 6,
         "y": 38,
@@ -1159,10 +1111,7 @@
       "type": "timeseries",
       "title": "Error Rate Over Time (4xx + 5xx)",
       "description": "Stacked error breakdown. 5xx are server-side failures; 4xx are bad inputs. The threshold line shows when the HighErrorRate alert would fire.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 12,
         "y": 38,
@@ -1231,10 +1180,7 @@
       "type": "timeseries",
       "title": "Request Status Breakdown Over Time",
       "description": "Full status code breakdown. Green should dominate. Red and orange should stay flat.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 0,
         "y": 44,
@@ -1303,10 +1249,7 @@
       "type": "piechart",
       "title": "Request Status Distribution",
       "description": "Overall split of response codes. A healthy system is >95% green.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 12,
         "y": 44,
@@ -1367,10 +1310,7 @@
       "type": "stat",
       "title": "Retrains Failed",
       "description": "Number of retrain cycles that failed. Should be 0 in normal operation.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 18,
         "y": 44,
@@ -1431,10 +1371,7 @@
       "type": "stat",
       "title": "High-Risk Reservations (KPI M21)",
       "description": "Reservations flagged with confirmation probability < 35%. These trigger provider coaching.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 18,
         "y": 47,
@@ -1523,10 +1460,7 @@
       "type": "gauge",
       "title": "Classification Confidence (p50)",
       "description": "Median confirmation probability. Below 65% baseline indicates model degradation.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 0,
         "y": 53,
@@ -1586,10 +1520,7 @@
       "type": "gauge",
       "title": "Confidence Baseline Deviation",
       "description": "% deviation from baseline confidence (0.65). Alert fires above 30%.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 6,
         "y": 53,
@@ -1649,10 +1580,7 @@
       "type": "gauge",
       "title": "Price Rolling Mean (TND)",
       "description": "Rolling mean of last 100 predicted prices. Baseline is 8000 TND.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 12,
         "y": 53,
@@ -1712,10 +1640,7 @@
       "type": "gauge",
       "title": "Price Drift from Baseline",
       "description": "% deviation from 8000 TND baseline. Alert fires above 20%.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 18,
         "y": 53,
@@ -1775,10 +1700,7 @@
       "type": "timeseries",
       "title": "Classification Confidence Over Time \u2014 p10 / p50 / p90",
       "description": "Confidence bands over time. When p50 drops below the 0.65 baseline, model health is degrading. The 0.35 line is the KPI M21 trigger.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 0,
         "y": 58,
@@ -1865,10 +1787,7 @@
       "type": "timeseries",
       "title": "Predicted Service Price Over Time \u2014 p50 / p90 vs Baseline",
       "description": "Track if predicted prices shift away from the 8000 TND baseline. A sustained drift triggers RegressionPriceDrift alert.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 12,
         "y": 58,
@@ -1946,10 +1865,7 @@
       "type": "timeseries",
       "title": "Feature Drift Scores \u2014 Top Features",
       "description": "Drift score per feature compared to frozen baseline (established after 50 requests). Scores above 2.0 trigger FeatureDriftDetected alert. Run drift scenario to see spikes.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 0,
         "y": 66,
@@ -2018,10 +1934,7 @@
       "type": "stat",
       "title": "Max Drift Score (any feature)",
       "description": "Maximum drift score across all features. If red, a retrain should be triggered.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 16,
         "y": 66,
@@ -2082,10 +1995,7 @@
       "type": "stat",
       "title": "Anomaly Detection Rate",
       "description": "Ratio of anomalous to total clustering predictions. Baseline is 5%. Above 25% triggers alert.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 20,
         "y": 66,
@@ -2146,10 +2056,7 @@
       "type": "timeseries",
       "title": "Anomaly Rate Over Time vs Baseline",
       "description": "Anomaly rate trend. Run drift scenario to see this rise.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 16,
         "y": 70,
@@ -2246,10 +2153,7 @@
       "type": "stat",
       "title": "Data Freshness",
       "description": "Seconds since last prediction request. Above 5 minutes triggers DataFreshnessStale alert.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 0,
         "y": 77,
@@ -2310,10 +2214,7 @@
       "type": "timeseries",
       "title": "Missing / Zero Feature Values Rate",
       "description": "Rate of missing or zero-value inputs per feature. Persistent zeros on critical features (budget, capacity) suggest upstream data pipeline issues.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 6,
         "y": 77,
@@ -2364,10 +2265,7 @@
       "type": "timeseries",
       "title": "Normal vs Anomaly Split Over Time",
       "description": "Stacked view of normal vs anomalous reservations. A rising anomaly bar may indicate data quality degradation or a model calibration issue.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 0,
         "y": 82,
@@ -2427,10 +2325,7 @@
       "type": "piechart",
       "title": "Normal vs Anomaly \u2014 All Time",
       "description": "Overall split since API start. Should be ~95% normal / 5% anomaly per baseline.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 12,
         "y": 82,
@@ -2482,10 +2377,7 @@
       "type": "timeseries",
       "title": "Predicted Price Rolling Mean \u2014 Data Drift Indicator",
       "description": "If the input data distribution shifts (e.g. only budget events), the rolling price mean shifts too \u2014 a leading indicator of data health issues.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 18,
         "y": 82,
@@ -2558,10 +2450,7 @@
       "type": "gauge",
       "title": "CPU Usage %",
       "description": "Current CPU utilization. Sustained >90% during predictions may cause latency spikes.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 0,
         "y": 89,
@@ -2621,10 +2510,7 @@
       "type": "gauge",
       "title": "Memory Usage %",
       "description": "Current memory utilization. XGBoost and clustering models require ~500MB.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 6,
         "y": 89,
@@ -2684,10 +2570,7 @@
       "type": "timeseries",
       "title": "Memory Usage Over Time",
       "description": "Memory trend. A monotonically increasing line without drops suggests a memory leak.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 12,
         "y": 89,
@@ -2738,10 +2621,7 @@
       "type": "stat",
       "title": "API Uptime",
       "description": "Uptime since last restart. Resets on container restart.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 20,
         "y": 89,
@@ -2802,10 +2682,7 @@
       "type": "stat",
       "title": "Disk Used",
       "description": "Disk usage on the API container's filesystem. Models + MLflow artifacts consume ~200MB.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
+      "datasource": "prometheus",
       "gridPos": {
         "x": 20,
         "y": 92,

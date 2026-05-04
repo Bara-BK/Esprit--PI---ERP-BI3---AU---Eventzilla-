@@ -102,8 +102,13 @@ class TestClusteringTraining:
         assert isinstance(cl_models, dict)
 
     def test_required_keys(self, cl_models):
-        for key in ("kmeans", "gmm", "dbscan", "hac", "spectral", "isolation_forest"):
+        for key in ("kmeans", "gmm", "isolation_forest"):
             assert key in cl_models
+
+    def test_removed_models_absent(self, cl_models):
+        """DBSCAN, HAC, Spectral were removed — must NOT be present."""
+        for key in ("dbscan", "hac", "spectral"):
+            assert key not in cl_models, f"{key} should have been removed"
 
     def test_kmeans_labels_count(self, preprocessed, cl_models):
         X_cl = preprocessed[4]
@@ -128,6 +133,77 @@ class TestClusteringEval:
             if "silhouette" in m:
                 assert -1.0 <= m["silhouette"] <= 1.0, \
                     f"{name} silhouette out of range: {m['silhouette']}"
+
+
+# ── Classification models ─────────────────────────────────────────────────────
+
+@pytest.fixture(scope="module")
+def clf_models(preprocessed):
+    """Train classification models using the _build_clf_features path."""
+    X_tr, X_te, y_tr, y_te, X_cl, labels, reg_sc, cl_sc, df = preprocessed
+    clf_features_tr = pipeline._build_clf_features(
+        df.iloc[:int(len(df) * 0.8)]
+    )
+    y_clf_tr = df[pipeline.CLF_TARGET].iloc[:int(len(df) * 0.8)].astype(int).values
+    bundle, scaler = pipeline._train_classification(clf_features_tr, y_clf_tr, log_mlflow=False)
+    return bundle, scaler
+
+
+class TestClassificationTraining:
+    def test_returns_tuple(self, clf_models):
+        bundle, scaler = clf_models
+        assert isinstance(bundle, dict)
+
+    def test_required_keys(self, clf_models):
+        bundle, _ = clf_models
+        for key in ("lr", "hgb", "gbm"):
+            assert key in bundle, f"Missing classifier: {key}"
+
+    def test_lr_is_tuple_with_scaler(self, clf_models):
+        bundle, _ = clf_models
+        assert isinstance(bundle["lr"], tuple), "LR should be (model, scaler) tuple"
+
+    def test_hgb_has_predict_proba(self, clf_models):
+        bundle, _ = clf_models
+        assert hasattr(bundle["hgb"], "predict_proba")
+
+    def test_gbm_has_predict_proba(self, clf_models):
+        bundle, _ = clf_models
+        assert hasattr(bundle["gbm"], "predict_proba")
+
+
+class TestClassificationEval:
+    def test_metrics_dict_keys(self, preprocessed, clf_models):
+        X_tr, X_te, y_tr, y_te, X_cl, labels, reg_sc, cl_sc, df = preprocessed
+        bundle, _ = clf_models
+        clf_features_te = pipeline._build_clf_features(
+            df.iloc[int(len(df) * 0.8):]
+        )
+        y_clf_te = df[pipeline.CLF_TARGET].iloc[int(len(df) * 0.8):].astype(int).values
+        metrics = pipeline._eval_classification((bundle, _), clf_features_te, y_clf_te, log_mlflow=False)
+        for name in ("lr", "hgb", "gbm"):
+            assert name in metrics
+            assert "roc_auc" in metrics[name]
+            assert "accuracy" in metrics[name]
+            assert "f1" in metrics[name]
+
+    def test_best_key_present(self, preprocessed, clf_models):
+        X_tr, X_te, y_tr, y_te, X_cl, labels, reg_sc, cl_sc, df = preprocessed
+        bundle, _ = clf_models
+        clf_features_te = pipeline._build_clf_features(df.iloc[int(len(df)*0.8):])
+        y_clf_te = df[pipeline.CLF_TARGET].iloc[int(len(df)*0.8):].astype(int).values
+        metrics = pipeline._eval_classification((bundle, _), clf_features_te, y_clf_te, log_mlflow=False)
+        assert "_best" in metrics
+        assert metrics["_best"] in ("lr", "hgb", "gbm")
+
+    def test_roc_auc_in_range(self, preprocessed, clf_models):
+        X_tr, X_te, y_tr, y_te, X_cl, labels, reg_sc, cl_sc, df = preprocessed
+        bundle, _ = clf_models
+        clf_features_te = pipeline._build_clf_features(df.iloc[int(len(df)*0.8):])
+        y_clf_te = df[pipeline.CLF_TARGET].iloc[int(len(df)*0.8):].astype(int).values
+        metrics = pipeline._eval_classification((bundle, _), clf_features_te, y_clf_te, log_mlflow=False)
+        for name in ("lr", "hgb", "gbm"):
+            assert 0.0 <= metrics[name]["roc_auc"] <= 1.0
 
 
 # ── Inference ──────────────────────────────────────────────────────────────────
@@ -161,3 +237,20 @@ class TestInference:
         feats = [15, 200, 80.0, 6, 2, 2024, 8000.0, 4.2, 3.0, 1, 0, 2, 0]
         result = pipeline.predict_clustering(feats)
         assert result["anomaly_label"] in (1, -1)
+
+    def test_predict_classification_returns_dict(self):
+        feats = [15, 200, 80.0, 6, 2, 2024, 8000.0, 4.2, 3.0, 1, 0, 2, 0]
+        result = pipeline.predict_classification(feats)
+        assert "confirmation_probability" in result
+        assert "prediction" in result
+        assert "kpi_m21" in result
+
+    def test_predict_classification_probability_range(self):
+        feats = [15, 200, 80.0, 6, 2, 2024, 8000.0, 4.2, 3.0, 1, 0, 2, 0]
+        result = pipeline.predict_classification(feats)
+        assert 0.0 <= result["confirmation_probability"] <= 1.0
+
+    def test_predict_classification_prediction_binary(self):
+        feats = [15, 200, 80.0, 6, 2, 2024, 8000.0, 4.2, 3.0, 1, 0, 2, 0]
+        result = pipeline.predict_classification(feats)
+        assert result["prediction"] in (0, 1)

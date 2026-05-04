@@ -53,6 +53,7 @@ def patch_db(monkeypatch=None):
             "city":                rng.choice(cities, n),
             "event_type":          rng.choice(event_types, n),
             "nom_subcategory":     rng.choice(subcats, n),
+            "prestataire_id":      rng.integers(1, 100, n),
             "is_acceptee":         rng.integers(0, 2, n),
         })
 
@@ -86,19 +87,22 @@ def set_env(model_dir):
     main.ARTIFACT_DIR = artifact_dir
 
     # Re-derive all path constants from new MODEL_DIR
-    main.RIDGE_PATH       = os.path.join(model_dir, "ridge.pkl")
-    main.LASSO_PATH       = os.path.join(model_dir, "lasso.pkl")
-    main.RF_REG_PATH      = os.path.join(model_dir, "rf_regressor.pkl")
-    main.XGB_PATH         = os.path.join(model_dir, "xgb_regressor.pkl")
-    main.REG_SCALER_PATH  = os.path.join(model_dir, "reg_scaler.pkl")
-    main.BEST_REG_PATH    = os.path.join(model_dir, "best_reg_model.pkl")
-    main.KMEANS_PATH      = os.path.join(model_dir, "kmeans.pkl")
-    main.GMM_PATH         = os.path.join(model_dir, "gmm.pkl")
-    main.DBSCAN_PATH      = os.path.join(model_dir, "dbscan.pkl")
-    main.HAC_PATH         = os.path.join(model_dir, "hac.pkl")
-    main.SPECTRAL_PATH    = os.path.join(model_dir, "spectral.pkl")
-    main.IF_PATH          = os.path.join(model_dir, "isolation_forest.pkl")
-    main.CL_SCALER_PATH   = os.path.join(model_dir, "cl_scaler.pkl")
+    main.RIDGE_PATH          = os.path.join(model_dir, "ridge.pkl")
+    main.LASSO_PATH          = os.path.join(model_dir, "lasso.pkl")
+    main.RF_REG_PATH         = os.path.join(model_dir, "rf_regressor.pkl")
+    main.XGB_PATH            = os.path.join(model_dir, "xgb_regressor.pkl")
+    main.REG_SCALER_PATH     = os.path.join(model_dir, "reg_scaler.pkl")
+    main.BEST_REG_PATH       = os.path.join(model_dir, "best_reg_model.pkl")
+    main.LR_PATH             = os.path.join(model_dir, "clf_lr.pkl")
+    main.HGB_PATH            = os.path.join(model_dir, "clf_hgb.pkl")
+    main.GBM_PATH            = os.path.join(model_dir, "clf_gbm.pkl")
+    main.CLF_SCALER_PATH     = os.path.join(model_dir, "clf_scaler.pkl")
+    main.BEST_CLF_PATH       = os.path.join(model_dir, "best_clf_model.pkl")
+    main.CLF_ENCODING_PATH   = os.path.join(model_dir, "clf_encoding.pkl")
+    main.KMEANS_PATH         = os.path.join(model_dir, "kmeans.pkl")
+    main.GMM_PATH            = os.path.join(model_dir, "gmm.pkl")
+    main.IF_PATH             = os.path.join(model_dir, "isolation_forest.pkl")
+    main.CL_SCALER_PATH      = os.path.join(model_dir, "cl_scaler.pkl")
 
     yield
 

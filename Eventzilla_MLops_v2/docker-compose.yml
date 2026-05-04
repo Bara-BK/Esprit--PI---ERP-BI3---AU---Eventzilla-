@@ -14,12 +14,15 @@
 #    API + Docs  → http://localhost:8000/docs
 #    Alertmanager→ http://localhost:9093
 #    Prometheus  → http://localhost:9090
-#    Grafana     → http://localhost:3000  (admin / admin)
+#    Grafana     → http://localhost:3000  (see GF_SECURITY_ADMIN_* in .env)
 #
-#  Database note:
-#    The trainer connects to host.docker.internal:5432 (your local Postgres).
-#    If you use a remote DB, override DB_URI via environment or a .env file.
+#  Setup:
+#    cp .env.example .env  →  fill in DB_PASSWORD and GF_SECURITY_ADMIN_PASSWORD
+#    docker compose up
 # ══════════════════════════════════════════════════════════════════════════════
+
+x-env-file: &env_file
+  - .env
 
 services:
 
@@ -64,25 +67,24 @@ services:
   trainer:
     image: eventzilla-mlops:latest
     command: python main.py retrain --objective all
+    env_file: *env_file
     environment:
-      - MLFLOW_TRACKING_URI=http://mlflow:5000
       - GIT_PYTHON_REFRESH=quiet
-      - CLUSTERING_MAX_SAMPLES=5000
-      - DB_URI=${DB_URI:-postgresql://postgres:Bara2003@host.docker.internal:5432/dw_eventzilla?client_encoding=utf8}
-      # Regression hyperparams
-      - RIDGE_ALPHA=${RIDGE_ALPHA:-1.0}
-      - LASSO_ALPHA=${LASSO_ALPHA:-0.01}
-      - RF_N_ESTIMATORS=${RF_N_ESTIMATORS:-100}
-      - RF_MAX_DEPTH=${RF_MAX_DEPTH:-10}
-      - XGB_N_ESTIMATORS=${XGB_N_ESTIMATORS:-100}
-      - XGB_MAX_DEPTH=${XGB_MAX_DEPTH:-6}
-      - XGB_LR=${XGB_LR:-0.1}
-      # Clustering hyperparams (active models only)
-      - KMEANS_K=${KMEANS_K:-3}
-      - GMM_K=${GMM_K:-3}
-      - IF_CONTAMINATION=${IF_CONTAMINATION:-0.05}
-      - MODEL_DIR=/app/models
-      - ARTIFACT_DIR=/mlruns/tmp-artifacts
+      - MLFLOW_TRACKING_URI=${MLFLOW_TRACKING_URI}
+      - DB_URI=${DB_URI}
+      - RIDGE_ALPHA=${RIDGE_ALPHA}
+      - LASSO_ALPHA=${LASSO_ALPHA}
+      - RF_N_ESTIMATORS=${RF_N_ESTIMATORS}
+      - RF_MAX_DEPTH=${RF_MAX_DEPTH}
+      - XGB_N_ESTIMATORS=${XGB_N_ESTIMATORS}
+      - XGB_MAX_DEPTH=${XGB_MAX_DEPTH}
+      - XGB_LR=${XGB_LR}
+      - KMEANS_K=${KMEANS_K}
+      - GMM_K=${GMM_K}
+      - IF_CONTAMINATION=${IF_CONTAMINATION}
+      - CLUSTERING_MAX_SAMPLES=${CLUSTERING_MAX_SAMPLES}
+      - MODEL_DIR=${MODEL_DIR}
+      - ARTIFACT_DIR=${ARTIFACT_DIR}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
@@ -101,11 +103,12 @@ services:
   api:
     image: eventzilla-mlops:latest
     command: uvicorn api:app --host 0.0.0.0 --port 8000
+    env_file: *env_file
     environment:
-      - MLFLOW_TRACKING_URI=http://mlflow:5000
-      - DB_URI=${DB_URI:-postgresql://postgres:Bara2003@host.docker.internal:5432/dw_eventzilla?client_encoding=utf8}
-      - MODEL_DIR=/app/models
-      - ARTIFACT_DIR=/mlruns/tmp-artifacts
+      - MLFLOW_TRACKING_URI=${MLFLOW_TRACKING_URI}
+      - DB_URI=${DB_URI}
+      - MODEL_DIR=${MODEL_DIR}
+      - ARTIFACT_DIR=${ARTIFACT_DIR}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
@@ -160,9 +163,10 @@ services:
   # ── Grafana ────────────────────────────────────────────────────────────────
   grafana:
     image: grafana/grafana:latest
+    env_file: *env_file
     environment:
-      - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_USER=${GF_SECURITY_ADMIN_USER}
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD}
       - GF_USERS_ALLOW_SIGN_UP=false
       - GF_AUTH_ANONYMOUS_ENABLED=true
       - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer

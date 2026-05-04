@@ -71,12 +71,14 @@ class TestHealth:
     def test_health_fields(self):
         data = client.get("/health").json()
         assert "status" in data
+        assert "classification_ready" in data
         assert "regression_ready" in data
         assert "clustering_ready" in data
         assert data["status"] == "ok"
 
     def test_models_ready_after_train(self):
         data = client.get("/health").json()
+        assert data["classification_ready"] is True
         assert data["regression_ready"] is True
         assert data["clustering_ready"] is True
 
@@ -89,10 +91,12 @@ class TestModelInfo:
 
     def test_model_info_fields(self):
         data = client.get("/model/info").json()
+        assert "classification_models" in data
         assert "regression_models" in data
         assert "clustering_models" in data
         assert "feature_names" in data
         assert len(data["feature_names"]) == 13
+        assert len(data["classification_models"]) == 3
 
 
 # ── Regression predict ─────────────────────────────────────────────────────────
@@ -155,11 +159,59 @@ class TestPredictClustering:
         assert 0.0 <= data["gmm_probability"] <= 1.0
 
 
+# ── Classification predict ────────────────────────────────────────────────────
+
+class TestPredictClassification:
+    def test_predict_classification_200(self):
+        r = client.post("/predict/classification", json=SAMPLE_FEATURES)
+        assert r.status_code == 200
+
+    def test_predict_classification_fields(self):
+        data = client.post("/predict/classification", json=SAMPLE_FEATURES).json()
+        assert "confirmation_probability" in data
+        assert "prediction" in data
+        assert "label" in data
+        assert "high_risk" in data
+        assert "kpi_m21" in data
+        assert "model" in data
+
+    def test_predict_classification_probability_range(self):
+        data = client.post("/predict/classification", json=SAMPLE_FEATURES).json()
+        assert 0.0 <= data["confirmation_probability"] <= 1.0
+
+    def test_predict_classification_prediction_binary(self):
+        data = client.post("/predict/classification", json=SAMPLE_FEATURES).json()
+        assert data["prediction"] in (0, 1)
+
+    def test_predict_classification_kpi_m21_values(self):
+        data = client.post("/predict/classification", json=SAMPLE_FEATURES).json()
+        assert data["kpi_m21"] in ("OK", "FLAGGED")
+
+    def test_predict_classification_high_risk_consistent(self):
+        """high_risk must be True when probability < 0.35."""
+        data = client.post("/predict/classification", json=SAMPLE_FEATURES).json()
+        if data["confirmation_probability"] < 0.35:
+            assert data["high_risk"] is True
+            assert data["kpi_m21"] == "FLAGGED"
+        else:
+            assert data["high_risk"] is False
+            assert data["kpi_m21"] == "OK"
+
+    def test_predict_classification_missing_field_422(self):
+        bad = {k: v for k, v in SAMPLE_FEATURES.items() if k != "budget"}
+        r = client.post("/predict/classification", json=bad)
+        assert r.status_code == 422
+
+
 # ── Retrain ────────────────────────────────────────────────────────────────────
 
 class TestRetrain:
     def test_retrain_regression_200(self):
         r = client.post("/retrain", json={"objective": "regression"})
+        assert r.status_code == 200
+
+    def test_retrain_classification_200(self):
+        r = client.post("/retrain", json={"objective": "classification"})
         assert r.status_code == 200
 
     def test_retrain_response_fields(self):
