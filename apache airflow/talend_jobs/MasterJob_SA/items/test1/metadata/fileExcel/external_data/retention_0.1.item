@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMetadata="http://www.talend.org/metadata/connection/2010" xmlns:orgomg.cwm.resource.record="http:///orgomg/cwm/resource/record.ecore">
+  <TalendMetadata:FileExcelConnection xmi:id="_RHOwURSzEfGeK6SQj43Mlw" name="retention" id="_RHOwUBSzEfGeK6SQj43Mlw" dataPackage="_RHOwUhSzEfGeK6SQj43Mlw" Server="Localhost 127.0.0.1" FilePath="C:/Users/HP/Desktop/projet_eventzilla/external_data2/Retention_Raw.xlsx" Encoding="UTF-8" UseHeader="true" HeaderValue="1" FirstLineCaption="true" SheetName="Retention_Raw" firstColumn="1" thousandSeparator="','" decimalSeparator="'.'" selectAllSheets="true" sheetList="Retention_Raw:w&#xA;">
+    <sheetColumns>A</sheetColumns>
+    <sheetColumns>B</sheetColumns>
+    <sheetColumns>C</sheetColumns>
+    <sheetColumns>D</sheetColumns>
+    <sheetColumns>E</sheetColumns>
+    <sheetColumns>F</sheetColumns>
+    <sheetColumns>G</sheetColumns>
+  </TalendMetadata:FileExcelConnection>
+  <orgomg.cwm.resource.record:RecordFile xmi:id="_RHOwUhSzEfGeK6SQj43Mlw" name="default" dataManager="_RHOwURSzEfGeK6SQj43Mlw">
+    <ownedElement xsi:type="TalendMetadata:MetadataTable" xmi:id="_RHOwUxSzEfGeK6SQj43Mlw" id="_NLG5ABSzEfGeK6SQj43Mlw" label="metadata">
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_RHOwVBSzEfGeK6SQj43Mlw" label="user_id" length="50" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_RHOwVRSzEfGeK6SQj43Mlw" label="user_type" length="11" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_RHOwVhSzEfGeK6SQj43Mlw" label="signup_date" length="29" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_RHOwVxSzEfGeK6SQj43Mlw" label="first_activity_date" length="29" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_RHOwWBSzEfGeK6SQj43Mlw" label="last_activity_date" length="29" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_RHOwWRSzEfGeK6SQj43Mlw" label="total_transactions" length="2" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_RHOwWhSzEfGeK6SQj43Mlw" label="current_status" length="7" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+    </ownedElement>
+  </orgomg.cwm.resource.record:RecordFile>
+</xmi:XMI>

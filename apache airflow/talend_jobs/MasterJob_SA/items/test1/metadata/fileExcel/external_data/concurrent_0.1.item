@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMetadata="http://www.talend.org/metadata/connection/2010" xmlns:orgomg.cwm.resource.record="http:///orgomg/cwm/resource/record.ecore">
+  <TalendMetadata:FileExcelConnection xmi:id="_A_eqoRSoEfGeK6SQj43Mlw" name="concurrent" id="_A_eqoBSoEfGeK6SQj43Mlw" dataPackage="_A_eqohSoEfGeK6SQj43Mlw _2j64oCrKEfGSr8cR1PmEfQ" Server="Localhost 127.0.0.1" FilePath="C:/Users/HP/Desktop/projet_eventzilla/external_data2/concurrent.xlsx" Encoding="UTF-8" UseHeader="true" HeaderValue="1" FirstLineCaption="true" SheetName="dataset_evenements_tunisie" firstColumn="1" thousandSeparator="','" decimalSeparator="'.'" selectAllSheets="true" sheetList="dataset_evenements_tunisie:w&#xA;">
+    <sheetColumns>A</sheetColumns>
+    <sheetColumns>B</sheetColumns>
+    <sheetColumns>C</sheetColumns>
+    <sheetColumns>D</sheetColumns>
+    <sheetColumns>E</sheetColumns>
+    <sheetColumns>F</sheetColumns>
+    <sheetColumns>G</sheetColumns>
+    <sheetColumns>H</sheetColumns>
+    <sheetColumns>I</sheetColumns>
+    <sheetColumns>J</sheetColumns>
+    <sheetColumns>K</sheetColumns>
+    <sheetColumns>L</sheetColumns>
+    <sheetColumns>M</sheetColumns>
+    <sheetColumns>N</sheetColumns>
+  </TalendMetadata:FileExcelConnection>
+  <orgomg.cwm.resource.record:RecordFile xmi:id="_A_eqohSoEfGeK6SQj43Mlw" name="default" dataManager="_A_eqoRSoEfGeK6SQj43Mlw"/>
+  <orgomg.cwm.resource.record:RecordFile xmi:id="_2j64oCrKEfGSr8cR1PmEfQ" name="default" dataManager="_A_eqoRSoEfGeK6SQj43Mlw">
+    <ownedElement xsi:type="TalendMetadata:MetadataTable" xmi:id="_2j64oSrKEfGSr8cR1PmEfQ" id="_1imlkCrKEfGSr8cR1PmEfQ" label="metadata">
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j64oirKEfGSr8cR1PmEfQ" label="id_concurrent" length="2" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j64oyrKEfGSr8cR1PmEfQ" label="nom_concurrent" length="21" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j64pCrKEfGSr8cR1PmEfQ" label="nom_evenement" length="20" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j64pSrKEfGSr8cR1PmEfQ" label="prix_evenement" length="5" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j64pirKEfGSr8cR1PmEfQ" label="type_evenement" length="9" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j64pyrKEfGSr8cR1PmEfQ" label="date_evenement" length="29" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j7fsCrKEfGSr8cR1PmEfQ" label="marketing_spend" length="7" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j7fsSrKEfGSr8cR1PmEfQ" label="lead_source" length="14" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j7fsirKEfGSr8cR1PmEfQ" label="leads_generated" length="3" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j7fsyrKEfGSr8cR1PmEfQ" label="bookings" length="2" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j7ftCrKEfGSr8cR1PmEfQ" label="conversion_rate" length="6" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j7ftSrKEfGSr8cR1PmEfQ" label="ticket_price" length="6" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j7ftirKEfGSr8cR1PmEfQ" label="total_capacity" length="3" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_2j7ftyrKEfGSr8cR1PmEfQ" label="tickets_sold" length="3" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+    </ownedElement>
+  </orgomg.cwm.resource.record:RecordFile>
+</xmi:XMI>

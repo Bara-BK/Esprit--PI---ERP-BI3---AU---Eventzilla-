@@ -20,12 +20,13 @@ Input features order (NUMERIC_FEATURES):
 import logging
 import os
 import time
+import uuid
 from contextlib import asynccontextmanager
 from typing import Dict, List, Optional
 
 import joblib
 import psutil
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from prometheus_client import (
@@ -242,30 +243,60 @@ _feature_stats: dict = {"n": 0}
 class FeatureInput(BaseModel):
     """
     Feature vector matching NUMERIC_FEATURES order.
-    Categorical fields (service_type, city, event_type, subcategory) must be
-    label-encoded externally or passed as integer codes.
+
+    The four *_enc fields accept integer label codes produced by
+    sklearn.LabelEncoder (0-based alphabetical index).  For classification
+    requests you may also supply the raw string equivalents
+    (service_type, city, event_type, nom_subcategory).  When the raw strings
+    are present the API uses them directly against the saved target-encoding
+    maps, which is more accurate than the integer-code reverse lookup.
+    Both forms are accepted; raw strings take precedence when both are given.
     """
-    bookedcount:          float = Field(..., description="Number of booked tickets", example=15)
-    capacity:             float = Field(..., description="Total event capacity",      example=200)
-    ticket_price:         float = Field(..., description="Ticket price (TND)",        example=80.0)
-    month:                float = Field(..., description="Month (1–12)",               example=6)
-    quarter:              float = Field(..., description="Quarter (1–4)",              example=2)
-    year:                 float = Field(..., description="Year",                       example=2024)
-    budget:               float = Field(..., description="Event budget (TND)",         example=8000.0)
-    avg_provider_rating:  float = Field(..., description="Provider avg rating (1–5)", example=4.2)
-    avg_resolution_days:  float = Field(..., description="Avg complaint resolution",  example=3.0)
-    service_type_enc:     float = Field(..., description="service_type label code",   example=1)
-    city_enc:             float = Field(..., description="city label code",            example=0)
-    event_type_enc:       float = Field(..., description="event_type label code",      example=2)
-    subcategory_enc:      float = Field(..., description="subcategory label code",     example=0)
+    bookedcount:          float = Field(..., description="Number of booked tickets",          example=15)
+    capacity:             float = Field(..., description="Total event capacity",               example=200)
+    ticket_price:         float = Field(..., description="Ticket price (TND)",                 example=80.0)
+    month:                float = Field(..., description="Month (1–12)",                        example=6)
+    quarter:              float = Field(..., description="Quarter (1–4)",                       example=2)
+    year:                 float = Field(..., description="Year",                                example=2024)
+    budget:               float = Field(..., description="Event budget (TND)",                  example=8000.0)
+    avg_provider_rating:  float = Field(..., description="Provider avg rating (1–5)",          example=4.2)
+    avg_resolution_days:  float = Field(..., description="Avg complaint resolution (days)",    example=3.0)
+    service_type_enc:     float = Field(..., description="service_type label code (int)",      example=1)
+    city_enc:             float = Field(..., description="city label code (int)",               example=0)
+    event_type_enc:       float = Field(..., description="event_type label code (int)",         example=2)
+    subcategory_enc:      float = Field(..., description="subcategory label code (int)",        example=0)
+
+    # Optional raw strings — used by /predict/classification for exact target-encoding lookup
+    service_type:     Optional[str] = Field(None, description="Raw service type string (e.g. 'Catering')",   example="Catering")
+    city:             Optional[str] = Field(None, description="Raw city string (e.g. 'Tunis')",              example="Tunis")
+    event_type:       Optional[str] = Field(None, description="Raw event type string (e.g. 'Wedding')",      example="Wedding")
+    nom_subcategory:  Optional[str] = Field(None, description="Raw subcategory string (e.g. 'Premium')",     example="Premium")
 
     def to_list(self) -> list:
+        """Return the 13 NUMERIC_FEATURES values in order."""
         return [
             self.bookedcount, self.capacity, self.ticket_price,
             self.month, self.quarter, self.year,
             self.budget, self.avg_provider_rating, self.avg_resolution_days,
             self.service_type_enc, self.city_enc, self.event_type_enc, self.subcategory_enc,
         ]
+
+    def to_raw_categoricals(self) -> dict:
+        """
+        Return a dict of whichever raw string categoricals were supplied.
+        Passed to predict_classification() so it can use the more accurate
+        direct target-encoding lookup instead of the integer-code fallback.
+        """
+        raw = {}
+        if self.service_type is not None:
+            raw["service_type"] = self.service_type
+        if self.city is not None:
+            raw["city"] = self.city
+        if self.event_type is not None:
+            raw["event_type"] = self.event_type
+        if self.nom_subcategory is not None:
+            raw["nom_subcategory"] = self.nom_subcategory
+        return raw
 
 
 class RegressionResponse(BaseModel):
@@ -312,8 +343,25 @@ class RetrainRequest(BaseModel):
 class RetrainResponse(BaseModel):
     status:    str
     objective: str
-    metrics:   dict
+    job_id:    str
     message:   str
+
+
+class RetrainJobStatus(BaseModel):
+    job_id:    str
+    objective: str
+    status:    str           # "running" | "success" | "failed"
+    metrics:   Optional[dict] = None
+    error:     Optional[str]  = None
+    started_at: float
+    finished_at: Optional[float] = None
+
+
+# ── In-process retrain job store ──────────────────────────────────────────────
+# Maps job_id → RetrainJobStatus dict.  Lives in process memory — survives
+# the life of the worker but is lost on restart.  Sufficient for a single-worker
+# deployment; swap for Redis if you add multi-worker support.
+_retrain_jobs: Dict[str, dict] = {}
 
 
 class HealthResponse(BaseModel):
@@ -462,7 +510,7 @@ def predict_clf(req: FeatureInput):
         _update_drift(features)
         global _last_request_time
         _last_request_time = time.time()
-        result = main.predict_classification(features)
+        result = main.predict_classification(features, raw_categoricals=req.to_raw_categoricals())
         CLASSIFICATION_PREDICTION_COUNT.inc()
         prob = result["confirmation_probability"]
         CLF_CONFIDENCE.observe(prob)
@@ -554,10 +602,16 @@ def predict_reg_batch(req: BatchRegressionRequest):
 
 
 @app.post("/retrain", response_model=RetrainResponse, tags=["Training"])
-def trigger_retrain(req: RetrainRequest):
+def trigger_retrain(req: RetrainRequest, background_tasks: BackgroundTasks):
     """
-    Trigger end-to-end retrain for one or all objectives.
-    objective: 'regression' | 'clustering' | 'all'
+    Enqueue an end-to-end retrain for one or all objectives.
+
+    Returns immediately with a job_id.  Poll GET /retrain/status/{job_id} to
+    check progress.  The retrain runs in a FastAPI BackgroundTask so the
+    Uvicorn event loop is not blocked and all prediction endpoints remain
+    responsive while training is in progress.
+
+    objective: 'regression' | 'clustering' | 'classification' | 'all'
     """
     objective = req.objective
     if objective not in ("classification", "regression", "clustering", "all"):
@@ -565,31 +619,71 @@ def trigger_retrain(req: RetrainRequest):
             status_code=422,
             detail="objective must be 'classification', 'regression', 'clustering', or 'all'",
         )
-    try:
-        log.info("Retrain triggered: objective=%s", objective)
-        metrics = main.retrain(objective)
-        RETRAIN_COUNT.labels(objective=objective, status="success").inc()
-        MODEL_INFO_GAUGE.info({
-            "classification_ready": str(os.path.exists(main.BEST_CLF_PATH)),
-            "regression_ready":     str(os.path.exists(main.BEST_REG_PATH)),
-            "clustering_ready":     str(os.path.exists(main.KMEANS_PATH)),
-        })
-        return {
-            "status":    "success",
-            "objective": objective,
-            "metrics":   metrics,
-            "message":   f"Retrain complete for objective='{objective}'.",
-        }
-    except Exception as exc:
-        RETRAIN_COUNT.labels(objective=objective, status="failure").inc()
-        log.error("Retrain failed: %s", exc)
-        raise HTTPException(status_code=500, detail=f"Retrain failed: {exc}")
+
+    job_id = str(uuid.uuid4())
+    _retrain_jobs[job_id] = {
+        "job_id":      job_id,
+        "objective":   objective,
+        "status":      "running",
+        "metrics":     None,
+        "error":       None,
+        "started_at":  time.time(),
+        "finished_at": None,
+    }
+
+    def _run(jid: str, obj: str):
+        try:
+            log.info("Retrain started: job_id=%s objective=%s", jid, obj)
+            metrics = main.retrain(obj)
+            _retrain_jobs[jid]["status"]      = "success"
+            _retrain_jobs[jid]["metrics"]     = metrics
+            _retrain_jobs[jid]["finished_at"] = time.time()
+            RETRAIN_COUNT.labels(objective=obj, status="success").inc()
+            MODEL_INFO_GAUGE.info({
+                "classification_ready": str(os.path.exists(main.BEST_CLF_PATH)),
+                "regression_ready":     str(os.path.exists(main.BEST_REG_PATH)),
+                "clustering_ready":     str(os.path.exists(main.KMEANS_PATH)),
+            })
+            log.info("Retrain complete: job_id=%s", jid)
+        except Exception as exc:
+            _retrain_jobs[jid]["status"]      = "failed"
+            _retrain_jobs[jid]["error"]       = str(exc)
+            _retrain_jobs[jid]["finished_at"] = time.time()
+            RETRAIN_COUNT.labels(objective=obj, status="failure").inc()
+            log.error("Retrain failed: job_id=%s error=%s", jid, exc)
+
+    background_tasks.add_task(_run, job_id, objective)
+    log.info("Retrain enqueued: job_id=%s objective=%s", job_id, objective)
+
+    return {
+        "status":    "accepted",
+        "objective": objective,
+        "job_id":    job_id,
+        "message":   f"Retrain enqueued for objective='{objective}'. Poll /retrain/status/{job_id}.",
+    }
+
+
+@app.get("/retrain/status/{job_id}", response_model=RetrainJobStatus, tags=["Training"])
+def retrain_status(job_id: str):
+    """
+    Poll the status of a retrain job submitted via POST /retrain.
+
+    Returns the current status ('running', 'success', or 'failed') plus
+    training metrics once the job completes.
+    """
+    job = _retrain_jobs.get(job_id)
+    if job is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No retrain job found with job_id='{job_id}'.",
+        )
+    return job
 
 
 @app.post("/retrain/all", response_model=RetrainResponse, tags=["Training"])
-def trigger_retrain_all():
+def trigger_retrain_all(background_tasks: BackgroundTasks):
     """Convenience endpoint to retrain all objectives at once."""
-    return trigger_retrain(RetrainRequest(objective="all"))
+    return trigger_retrain(RetrainRequest(objective="all"), background_tasks)
 
 
 # ── Simulation scenarios ───────────────────────────────────────────────────────

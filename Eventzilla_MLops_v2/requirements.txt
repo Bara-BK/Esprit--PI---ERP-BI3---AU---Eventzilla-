@@ -34,3 +34,4 @@ isort>=5.13.0
 jupyter>=1.0.0
 matplotlib>=3.8.0
 seaborn>=0.13.0
+python-dotenv>=1.0.0

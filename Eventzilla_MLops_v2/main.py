@@ -352,20 +352,56 @@ CLF_FEATURES = [
 ]
 
 
+def _enc_code_to_target(enc_col_values: pd.Series, enc_map: dict) -> pd.Series:
+    """
+    Convert integer LabelEncoder codes back to target-encoded floats.
+
+    During training the pipeline runs two separate encoding passes:
+      1. _encode()          — LabelEncoder on raw strings  → integer codes
+                              (these become NUMERIC_FEATURES columns like city_enc)
+      2. _build_clf_features() — target-encoding on raw strings → float rates
+                              (these become CLF_FEATURES columns like city_enc/svctype_enc)
+
+    At inference the API receives the integer codes from step 1 but
+    _build_clf_features() needs the float rates from step 2.  When raw
+    string columns are absent we build a reverse map:
+        integer_code → mean_target_rate
+    by inverting the saved target-encoding map via a one-time scan.
+
+    The inverse is constructed as:
+        { label_code: mean_rate }
+    where label_code is the LabelEncoder integer assigned alphabetically
+    (sklearn LabelEncoder sorts classes).  We reconstruct this by sorting
+    the target-map keys and assigning 0-based integer indices — matching
+    exactly what LabelEncoder.fit_transform() would produce on those
+    same sorted string values.
+    """
+    if not enc_map:
+        return pd.Series(0.37, index=enc_col_values.index)
+    # Sort keys as LabelEncoder does (alphabetical), build int→float reverse map
+    sorted_keys = sorted(enc_map.keys())
+    int_to_rate = {i: enc_map[k] for i, k in enumerate(sorted_keys)}
+    return enc_col_values.map(int_to_rate).fillna(0.37)
+
+
 def _build_clf_features(df: pd.DataFrame, encoding_maps: dict = None, return_maps: bool = False) -> np.ndarray:
     """
     Build the 17-feature matrix.
-    If encoding_maps is None (training), it computes them.
-    If provided (inference), it applies them to avoid leakage (Fixed BUG-1).
+    If encoding_maps is None (training), computes target-encoding maps from data.
+    If provided (inference), applies them — preferring raw string columns when
+    present, falling back to integer label codes via _enc_code_to_target() when
+    only NUMERIC_FEATURES columns (service_type_enc, city_enc, etc.) are supplied.
+    This fixes the silent 0.37 fallback that occurred whenever the API received
+    numeric-encoded inputs without raw string columns.
     """
     out = df.copy()
-    
+
     # Fixed BUG-3: Handle missing service_price more robustly at inference
     if "service_price" not in out.columns or (out["service_price"] == 0).all():
         # If we have ticket_price and bookedcount, we can guestimate service_price better than 1:1
         if "ticket_price" in out.columns and "bookedcount" in out.columns:
-             out["service_price"] = out["ticket_price"] * out["bookedcount"] * 1.5 
-             
+            out["service_price"] = out["ticket_price"] * out["bookedcount"] * 1.5
+
     # Log transforms
     for col in ["service_price", "budget", "ticket_price"]:
         if col in out.columns:
@@ -374,41 +410,48 @@ def _build_clf_features(df: pd.DataFrame, encoding_maps: dict = None, return_map
             out[f"log_{col}"] = 0.0
 
     # Derived
-    svc_price = out.get("service_price", pd.Series(0, index=out.index))
-    budget_col = out.get("budget", pd.Series(1, index=out.index))
-    capacity   = out.get("capacity", pd.Series(200, index=out.index))
-    booked     = out.get("bookedcount", pd.Series(0, index=out.index))
+    svc_price  = out.get("service_price", pd.Series(0, index=out.index))
+    budget_col = out.get("budget",        pd.Series(1, index=out.index))
+    capacity   = out.get("capacity",      pd.Series(200, index=out.index))
+    booked     = out.get("bookedcount",   pd.Series(0, index=out.index))
     out["price_budget_ratio"] = svc_price / budget_col.clip(lower=1)
     out["fill_rate"]          = booked / capacity.clip(lower=1)
-    
-    # Avoid quantile on single rows
-    if len(capacity) > 1:
-        cap_q = capacity.quantile(0.99)
-    else:
-        cap_q = 1000
-    out["capacity_clipped"]   = capacity.clip(upper=cap_q)
-    
-    out["season"]             = out["month"].map({12: 4, 1: 1, 2: 1, 3: 2, 4: 2, 5: 2,
-                                                   6: 3, 7: 3, 8: 3, 9: 4, 10: 4, 11: 4})
-    out["has_finance_data"]   = (budget_col > 0).astype(int)
 
-    # Target-encode categoricals (Fixed BUG-1, BUG-4)
+    # Avoid quantile on single rows
+    cap_q = capacity.quantile(0.99) if len(capacity) > 1 else 1000
+    out["capacity_clipped"] = capacity.clip(upper=cap_q)
+
+    out["season"] = out["month"].map({
+        12: 4, 1: 1, 2: 1, 3: 2, 4: 2, 5: 2,
+        6: 3, 7: 3, 8: 3, 9: 4, 10: 4, 11: 4,
+    })
+    out["has_finance_data"] = (budget_col > 0).astype(int)
+
+    # Target-encode categoricals (Fixed BUG-1, BUG-4, BUG-INFERENCE)
+    # Each tuple: (raw_string_col, integer_code_col_from_NUMERIC_FEATURES, clf_feature_col)
     target_cols = [
-        ("service_type", "svctype_enc"), ("city", "city_enc"),
-        ("event_type", "event_type_enc"), ("nom_subcategory", "subcat_enc")
+        ("service_type",    "service_type_enc", "svctype_enc"),
+        ("city",            "city_enc",          "city_enc"),
+        ("event_type",      "event_type_enc",    "event_type_enc"),
+        ("nom_subcategory", "subcategory_enc",   "subcat_enc"),
     ]
-    
+
     new_maps = {}
 
-    for raw, enc in target_cols:
+    for raw, int_col, enc in target_cols:
         if encoding_maps is not None:
-            # Inference: apply stored map
+            # ── Inference path ──────────────────────────────────────────────
             if raw in out.columns:
+                # Best case: caller supplied raw string → direct target-encode lookup
                 out[enc] = out[raw].map(encoding_maps.get(enc, {})).fillna(0.37)
+            elif int_col in out.columns:
+                # Fallback: caller supplied integer label code (from NUMERIC_FEATURES)
+                # → reverse-map through sorted target-encoding keys (fixes the bug)
+                out[enc] = _enc_code_to_target(out[int_col], encoding_maps.get(enc, {}))
             else:
                 out[enc] = 0.37
         else:
-            # Training: compute map from target
+            # ── Training path ───────────────────────────────────────────────
             if raw in out.columns and CLF_TARGET in out.columns:
                 m = out.groupby(raw)[CLF_TARGET].mean().to_dict()
                 new_maps[enc] = m
@@ -420,7 +463,11 @@ def _build_clf_features(df: pd.DataFrame, encoding_maps: dict = None, return_map
     # Provider historical confirm rate
     if encoding_maps is not None:
         if "prestataire_id" in out.columns:
-            out["prov_confirm_hist"] = out["prestataire_id"].map(encoding_maps.get("prov_confirm_hist", {})).fillna(0.37)
+            out["prov_confirm_hist"] = (
+                out["prestataire_id"]
+                .map(encoding_maps.get("prov_confirm_hist", {}))
+                .fillna(0.37)
+            )
         else:
             out["prov_confirm_hist"] = 0.37
     else:
@@ -450,7 +497,7 @@ def _train_classification(X_tr, y_tr, log_mlflow: bool = True) -> dict:
     clf_scaler = StandardScaler()
     X_scaled = clf_scaler.fit_transform(X_tr)
     lr = LogisticRegression(
-        C=0.1, penalty="l2", solver="liblinear",
+        C=0.1, solver="liblinear",
         class_weight="balanced", max_iter=1000, random_state=RANDOM_STATE,
     )
     lr.fit(X_scaled, y_tr)
@@ -672,14 +719,29 @@ def _train_clustering(X_cl, labels_partial, log_mlflow: bool = True) -> dict:
 
 
 def _eval_clustering(models: dict, X_cl, log_mlflow: bool = True) -> dict:
-    """Evaluate clustering models with Silhouette + Davies-Bouldin."""
+    """
+    Evaluate clustering models.
+
+    KMeans and GMM use Silhouette score + Davies-Bouldin index — both require
+    meaningful cluster labels (0, 1, 2 …) to measure inter-/intra-cluster
+    separation.
+
+    IsolationForest is an anomaly detector, not a clustering model.  Its
+    predict() returns 1 (inlier) / -1 (outlier) — binary inlier/outlier flags,
+    not cluster labels.  Feeding those into silhouette_score() would treat the
+    anomaly split as two clusters and produce a number that looks valid but
+    means nothing about reservation segmentation.  Instead we report:
+      - observed_anomaly_rate: fraction of points flagged as anomalies
+      - contamination_param:   the IF_CONTAM setting used at training time
+    These are directly interpretable and correctly reflect model behaviour.
+    """
     results = {}
     sample_n = min(5000, len(X_cl))
     idx = np.random.default_rng(RANDOM_STATE).choice(len(X_cl), sample_n, replace=False)
     X_s = X_cl[idx]
 
-    def _safe_metrics(model, name):
-        # Fixed BUG-6: Re-predict on subsample X_s to ensure alignment
+    def _cluster_metrics(model, name):
+        """Silhouette + Davies-Bouldin for true clustering models (KMeans, GMM)."""
         if hasattr(model, "predict"):
             l = model.predict(X_s)
         elif hasattr(model, "labels_") and len(model.labels_) == len(X_cl):
@@ -699,9 +761,34 @@ def _eval_clustering(models: dict, X_cl, log_mlflow: bool = True) -> dict:
             mlflow.log_metric(f"{name}_davies_bouldin", db)
         return {"silhouette": sil, "davies_bouldin": db}
 
-    results["kmeans"] = _safe_metrics(models["kmeans"], "kmeans")
-    results["gmm"] = _safe_metrics(models["gmm"], "gmm")
-    results["isolation_forest"] = _safe_metrics(models["isolation_forest"], "isolation_forest")
+    def _anomaly_metrics(model, name):
+        """
+        Contamination-rate metrics for IsolationForest.
+
+        Silhouette / Davies-Bouldin are not used here: they measure cluster
+        cohesion and separation, which is meaningless for a binary inlier/outlier
+        flag.  The relevant question for an anomaly detector is whether the
+        observed anomaly rate matches the expected contamination parameter.
+        """
+        preds = model.predict(X_s)           # 1 = inlier, -1 = anomaly
+        n_anomaly = int((preds == -1).sum())
+        observed_rate = round(n_anomaly / len(preds), 4)
+        expected_rate = float(getattr(model, "contamination", IF_CONTAM))
+        log.info(
+            "[%s] observed_anomaly_rate=%.4f  expected(contamination)=%.4f",
+            name, observed_rate, expected_rate,
+        )
+        if log_mlflow:
+            mlflow.log_metric(f"{name}_observed_anomaly_rate", observed_rate)
+            mlflow.log_metric(f"{name}_contamination_param",   expected_rate)
+        return {
+            "observed_anomaly_rate": observed_rate,
+            "contamination_param":   expected_rate,
+        }
+
+    results["kmeans"]           = _cluster_metrics(models["kmeans"],           "kmeans")
+    results["gmm"]              = _cluster_metrics(models["gmm"],               "gmm")
+    results["isolation_forest"] = _anomaly_metrics(models["isolation_forest"],  "isolation_forest")
 
     return results
 
@@ -883,10 +970,22 @@ def retrain_all():
 
 # ── Public API: predict ────────────────────────────────────────────────────────
 
-def predict_classification(features: list) -> dict:
+def predict_classification(features: list, raw_categoricals: dict = None) -> dict:
     """
     Predict reservation confirmation probability using the best saved classifier.
-    features: list of floats matching NUMERIC_FEATURES order (same as regression).
+
+    Args:
+        features: list of floats matching NUMERIC_FEATURES order (same as regression).
+        raw_categoricals: optional dict with any of the raw string keys:
+            {"service_type": "Catering", "city": "Tunis",
+             "event_type": "Wedding", "nom_subcategory": "Premium"}
+            When supplied, these are merged into the feature row so that
+            _build_clf_features() can look them up directly in the saved
+            target-encoding maps — giving exact per-category rates instead of
+            the integer-code reverse-lookup approximation.
+            Omitting this argument is safe: the integer code fallback via
+            _enc_code_to_target() will be used automatically.
+
     Internally converts to the 17-feature CLF_FEATURES space.
     """
     if not os.path.exists(BEST_CLF_PATH):
@@ -894,19 +993,28 @@ def predict_classification(features: list) -> dict:
             f"No classification model at {BEST_CLF_PATH}. Run retrain first."
         )
     model = joblib.load(BEST_CLF_PATH)
-    # Build a single-row DataFrame from NUMERIC_FEATURES, then derive CLF_FEATURES
+
+    # Build a single-row DataFrame from NUMERIC_FEATURES
     row = dict(zip(NUMERIC_FEATURES, features))
+
+    # Merge in any raw categorical strings so _build_clf_features can use them
+    # directly for target-encoding (most accurate path)
+    if raw_categoricals:
+        row.update({k: v for k, v in raw_categoricals.items() if v is not None})
+
     df_row = pd.DataFrame([row])
-    
+
     # Load encoding maps if available (Fixed BUG-1)
     enc_maps = None
     if os.path.exists(CLF_ENCODING_PATH):
         enc_maps = joblib.load(CLF_ENCODING_PATH)
-    
-    # Pass maps to avoid target leakage/dummy issues (Fixed BUG-4)
+
+    # _build_clf_features now handles both paths:
+    #   • raw string columns present  → direct target-encoding lookup
+    #   • only integer code columns   → _enc_code_to_target() reverse lookup
     X = _build_clf_features(df_row, encoding_maps=enc_maps)
 
-    # LogisticRegression needs the saved scaler; tree-based models don't (and were trained unscaled)
+    # LogisticRegression needs the saved scaler; tree-based models don't
     if os.path.exists(CLF_SCALER_PATH) and type(model).__name__ == "LogisticRegression":
         scaler = joblib.load(CLF_SCALER_PATH)
         try:

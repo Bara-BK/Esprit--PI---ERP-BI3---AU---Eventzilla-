@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMetadata="http://www.talend.org/metadata/connection/2010" xmlns:orgomg.cwm.resource.record="http:///orgomg/cwm/resource/record.ecore">
+  <TalendMetadata:FileExcelConnection xmi:id="_Tz5hcPvGEfCFq7qC73ThjQ" name="MARKETING_SPEND" id="_Tz46YPvGEfCFq7qC73ThjQ" dataPackage="_Tz5hcfvGEfCFq7qC73ThjQ _sxRpICrmEfG8aq2OPDeeeA" Server="Localhost 127.0.0.1" FilePath="C:/Users/HP/Desktop/projet_eventzilla/MARKETING_SPEND.xlsx" Encoding="UTF-8" UseHeader="true" HeaderValue="1" FirstLineCaption="true" SheetName="MARKETING_SPEND" firstColumn="1" thousandSeparator="','" decimalSeparator="'.'" selectAllSheets="true" sheetList="MARKETING_SPEND:w&#xA;">
+    <sheetColumns>A</sheetColumns>
+    <sheetColumns>B</sheetColumns>
+    <sheetColumns>C</sheetColumns>
+    <sheetColumns>D</sheetColumns>
+    <sheetColumns>E</sheetColumns>
+    <sheetColumns>F</sheetColumns>
+  </TalendMetadata:FileExcelConnection>
+  <orgomg.cwm.resource.record:RecordFile xmi:id="_Tz5hcfvGEfCFq7qC73ThjQ" name="default" dataManager="_Tz5hcPvGEfCFq7qC73ThjQ"/>
+  <orgomg.cwm.resource.record:RecordFile xmi:id="_sxRpICrmEfG8aq2OPDeeeA" name="default" dataManager="_Tz5hcPvGEfCFq7qC73ThjQ">
+    <ownedElement xsi:type="TalendMetadata:MetadataTable" xmi:id="_sxRpISrmEfG8aq2OPDeeeA" id="_rCE8YCrmEfG8aq2OPDeeeA" label="metadata">
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_sxRpIirmEfG8aq2OPDeeeA" label="id" length="2" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_sxRpIyrmEfG8aq2OPDeeeA" label="month" length="7" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_sxRpJCrmEfG8aq2OPDeeeA" label="marketing_spend" length="8" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_sxRpJSrmEfG8aq2OPDeeeA" label="new_beneficiaries" length="4" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_sxRpJirmEfG8aq2OPDeeeA" label="leads_generated" length="5" talendType="id_Integer" pattern="&quot;dd-MM-yyyy&quot;"/>
+      <feature xsi:type="TalendMetadata:MetadataColumn" xmi:id="_sxRpJyrmEfG8aq2OPDeeeA" label="lead_type" length="14" talendType="id_String" pattern="&quot;dd-MM-yyyy&quot;"/>
+    </ownedElement>
+  </orgomg.cwm.resource.record:RecordFile>
+</xmi:XMI>

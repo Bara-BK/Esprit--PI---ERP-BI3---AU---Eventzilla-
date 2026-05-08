@@ -1,0 +1,23 @@
+# =============================================================================
+# .gitignore — Airflow project
+# =============================================================================
+
+# Secret files — NEVER commit these
+.env
+*.env
+.env.*
+!.env.example
+
+# Airflow runtime directories
+logs/
+__pycache__/
+*.pyc
+*.pyo
+
+# Python cache
+.pytest_cache/
+*.egg-info/
+
+# OS files
+.DS_Store
+Thumbs.db

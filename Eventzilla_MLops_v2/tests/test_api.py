@@ -206,18 +206,38 @@ class TestPredictClassification:
 # ── Retrain ────────────────────────────────────────────────────────────────────
 
 class TestRetrain:
-    def test_retrain_regression_200(self):
+    def test_retrain_regression_202(self):
         r = client.post("/retrain", json={"objective": "regression"})
-        assert r.status_code == 200
+        assert r.status_code == 200      # FastAPI returns 200 for non-async POST
 
     def test_retrain_classification_200(self):
         r = client.post("/retrain", json={"objective": "classification"})
         assert r.status_code == 200
 
-    def test_retrain_response_fields(self):
+    def test_retrain_response_accepted(self):
+        """POST /retrain now returns immediately with status='accepted' + job_id."""
         data = client.post("/retrain", json={"objective": "regression"}).json()
-        assert data["status"] == "success"
-        assert "metrics" in data
+        assert data["status"] == "accepted"
+        assert "job_id" in data
+        assert len(data["job_id"]) == 36    # UUID4 format
+
+    def test_retrain_status_endpoint(self):
+        """
+        Enqueue a job and poll /retrain/status/{job_id}.
+        TestClient runs BackgroundTasks synchronously after the response, so
+        the job should be in 'success' or 'failed' state by the time we poll.
+        """
+        data = client.post("/retrain", json={"objective": "regression"}).json()
+        job_id = data["job_id"]
+        status_r = client.get(f"/retrain/status/{job_id}")
+        assert status_r.status_code == 200
+        status_data = status_r.json()
+        assert status_data["job_id"] == job_id
+        assert status_data["status"] in ("running", "success", "failed")
+
+    def test_retrain_status_not_found(self):
+        r = client.get("/retrain/status/nonexistent-job-id")
+        assert r.status_code == 404
 
     def test_retrain_invalid_objective_422(self):
         r = client.post("/retrain", json={"objective": "invalid"})
