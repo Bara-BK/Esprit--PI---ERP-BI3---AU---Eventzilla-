@@ -1,0 +1,552 @@
+{
+  "name": "evenzilla_mlops_workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 2 * * *"
+            }
+          ]
+        }
+      },
+      "id": "8b1cbb8b-6901-4e58-91d1-08ee92a839b9",
+      "name": "Nightly Retrain Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1152,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "id": "161d2cf5-dd7a-4711-950c-5bd900398f84",
+      "name": "Health Check (every 5 min)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1152,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "alertmanager-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "4448d9ad-a787-4271-aa8e-4b37d5190ec4",
+      "name": "Alertmanager Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        -1152,
+        496
+      ],
+      "webhookId": "eventzilla-alerts"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/retrain",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"objective\": \"all\"\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "6f8e0e1e-09fd-48b5-abf6-c5a6461db89d",
+      "name": "POST /retrain",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -880,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.status }}",
+              "value2": "success"
+            }
+          ]
+        }
+      },
+      "id": "718c1b93-a216-43d0-ace4-799421d21c5e",
+      "name": "Retrain succeeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "barabenkhedher@gmail.com",
+        "toEmail": "barabenkhedher@gmail.com",
+        "subject": "✅ EventZilla Retrain Complete",
+        "options": {}
+      },
+      "id": "40aa15d2-e585-4cf5-80e5-797abd5e5515",
+      "name": "Email: Retrain Success",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        -112,
+        -64
+      ],
+      "webhookId": "0d7e7b9e-088d-4ec7-8b1a-8e0ccc787d99",
+      "credentials": {
+        "smtp": {
+          "id": "AKKcJ2haoKG6oSlP",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "barabenkhedher@gmail.com",
+        "toEmail": "barabenkhedher@gmail.com",
+        "subject": "❌ EventZilla Retrain FAILED",
+        "options": {}
+      },
+      "id": "6bd13fd9-8e76-4da5-9da5-904f18d40cc3",
+      "name": "Email: Retrain Failure",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        -112,
+        128
+      ],
+      "webhookId": "df6a2670-64b6-426a-a0aa-5289fadb119c",
+      "credentials": {
+        "smtp": {
+          "id": "AKKcJ2haoKG6oSlP",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "http://api:8000/health",
+        "options": {
+          "timeout": 8000
+        }
+      },
+      "id": "7024a091-f2d1-4a2d-a47d-b0425a0620a6",
+      "name": "GET /health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -880,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.classification_ready }}",
+              "value2": true
+            },
+            {
+              "value1": "={{ $json.regression_ready }}",
+              "value2": true
+            },
+            {
+              "value1": "={{ $json.clustering_ready }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "6f7b22e9-51aa-4f71-b280-2377ddc21547",
+      "name": "All models ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "barabenkhedher@gmail.com",
+        "toEmail": "barabenkhedher@gmail.com",
+        "subject": "⚠️ EventZilla Model Not Ready",
+        "options": {}
+      },
+      "id": "93926c7a-a681-4154-8f44-2ef4e77106aa",
+      "name": "Email: Model Not Ready",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        -112,
+        288
+      ],
+      "webhookId": "16a02f73-ef77-466d-b54b-4e59b9b82158",
+      "credentials": {
+        "smtp": {
+          "id": "AKKcJ2haoKG6oSlP",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body;\nconst alerts = body.alerts ?? [];\n\nconst critical = alerts.filter(a => a.labels?.severity === 'critical' && a.status === 'firing');\nconst warnings = alerts.filter(a => a.labels?.severity === 'warning'  && a.status === 'firing');\nconst resolved = alerts.filter(a => a.status === 'resolved');\n\nconst driftAlerts = alerts.filter(a =>\n  a.status === 'firing' &&\n  ['FeatureDriftDetected','RegressionPriceDrift','ClassificationConfidenceDrop'].includes(a.labels?.alertname)\n);\n\nreturn [{\n  json: {\n    raw: body,\n    critical,\n    warnings,\n    resolved,\n    driftAlerts,\n    hasCritical:  critical.length > 0,\n    hasDrift:     driftAlerts.length > 0,\n    hasResolved:  resolved.length > 0,\n    summary: alerts.map(a =>\n      `[${a.status.toUpperCase()}][${a.labels?.severity ?? 'info'}] ${a.labels?.alertname}: ${a.annotations?.summary ?? ''}`\n    ).join('\\n')\n  }\n}];"
+      },
+      "id": "d85e0c78-e7ad-42e7-a7b3-3643a922cb53",
+      "name": "Parse Alert Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -880,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.hasCritical }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "f33f49fa-15a2-4efe-a5b0-ec56c2989e24",
+      "name": "Critical alert?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.hasDrift }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "45be9199-3a2a-4a2f-ac1c-32c5918b5490",
+      "name": "Drift alert?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "barabenkhedher@gmail.com",
+        "toEmail": "barabenkhedher@gmail.com",
+        "subject": "🚨 CRITICAL — EventZilla API Alert",
+        "options": {}
+      },
+      "id": "32e3d7d0-11cd-4048-89b4-bf111aade03b",
+      "name": "Email: Critical Alert",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        -112,
+        448
+      ],
+      "webhookId": "77c8c440-5caa-411e-873c-54ceabc034cc",
+      "credentials": {
+        "smtp": {
+          "id": "AKKcJ2haoKG6oSlP",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/retrain",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "objective",
+              "value": "all"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "dc788c15-76ac-42fc-9916-12ea06d6133b",
+      "name": "POST /retrain (drift-triggered)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -304,
+        640
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "fromEmail": "barabenkhedher@gmail.com",
+        "toEmail": "barabenkhedher@gmail.com",
+        "subject": "🔄 EventZilla Auto-Retrain Triggered (Drift)",
+        "options": {}
+      },
+      "id": "ea96f0b8-f776-4019-81e9-7cb19555089f",
+      "name": "Email: Drift Auto-Retrain",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        -112,
+        640
+      ],
+      "webhookId": "d286b6bd-f426-40a8-90d5-dae7b576a427",
+      "credentials": {
+        "smtp": {
+          "id": "AKKcJ2haoKG6oSlP",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"received\" }",
+        "options": {}
+      },
+      "id": "c2195ae8-f764-40d8-9e3e-5dfe0c59940a",
+      "name": "Respond to Alertmanager",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        -880,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "id": "c84d8f84-501b-4ab1-95fb-ef7b02f0e2d6",
+      "name": "Wait 30s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -544,
+        64
+      ],
+      "webhookId": "4f612a08-879a-4b1b-be42-7ff75445081e"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Nightly Retrain Trigger": {
+      "main": [
+        [
+          {
+            "node": "POST /retrain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST /retrain": {
+      "main": [
+        [
+          {
+            "node": "Wait 30s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrain succeeded?": {
+      "main": [
+        [
+          {
+            "node": "Email: Retrain Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email: Retrain Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Health Check (every 5 min)": {
+      "main": [
+        [
+          {
+            "node": "GET /health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET /health": {
+      "main": [
+        [
+          {
+            "node": "All models ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All models ready?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Email: Model Not Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alertmanager Webhook": {
+      "main": [
+        [
+          {
+            "node": "Parse Alert Payload",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond to Alertmanager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Alert Payload": {
+      "main": [
+        [
+          {
+            "node": "Critical alert?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Drift alert?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Critical alert?": {
+      "main": [
+        [
+          {
+            "node": "Email: Critical Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Drift alert?": {
+      "main": [
+        [
+          {
+            "node": "POST /retrain (drift-triggered)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST /retrain (drift-triggered)": {
+      "main": [
+        [
+          {
+            "node": "Email: Drift Auto-Retrain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 30s": {
+      "main": [
+        [
+          {
+            "node": "Retrain succeeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "367ed47f-cc5f-49a3-ac74-9d7283978cf0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "44c319c3b59d3f510cafc38728fa408cd69d6b0e5d3db5e7cf232a13b5406cc1"
+  },
+  "id": "JcJwW8ilmgm305rb",
+  "tags": []
+}

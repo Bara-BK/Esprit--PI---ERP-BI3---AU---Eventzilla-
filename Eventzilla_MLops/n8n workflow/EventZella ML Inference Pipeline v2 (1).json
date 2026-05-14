@@ -1,0 +1,631 @@
+{
+  "name": "EventZella ML Inference Pipeline v2",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -864,
+        144
+      ],
+      "id": "b8171ab8-ff55-4ac5-898a-35d47cbd0af8",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/eventzella-predict",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -864,
+        336
+      ],
+      "id": "50dce594-2012-4403-a150-57f318e51247",
+      "name": "Webhook",
+      "webhookId": "ff3a3989-ac60-4ede-9726-ce145fb69ccd"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\nreturn rows.map(item => {\n  const r = item.json;\n  \n  // Paramètres de base\n  const capacity = Math.min(Number(r.capacity) || 200, 1000);\n  const booked = Number(r.bookedcount) || 0;\n  const fill_rate = capacity > 0 ? Math.min(booked / capacity, 1) : 0.8;\n\n  return {\n    json: {\n      prestataire_id:      r.prestataire_id,\n      evenement_id:        r.evenement_id,\n      event_type:          (r.event_type || 'WEDDING').toUpperCase(),\n      service_type:        (r.service_type || 'CATERING').toUpperCase(),\n      nom_subcategory:     r.nom_subcategory || 'Catering',\n      city:                r.city || 'Tunis',\n      service_price:       Number(r.service_price) || 4000,\n      budget:              Number(r.budget) || 40000,\n      ticket_price:        Number(r.ticket_price) || 150,\n      month:               parseInt(r.month) || 6,\n      capacity:            capacity,\n      fill_rate:           Number(fill_rate.toFixed(3)),\n      prov_confirm_hist:   Number(r.prov_confirm_hist) || 0.37,\n      avg_provider_rating: Number(r.avg_provider_rating) || 3.5,\n      avg_resolution_days: Number(r.avg_resolution_days) || 0,\n      prov_avg_price:      Number(r.prov_avg_price) || 5000,\n      prov_n_reservations: 10,\n      is_confirmed:        Number(r.is_acceptee) || 0 \n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -384,
+        240
+      ],
+      "id": "6cbff70f-fbe1-4f17-9344-d036720ed1ea",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5000/predict/regression",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "event_type",
+              "value": "={{ $json.event_type }}"
+            },
+            {
+              "name": "service_type",
+              "value": "={{ $json.service_type }}"
+            },
+            {
+              "name": "nom_subcategory",
+              "value": "={{ $json.nom_subcategory }}"
+            },
+            {
+              "name": "city",
+              "value": "={{ $json.city }}"
+            },
+            {
+              "name": "budget",
+              "value": "={{ $json.budget }}"
+            },
+            {
+              "name": "ticket_price",
+              "value": "={{ $json.ticket_price }}"
+            },
+            {
+              "name": "prov_confirm_hist",
+              "value": "={{ $json.prov_confirm_hist }}"
+            },
+            {
+              "name": "prov_avg_price",
+              "value": "={{ $json.prov_avg_price }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        0,
+        240
+      ],
+      "id": "59a1c3d7-96f9-4a6c-b60d-255deab50ad0",
+      "name": "Regression",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5000/predict/classification",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "event_type",
+              "value": "={{ $json.event_type }}"
+            },
+            {
+              "name": "nom_subcategory",
+              "value": "={{ $json.nom_subcategory }}"
+            },
+            {
+              "name": "ticket_price",
+              "value": "={{ $json.ticket_price }}"
+            },
+            {
+              "name": "budget",
+              "value": "={{ $json.budget }}"
+            },
+            {
+              "name": "fill_rate",
+              "value": "={{ $json.fill_rate }}"
+            },
+            {
+              "name": "prov_confirm_hist",
+              "value": "={{ $json.prov_confirm_hist }}"
+            },
+            {
+              "name": "avg_provider_rating",
+              "value": "={{ $json.avg_provider_rating }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "56b6e642-37da-4b27-8d38-1cdf896ecf70",
+      "name": "Classification",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5000/predict/cluster",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "event_type",
+              "value": "={{ $json.event_type }}"
+            },
+            {
+              "name": "service_type",
+              "value": "={{ $json.service_type }}"
+            },
+            {
+              "name": "nom_subcategory",
+              "value": "={{ $json.nom_subcategory }}"
+            },
+            {
+              "name": "city",
+              "value": "={{ $json.city }}"
+            },
+            {
+              "name": "service_price",
+              "value": "={{ $json.service_price }}"
+            },
+            {
+              "name": "budget",
+              "value": "={{ $json.budget }}"
+            },
+            {
+              "name": "ticket_price",
+              "value": "={{ $json.ticket_price }}"
+            },
+            {
+              "name": "fill_rate",
+              "value": "={{ $json.fill_rate }}"
+            },
+            {
+              "name": "capacity",
+              "value": "={{ $json.capacity }}"
+            },
+            {
+              "name": "month",
+              "value": "={{ $json.month }}"
+            },
+            {
+              "name": "prov_confirm_hist",
+              "value": "={{ $json.prov_confirm_hist }}"
+            },
+            {
+              "name": "avg_provider_rating",
+              "value": "={{ $json.avg_provider_rating }}"
+            },
+            {
+              "name": "avg_resolution_days",
+              "value": "={{ $json.avg_resolution_days }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        0,
+        480
+      ],
+      "id": "8e6fbbad-691e-4332-acdb-e62e25cc44be",
+      "name": "Clustering",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 3,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        240,
+        224
+      ],
+      "id": "4ea65f2d-cce8-4028-afcc-db1dc0780dde",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Get ALL items from the Merge node (contains your ML predictions)\nconst mergedItems = $input.all();\n\n// 2. Get ALL items from the original 'Save Context' node (contains your IDs)\nconst originalItems = $('Save Context').all();\n\n// 3. Loop through every row to map them 1-to-1\nreturn mergedItems.map((item, index) => {\n  const apiData = item.json; // Contains risk_score, predicted_price, cluster, etc.\n  \n  // Safely get the corresponding original DB row\n  const ctx = originalItems[index] ? originalItems[index].json : {};\n\n  return {\n    json: {\n      // --- Identifiers ---\n      prestataire_id: ctx.prestataire_id ?? null,\n      evenement_id:   ctx.evenement_id   ?? null,\n\n      // --- Input features (audit trail) ---\n      event_type:          ctx.event_type    || 'Unknown',\n      service_type:        ctx.service_type  || 'Unknown',\n      city:                ctx.city          || 'Tunis',\n      ticket_price:        parseFloat(ctx.ticket_price)    || 0,\n      service_price:       parseFloat(ctx.service_price)   || 0,\n      budget:              parseFloat(ctx.budget)          || 0,\n      month:               parseInt(ctx.month)             || 1,\n      fill_rate:           parseFloat(ctx.fill_rate)       || 0,\n      prov_confirm_hist:   parseFloat(ctx.prov_confirm_hist)   || 0,\n      avg_provider_rating: parseFloat(ctx.avg_provider_rating) || 0,\n\n      // --- ML outputs ---\n      // Everything was combined into apiData by the Merge node!\n      confirmation_risk_score: apiData.risk_score          ?? null,\n      confirmation_label:      apiData.label               ?? null,\n      kpi_m21_flag:            apiData.kpi_m21             ?? null,\n      predicted_price_tnd:     apiData.predicted_price_tnd ?? null,\n      cluster_id:              apiData.cluster             ?? null,\n      segment_label:           apiData.segment_label       ?? null,\n\n      trigger_type: 'scheduled'\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        432,
+        240
+      ],
+      "id": "1b06853e-1529-4ff9-872a-f9a8aeab11a1",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO public.ml_predictions (\n  run_timestamp, prestataire_id, evenement_id,\n  event_type, service_type, city,\n  ticket_price, service_price, budget,\n  month, fill_rate, prov_confirm_hist,\n  avg_provider_rating,\n  confirmation_risk_score, confirmation_label, kpi_m21_flag,\n  predicted_price_tnd, cluster_id, segment_label, trigger_type\n) VALUES (\n  NOW(),\n  {{ $json.prestataire_id ?? 'NULL' }}, \n  {{ $json.evenement_id ?? 'NULL' }},\n  '{{ $json.event_type ?? \"\" }}',\n  '{{ $json.service_type ?? \"\" }}',\n  '{{ $json.city ?? \"\" }}',\n  {{ $json.ticket_price ?? 0 }},\n  {{ $json.service_price ?? 0 }},\n  {{ $json.budget ?? 0 }},\n  {{ $json.month ?? 1 }},\n  {{ $json.fill_rate ?? 0 }},\n  {{ $json.prov_confirm_hist ?? 0 }},\n  {{ $json.avg_provider_rating ?? 0 }},\n  {{ $json.confirmation_risk_score ?? 'NULL' }},\n  '{{ $json.confirmation_label ?? \"\" }}',\n  '{{ $json.kpi_m21_flag ?? \"\" }}',\n  {{ $json.predicted_price_tnd ?? 'NULL' }},\n  {{ $json.cluster_id ?? 'NULL' }},\n  '{{ $json.segment_label ?? \"\" }}',\n  '{{ $json.trigger_type ?? \"scheduled\" }}'\n)\nON CONFLICT (evenement_id, prestataire_id) DO NOTHING;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        624,
+        240
+      ],
+      "id": "b359a37c-654b-4562-9463-0672b76b6a0d",
+      "name": "Store predictions",
+      "retryOnFail": true,
+      "credentials": {
+        "postgres": {
+          "id": "eZEHpraaXILWMKKD",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        336,
+        512
+      ],
+      "id": "c8df65d0-8032-4a95-b097-c66df69307d7",
+      "name": "Catch pipeline errors"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "prestataire_id",
+              "value": "={{ $json.prestataire_id }}",
+              "type": "number"
+            },
+            {
+              "id": "2",
+              "name": "evenement_id",
+              "value": "={{ $json.evenement_id }}",
+              "type": "number"
+            },
+            {
+              "id": "3",
+              "name": "event_type",
+              "value": "={{ $json.event_type }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "service_type",
+              "value": "={{ $json.service_type }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "nom_subcategory",
+              "value": "={{ $json.nom_subcategory }}",
+              "type": "string"
+            },
+            {
+              "id": "6",
+              "name": "city",
+              "value": "={{ $json.city }}",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "service_price",
+              "value": "={{ $json.service_price }}",
+              "type": "number"
+            },
+            {
+              "id": "8",
+              "name": "budget",
+              "value": "={{ $json.budget }}",
+              "type": "number"
+            },
+            {
+              "id": "9",
+              "name": "ticket_price",
+              "value": "={{ $json.ticket_price }}",
+              "type": "number"
+            },
+            {
+              "id": "10",
+              "name": "month",
+              "value": "={{ $json.month }}",
+              "type": "number"
+            },
+            {
+              "id": "11",
+              "name": "fill_rate",
+              "value": "={{ $json.fill_rate }}",
+              "type": "number"
+            },
+            {
+              "id": "12",
+              "name": "prov_confirm_hist",
+              "value": "={{ $json.prov_confirm_hist }}",
+              "type": "number"
+            },
+            {
+              "id": "13",
+              "name": "avg_provider_rating",
+              "value": "={{ $json.avg_provider_rating }}",
+              "type": "number"
+            },
+            {
+              "id": "14",
+              "name": "avg_resolution_days",
+              "value": "={{ $json.avg_resolution_days }}",
+              "type": "number"
+            },
+            {
+              "id": "15",
+              "name": "prov_avg_price",
+              "value": "={{ $json.prov_avg_price }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        240
+      ],
+      "id": "49354587-33bd-4c6d-a0b0-17b2a41561cf",
+      "name": "Save Context"
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@eventzella.com",
+        "toEmail": "barabenkhedher@gmail.com",
+        "subject": "EventZella ML Pipeline ERROR — {{ $json.error.message }}",
+        "emailFormat": "text",
+        "text": "=Pipeline failure at {{ $now.toISO() }}\n\nError : {{ $json.error.message }}\nNode  : {{ $json.node.name }}\nWorkflow: EventZella ML Inference Pipeline\n\nAction: Verify Flask app is running at http://localhost:5000\nCheck n8n execution log for full stack trace.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        576,
+        512
+      ],
+      "id": "03a549e0-5d56-470e-8d84-1a400978fecb",
+      "name": "Email Error Alert",
+      "webhookId": "89cc7fb4-aaf0-4af8-b571-6950142205a7",
+      "credentials": {
+        "smtp": {
+          "id": "6bHtJEtks6qgCU5k",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "smtp@gmail.com",
+        "toEmail": "barabenkhedher@gmail.com",
+        "subject": "sucess",
+        "emailFormat": "text",
+        "text": " it works",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        832,
+        240
+      ],
+      "id": "b2022b36-baf2-4c2b-abfa-f76816d1d62c",
+      "name": "success Email",
+      "webhookId": "c6f5a254-130f-4f18-af04-402a6e6455fa",
+      "credentials": {
+        "smtp": {
+          "id": "AKKcJ2haoKG6oSlP",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n  fr.prestataire_id, fr.evenement_id,\n  fr.bookedcount, fr.count AS capacity,\n  fr.ticket_price, fr.is_acceptee,\n  dd.month, dd.quarter, dd.year,\n  dp.service_type, dp.city,\n  de.type AS event_type,\n  ds.nom_subcategory,\n  COALESCE(ff.service_price,0) AS service_price,\n  COALESCE(ff.budget,0)        AS budget,\n  COALESCE(fb.avg_rating,0)    AS avg_provider_rating,\n  COALESCE(fb.avg_resolution,0) AS avg_resolution_days,\n  COALESCE(prov.prov_confirm_hist, 0.37) AS prov_confirm_hist,\n  COALESCE(prov.prov_avg_price, 5000)    AS prov_avg_price\nFROM public.fact_reservation fr\nJOIN public.dim_date dd        ON fr.date_id        = dd.date_id\nJOIN public.dim_prestataire dp ON fr.prestataire_id = dp.prestataire_id\nJOIN public.dim_evenement de   ON fr.evenement_id   = de.evenement_id\nJOIN public.dim_subcategorie ds ON dp.subcategory_id = ds.subcategory_id\nLEFT JOIN public.fact_finance ff\n  ON fr.evenement_id = ff.evenement_id\n  AND fr.prestataire_id = ff.prestataire_id\nLEFT JOIN (\n  SELECT prestataire_id,\n    AVG(rating) AS avg_rating,\n    AVG(delai_resolution) AS avg_resolution\n  FROM public.fact_feedback GROUP BY prestataire_id\n) fb ON fr.prestataire_id = fb.prestataire_id\nLEFT JOIN (\n  -- C'est ici que la correction a été appliquée : fr2.prestataire_id\n  SELECT fr2.prestataire_id, \n    AVG(fr2.is_acceptee::int) AS prov_confirm_hist,\n    AVG(COALESCE(ff2.service_price,0)) AS prov_avg_price\n  FROM public.fact_reservation fr2\n  LEFT JOIN public.fact_finance ff2\n    ON fr2.evenement_id = ff2.evenement_id\n    AND fr2.prestataire_id = ff2.prestataire_id\n  GROUP BY fr2.prestataire_id\n) prov ON fr.prestataire_id = prov.prestataire_id\nWHERE fr.evenement_id NOT IN (\n  SELECT evenement_id FROM public.ml_predictions\n  WHERE evenement_id IS NOT NULL\n)\nORDER BY dd.full_date DESC\nLIMIT 50;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -576,
+        240
+      ],
+      "id": "a6059f1f-be30-46a1-9f8e-70e3fd85d353",
+      "name": "query the data",
+      "retryOnFail": true,
+      "credentials": {
+        "postgres": {
+          "id": "eZEHpraaXILWMKKD",
+          "name": "Postgres account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "query the data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "query the data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Save Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classification": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Regression": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Clustering": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Store predictions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Catch pipeline errors": {
+      "main": [
+        [
+          {
+            "node": "Email Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Context": {
+      "main": [
+        [
+          {
+            "node": "Classification",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Regression",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Clustering",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store predictions": {
+      "main": [
+        [
+          {
+            "node": "success Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "query the data": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "prnS0COIkzTCdVq3",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "be99782a-4681-42a3-8540-be8cbbe3d04d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "44c319c3b59d3f510cafc38728fa408cd69d6b0e5d3db5e7cf232a13b5406cc1"
+  },
+  "id": "prnS0COIkzTCdVq3",
+  "tags": []
+}

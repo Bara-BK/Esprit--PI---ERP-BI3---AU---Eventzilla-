@@ -1,0 +1,70 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  EventZilla MLOps — Alertmanager Configuration
+#  Routes critical alerts → n8n webhook (email notification)
+#  Routes warning/info  → n8n webhook (email notification)
+# ══════════════════════════════════════════════════════════════════════════════
+
+global:
+  resolve_timeout: 5m
+
+# ── Routing ───────────────────────────────────────────────────────────────────
+route:
+  group_by: ["alertname", "objective"]
+  group_wait:      10s
+  group_interval:  30s
+  repeat_interval: 5m
+  receiver: "n8n-warning"
+
+  routes:
+    # Critical alerts — short repeat, goes to n8n critical receiver
+    - matchers:
+        - severity = "critical"
+      receiver: "n8n-critical"
+      repeat_interval: 2m
+
+    # Drift/model alerts — grouped together
+    - matchers:
+        - objective =~ "model_health|data_quality"
+      receiver: "n8n-warning"
+      group_by: ["objective", "alertname"]
+      repeat_interval: 10m
+
+    # Info alerts — less frequent
+    - matchers:
+        - severity = "info"
+      receiver: "n8n-warning"
+      repeat_interval: 30m
+
+# ── Inhibition rules ──────────────────────────────────────────────────────────
+inhibit_rules:
+  # If API is down, suppress downstream model/data alerts
+  - source_matchers:
+      - alertname = "APIDown"
+    target_matchers:
+      - objective =~ "model_health|reliability|performance|data_quality"
+    equal: ["job"]
+
+# ── Receivers ─────────────────────────────────────────────────────────────────
+receivers:
+  # Critical alerts → n8n (short repeat, high priority)
+  - name: "n8n-critical"
+    webhook_configs:
+      - url: "http://YOUR_N8N_HOST:5678/webhook/eventzilla-alerts"
+        send_resolved: true
+        http_config:
+          follow_redirects: true
+
+  # Warning / info / drift alerts → n8n
+  - name: "n8n-warning"
+    webhook_configs:
+      - url: "http://YOUR_N8N_HOST:5678/webhook/eventzilla-alerts"
+        send_resolved: true
+        http_config:
+          follow_redirects: true
+
+# ── NOTE ──────────────────────────────────────────────────────────────────────
+# Replace YOUR_N8N_HOST with:
+#   - "host.docker.internal"  if n8n runs on your machine outside Docker
+#   - "n8n"                   if n8n is added as a service in docker-compose.yml
+#   - your server IP/hostname if n8n runs on a remote machine
+# ─────────────────────────────────────────────────────────────────────────────

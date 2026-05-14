@@ -1,0 +1,158 @@
+{
+  "name": "EventZilla MLOps Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "eventzilla-alerts",
+        "responseMode": "onReceived",
+        "responseData": "allEntries",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-0001-0001-000000000001",
+      "name": "Webhook — Alertmanager",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "eventzilla-alerts"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Alertmanager sends alerts as an array under body.alerts\nconst alerts = $input.first().json.body?.alerts ?? [];\n\nreturn alerts.map(alert => ({\n  json: {\n    alertname:   alert.labels?.alertname   ?? 'Unknown',\n    severity:    alert.labels?.severity    ?? 'info',\n    objective:   alert.labels?.objective   ?? 'general',\n    summary:     alert.annotations?.summary     ?? 'No summary',\n    description: alert.annotations?.description ?? 'No description',\n    status:      alert.status ?? 'firing',\n    startsAt:    alert.startsAt ?? new Date().toISOString(),\n    endsAt:      alert.endsAt  ?? null\n  }\n}));\n"
+      },
+      "id": "a1b2c3d4-0002-0002-0002-000000000002",
+      "name": "Parse Alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-severity",
+              "leftValue": "={{ $json.severity }}",
+              "rightValue": "critical",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0003-0003-0003-000000000003",
+      "name": "IF Critical?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build a clean email body for critical alerts\nconst d = $input.first().json;\nconst isResolved = d.status === 'resolved';\nconst emoji = isResolved ? '✅' : '🚨';\nconst statusLabel = isResolved ? 'RESOLVED' : 'FIRING';\n\nconst subject = `${emoji} [EventZilla CRITICAL] ${d.alertname} — ${statusLabel}`;\n\nconst body = `\n${emoji} EventZilla MLOps Alert — ${statusLabel}\n${'='.repeat(50)}\n\nAlert    : ${d.alertname}\nSeverity : ${d.severity.toUpperCase()}\nObjective: ${d.objective}\nStatus   : ${statusLabel}\nTime     : ${new Date(d.startsAt).toLocaleString('fr-FR')}\n\nSummary\n-------\n${d.summary}\n\nDetails\n-------\n${d.description}\n\n${'='.repeat(50)}\nEventZilla MLOps Monitoring\n`.trim();\n\nreturn [{ json: { subject, body, ...d } }];\n"
+      },
+      "id": "a1b2c3d4-0004-0004-0004-000000000004",
+      "name": "Format Critical Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build a clean email body for warning/info alerts\nconst d = $input.first().json;\nconst isResolved = d.status === 'resolved';\nconst emoji = isResolved ? '✅' : '⚠️';\nconst statusLabel = isResolved ? 'RESOLVED' : 'FIRING';\n\nconst subject = `${emoji} [EventZilla WARNING] ${d.alertname} — ${statusLabel}`;\n\nconst body = `\n${emoji} EventZilla MLOps Alert — ${statusLabel}\n${'='.repeat(50)}\n\nAlert    : ${d.alertname}\nSeverity : ${d.severity.toUpperCase()}\nObjective: ${d.objective}\nStatus   : ${statusLabel}\nTime     : ${new Date(d.startsAt).toLocaleString('fr-FR')}\n\nSummary\n-------\n${d.summary}\n\nDetails\n-------\n${d.description}\n\n${'='.repeat(50)}\nEventZilla MLOps Monitoring\n`.trim();\n\nreturn [{ json: { subject, body, ...d } }];\n"
+      },
+      "id": "a1b2c3d4-0005-0005-0005-000000000005",
+      "name": "Format Warning Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 420]
+    },
+    {
+      "parameters": {
+        "fromEmail": "mlops@eventzilla.tn",
+        "toEmail": "mlops-team@eventzilla.tn",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0006-0006-0006-000000000006",
+      "name": "Send Critical Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [1120, 180],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_WITH_YOUR_SMTP_CREDENTIAL_ID",
+          "name": "EventZilla SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "mlops@eventzilla.tn",
+        "toEmail": "mlops-team@eventzilla.tn",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0007-0007-0007-000000000007",
+      "name": "Send Warning Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [1120, 420],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_WITH_YOUR_SMTP_CREDENTIAL_ID",
+          "name": "EventZilla SMTP"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook — Alertmanager": {
+      "main": [
+        [{ "node": "Parse Alerts", "type": "main", "index": 0 }]
+      ]
+    },
+    "Parse Alerts": {
+      "main": [
+        [{ "node": "IF Critical?", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF Critical?": {
+      "main": [
+        [{ "node": "Format Critical Email", "type": "main", "index": 0 }],
+        [{ "node": "Format Warning Email",  "type": "main", "index": 0 }]
+      ]
+    },
+    "Format Critical Email": {
+      "main": [
+        [{ "node": "Send Critical Email", "type": "main", "index": 0 }]
+      ]
+    },
+    "Format Warning Email": {
+      "main": [
+        [{ "node": "Send Warning Email", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": ["mlops", "eventzilla", "alerting"],
+  "triggerCount": 1,
+  "updatedAt": "2026-05-13T00:00:00.000Z",
+  "versionId": "1"
+}

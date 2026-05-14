@@ -1,0 +1,58 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  EventZilla MLOps — Alertmanager Configuration (root backend)
+#  Routes all alerts to n8n for email notification
+# ══════════════════════════════════════════════════════════════════════════════
+
+global:
+  resolve_timeout: 5m
+
+# ── Routing ───────────────────────────────────────────────────────────────────
+route:
+  group_by: ["alertname", "severity"]
+  group_wait:      10s
+  group_interval:  30s
+  repeat_interval: 5m
+  receiver: "n8n-warning"
+
+  routes:
+    # Critical alerts — separate receiver, shorter repeat
+    - matchers:
+        - severity = "critical"
+      receiver: "n8n-critical"
+      group_wait: 5s
+      repeat_interval: 2m
+
+    # Warning alerts
+    - matchers:
+        - severity = "warning"
+      receiver: "n8n-warning"
+      repeat_interval: 5m
+
+# ── Receivers ─────────────────────────────────────────────────────────────────
+receivers:
+  # Warning / info → n8n
+  - name: "n8n-warning"
+    webhook_configs:
+      - url: "http://YOUR_N8N_HOST:5678/webhook/eventzilla-alerts"
+        send_resolved: true
+
+  # Critical → n8n (same endpoint — n8n workflow handles the routing internally)
+  - name: "n8n-critical"
+    webhook_configs:
+      - url: "http://YOUR_N8N_HOST:5678/webhook/eventzilla-alerts"
+        send_resolved: true
+
+# ── Inhibition rules ──────────────────────────────────────────────────────────
+inhibit_rules:
+  - source_matchers:
+      - severity = "critical"
+    target_matchers:
+      - severity = "warning"
+    equal: ["alertname"]
+
+# ── NOTE ──────────────────────────────────────────────────────────────────────
+# Replace YOUR_N8N_HOST with:
+#   - "host.docker.internal"  if n8n runs on your machine outside Docker
+#   - "n8n"                   if n8n is added as a service in docker-compose.yml
+#   - your server IP/hostname if n8n runs on a remote machine
+# ─────────────────────────────────────────────────────────────────────────────

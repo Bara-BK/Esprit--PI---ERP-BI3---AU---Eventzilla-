@@ -1,0 +1,2298 @@
+2026-05-03 21:39:12,428 [INFO]   OK loaded: Qualite - Classification
+2026-05-03 21:39:12,927 [INFO]   OK loaded: Qualite - Regression
+2026-05-03 21:39:13,603 [INFO]   OK loaded: Qualite - Clustering
+2026-05-03 21:39:13,621 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-03 21:39:13,637 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-03 21:39:13,654 [INFO]   OK loaded: Finance - KMeans
+2026-05-03 21:39:13,671 [INFO]   OK loaded: Finance - Scaler
+2026-05-03 21:39:13,769 [INFO]   OK loaded: Produit - HistGBM
+2026-05-03 21:39:13,857 [INFO]   OK loaded: Produit - XGBoost
+2026-05-03 21:39:13,886 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-03 21:39:13,901 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-03 21:39:13,939 [INFO] ============================================================
+2026-05-03 21:39:13,939 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-03 21:39:13,940 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-03 21:39:13,940 [INFO] Health:   http://localhost:5000/health
+2026-05-03 21:39:13,941 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-03 21:39:13,942 [INFO] Finance:  /audit, /forecast
+2026-05-03 21:39:13,942 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-03 21:39:13,943 [INFO] ============================================================
+2026-05-03 21:39:14,020 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-03 21:39:14,021 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-03 23:15:27,952 [INFO] 127.0.0.1 - - [03/May/2026 23:15:27] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:16:26,117 [INFO] 127.0.0.1 - - [03/May/2026 23:16:26] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:29:12,009 [INFO] 127.0.0.1 - - [03/May/2026 23:29:12] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:40:06,747 [INFO] 127.0.0.1 - - [03/May/2026 23:40:06] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:40:42,938 [INFO] 127.0.0.1 - - [03/May/2026 23:40:42] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:40:51,702 [INFO] 127.0.0.1 - - [03/May/2026 23:40:51] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:41:35,993 [INFO] 127.0.0.1 - - [03/May/2026 23:41:35] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:42:00,817 [INFO] 127.0.0.1 - - [03/May/2026 23:42:00] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:42:30,737 [INFO] 127.0.0.1 - - [03/May/2026 23:42:30] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:42:38,760 [INFO] 127.0.0.1 - - [03/May/2026 23:42:38] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:42:42,886 [INFO] 127.0.0.1 - - [03/May/2026 23:42:42] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:44:44,434 [INFO] 127.0.0.1 - - [03/May/2026 23:44:44] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:51:28,127 [INFO] 127.0.0.1 - - [03/May/2026 23:51:28] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:53:30,828 [INFO] 127.0.0.1 - - [03/May/2026 23:53:30] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:53:31,767 [INFO] 127.0.0.1 - - [03/May/2026 23:53:31] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:57:48,556 [INFO] 127.0.0.1 - - [03/May/2026 23:57:48] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:57:53,760 [INFO] 127.0.0.1 - - [03/May/2026 23:57:53] "GET /health HTTP/1.1" 200 -
+2026-05-03 23:59:16,052 [INFO] 127.0.0.1 - - [03/May/2026 23:59:16] "GET / HTTP/1.1" 200 -
+2026-05-04 00:22:53,646 [INFO] 127.0.0.1 - - [04/May/2026 00:22:53] "GET / HTTP/1.1" 200 -
+2026-05-04 00:23:01,696 [INFO] 127.0.0.1 - - [04/May/2026 00:23:01] "OPTIONS /audit HTTP/1.1" 200 -
+2026-05-04 00:23:01,862 [INFO] 127.0.0.1 - - [04/May/2026 00:23:01] "POST /audit HTTP/1.1" 200 -
+2026-05-04 00:32:58,634 [INFO] 127.0.0.1 - - [04/May/2026 00:32:58] "GET / HTTP/1.1" 200 -
+2026-05-04 00:33:13,557 [INFO] 127.0.0.1 - - [04/May/2026 00:33:13] "GET / HTTP/1.1" 200 -
+2026-05-04 00:33:18,882 [INFO] 127.0.0.1 - - [04/May/2026 00:33:18] "GET / HTTP/1.1" 200 -
+2026-05-04 00:36:39,291 [INFO] 127.0.0.1 - - [04/May/2026 00:36:39] "GET / HTTP/1.1" 200 -
+2026-05-04 01:03:57,374 [INFO]   OK loaded: Qualite - Classification
+2026-05-04 01:03:57,437 [INFO]   OK loaded: Qualite - Regression
+2026-05-04 01:03:57,533 [INFO]   OK loaded: Qualite - Clustering
+2026-05-04 01:03:57,534 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-04 01:03:57,535 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-04 01:03:57,536 [INFO]   OK loaded: Finance - KMeans
+2026-05-04 01:03:57,537 [INFO]   OK loaded: Finance - Scaler
+2026-05-04 01:03:57,563 [INFO]   OK loaded: Produit - HistGBM
+2026-05-04 01:03:57,580 [INFO]   OK loaded: Produit - XGBoost
+2026-05-04 01:03:57,581 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-04 01:03:57,583 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-04 01:03:57,589 [INFO] ============================================================
+2026-05-04 01:03:57,589 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-04 01:03:57,589 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-04 01:03:57,590 [INFO] Health:   http://localhost:5000/health
+2026-05-04 01:03:57,590 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-04 01:03:57,590 [INFO] Finance:  /audit, /forecast
+2026-05-04 01:03:57,590 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-04 01:03:57,590 [INFO] ============================================================
+2026-05-04 01:03:57,629 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-04 01:03:57,629 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-04 01:04:52,784 [INFO] 127.0.0.1 - - [04/May/2026 01:04:52] "GET / HTTP/1.1" 200 -
+2026-05-04 01:05:07,594 [INFO] 127.0.0.1 - - [04/May/2026 01:05:07] "OPTIONS /forecast HTTP/1.1" 200 -
+2026-05-04 01:05:07,603 [INFO] 127.0.0.1 - - [04/May/2026 01:05:07] "POST /forecast HTTP/1.1" 200 -
+2026-05-04 01:05:10,622 [INFO] 127.0.0.1 - - [04/May/2026 01:05:10] "OPTIONS /audit HTTP/1.1" 200 -
+2026-05-04 01:05:10,847 [WARNING] [FINANCE DRIFT] Revenue 50000.0 deviates 1.00 from training baseline
+2026-05-04 01:05:10,849 [INFO] 127.0.0.1 - - [04/May/2026 01:05:10] "POST /audit HTTP/1.1" 200 -
+2026-05-04 01:05:46,694 [INFO] 127.0.0.1 - - [04/May/2026 01:05:46] "GET /health HTTP/1.1" 200 -
+2026-05-04 01:07:22,839 [INFO] 127.0.0.1 - - [04/May/2026 01:07:22] "GET / HTTP/1.1" 200 -
+2026-05-04 01:21:05,391 [INFO]   OK loaded: Qualite - Classification
+2026-05-04 01:21:05,455 [INFO]   OK loaded: Qualite - Regression
+2026-05-04 01:21:05,538 [INFO]   OK loaded: Qualite - Clustering
+2026-05-04 01:21:05,539 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-04 01:21:05,540 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-04 01:21:05,541 [INFO]   OK loaded: Finance - KMeans
+2026-05-04 01:21:05,542 [INFO]   OK loaded: Finance - Scaler
+2026-05-04 01:21:05,570 [INFO]   OK loaded: Produit - HistGBM
+2026-05-04 01:21:05,587 [INFO]   OK loaded: Produit - XGBoost
+2026-05-04 01:21:05,588 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-04 01:21:05,590 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-04 01:21:05,595 [INFO] ============================================================
+2026-05-04 01:21:05,596 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-04 01:21:05,596 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-04 01:21:05,596 [INFO] Health:   http://localhost:5000/health
+2026-05-04 01:21:05,596 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-04 01:21:05,596 [INFO] Finance:  /audit, /forecast
+2026-05-04 01:21:05,597 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-04 01:21:05,597 [INFO] ============================================================
+2026-05-04 01:21:05,626 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-04 01:21:05,626 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-04 01:21:28,670 [INFO] 127.0.0.1 - - [04/May/2026 01:21:28] "GET / HTTP/1.1" 200 -
+2026-05-04 01:21:35,142 [INFO] 127.0.0.1 - - [04/May/2026 01:21:35] "GET / HTTP/1.1" 200 -
+2026-05-04 01:24:26,559 [INFO]   OK loaded: Qualite - Classification
+2026-05-04 01:24:26,602 [INFO]   OK loaded: Qualite - Regression
+2026-05-04 01:24:26,675 [INFO]   OK loaded: Qualite - Clustering
+2026-05-04 01:24:26,676 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-04 01:24:26,677 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-04 01:24:26,677 [INFO]   OK loaded: Finance - KMeans
+2026-05-04 01:24:26,678 [INFO]   OK loaded: Finance - Scaler
+2026-05-04 01:24:26,707 [INFO]   OK loaded: Produit - HistGBM
+2026-05-04 01:24:26,720 [INFO]   OK loaded: Produit - XGBoost
+2026-05-04 01:24:26,721 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-04 01:24:26,723 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-04 01:24:26,727 [INFO] ============================================================
+2026-05-04 01:24:26,727 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-04 01:24:26,727 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-04 01:24:26,727 [INFO] Health:   http://localhost:5000/health
+2026-05-04 01:24:26,728 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-04 01:24:26,728 [INFO] Finance:  /audit, /forecast
+2026-05-04 01:24:26,728 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-04 01:24:26,728 [INFO] ============================================================
+2026-05-04 01:24:26,758 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-04 01:24:26,758 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-04 01:24:50,886 [INFO] 127.0.0.1 - - [04/May/2026 01:24:50] "GET / HTTP/1.1" 200 -
+2026-05-04 01:25:29,592 [INFO] 127.0.0.1 - - [04/May/2026 01:25:29] "GET /health HTTP/1.1" 200 -
+2026-05-04 01:34:54,615 [INFO] 127.0.0.1 - - [04/May/2026 01:34:54] "GET /health HTTP/1.1" 200 -
+2026-05-04 01:35:09,578 [INFO] 127.0.0.1 - - [04/May/2026 01:35:09] "GET /health HTTP/1.1" 200 -
+2026-05-04 01:35:31,524 [INFO] 127.0.0.1 - - [04/May/2026 01:35:31] "GET /health HTTP/1.1" 200 -
+2026-05-04 01:35:39,312 [INFO] 127.0.0.1 - - [04/May/2026 01:35:39] "GET /health HTTP/1.1" 200 -
+2026-05-04 01:38:30,022 [INFO] 127.0.0.1 - - [04/May/2026 01:38:30] "GET / HTTP/1.1" 200 -
+2026-05-04 01:42:15,607 [INFO] 127.0.0.1 - - [04/May/2026 01:42:15] "GET / HTTP/1.1" 200 -
+2026-05-04 01:42:31,544 [INFO] 127.0.0.1 - - [04/May/2026 01:42:31] "GET / HTTP/1.1" 200 -
+2026-05-04 01:42:43,501 [INFO] 127.0.0.1 - - [04/May/2026 01:42:43] "GET / HTTP/1.1" 200 -
+2026-05-04 01:43:15,126 [INFO] 127.0.0.1 - - [04/May/2026 01:43:15] "GET /health HTTP/1.1" 200 -
+2026-05-04 01:44:23,911 [INFO] 127.0.0.1 - - [04/May/2026 01:44:23] "GET /health HTTP/1.1" 200 -
+2026-05-04 01:45:13,056 [INFO] 127.0.0.1 - - [04/May/2026 01:45:13] "GET /health HTTP/1.1" 200 -
+2026-05-04 01:54:34,629 [INFO] 127.0.0.1 - - [04/May/2026 01:54:34] "GET /health HTTP/1.1" 200 -
+2026-05-04 02:04:37,693 [INFO] 127.0.0.1 - - [04/May/2026 02:04:37] "GET /health HTTP/1.1" 200 -
+2026-05-04 02:05:45,080 [INFO] 127.0.0.1 - - [04/May/2026 02:05:45] "GET /health HTTP/1.1" 200 -
+2026-05-04 07:16:28,539 [INFO]   OK loaded: Qualite - Classification
+2026-05-04 07:16:28,817 [INFO]   OK loaded: Qualite - Regression
+2026-05-04 07:16:29,236 [INFO]   OK loaded: Qualite - Clustering
+2026-05-04 07:16:29,243 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-04 07:16:29,252 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-04 07:16:29,260 [INFO]   OK loaded: Finance - KMeans
+2026-05-04 07:16:29,269 [INFO]   OK loaded: Finance - Scaler
+2026-05-04 07:16:29,304 [INFO]   OK loaded: Produit - HistGBM
+2026-05-04 07:16:29,340 [INFO]   OK loaded: Produit - XGBoost
+2026-05-04 07:16:29,351 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-04 07:16:29,363 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-04 07:16:29,378 [INFO] ============================================================
+2026-05-04 07:16:29,379 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-04 07:16:29,379 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-04 07:16:29,379 [INFO] Health:   http://localhost:5000/health
+2026-05-04 07:16:29,379 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-04 07:16:29,380 [INFO] Finance:  /audit, /forecast
+2026-05-04 07:16:29,380 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-04 07:16:29,380 [INFO] ============================================================
+2026-05-04 07:16:29,432 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-04 07:16:29,432 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-04 09:05:11,225 [INFO] 127.0.0.1 - - [04/May/2026 09:05:11] "GET / HTTP/1.1" 200 -
+2026-05-04 09:23:42,858 [INFO] 127.0.0.1 - - [04/May/2026 09:23:42] "GET / HTTP/1.1" 200 -
+2026-05-04 09:29:30,121 [INFO] 127.0.0.1 - - [04/May/2026 09:29:30] "GET / HTTP/1.1" 200 -
+2026-05-04 09:30:56,245 [INFO] 127.0.0.1 - - [04/May/2026 09:30:56] "GET / HTTP/1.1" 200 -
+2026-05-04 09:31:00,469 [INFO] 127.0.0.1 - - [04/May/2026 09:31:00] "GET / HTTP/1.1" 200 -
+2026-05-04 09:31:30,123 [INFO] 127.0.0.1 - - [04/May/2026 09:31:30] "GET / HTTP/1.1" 200 -
+2026-05-04 09:31:32,866 [INFO] 127.0.0.1 - - [04/May/2026 09:31:32] "GET / HTTP/1.1" 200 -
+2026-05-04 09:36:17,203 [INFO] 127.0.0.1 - - [04/May/2026 09:36:17] "GET / HTTP/1.1" 200 -
+2026-05-04 09:37:03,186 [INFO] 127.0.0.1 - - [04/May/2026 09:37:03] "GET / HTTP/1.1" 200 -
+2026-05-04 09:37:06,992 [INFO] 127.0.0.1 - - [04/May/2026 09:37:06] "GET / HTTP/1.1" 200 -
+2026-05-04 09:37:08,872 [INFO] 127.0.0.1 - - [04/May/2026 09:37:08] "GET / HTTP/1.1" 200 -
+2026-05-04 09:37:29,042 [INFO] 127.0.0.1 - - [04/May/2026 09:37:29] "GET / HTTP/1.1" 200 -
+2026-05-04 10:07:27,853 [INFO] 127.0.0.1 - - [04/May/2026 10:07:27] "GET /health HTTP/1.1" 200 -
+2026-05-04 10:09:16,955 [INFO] 127.0.0.1 - - [04/May/2026 10:09:16] "GET / HTTP/1.1" 200 -
+2026-05-04 10:14:44,725 [INFO] 127.0.0.1 - - [04/May/2026 10:14:44] "GET / HTTP/1.1" 200 -
+2026-05-04 10:18:54,143 [INFO] 127.0.0.1 - - [04/May/2026 10:18:54] "GET / HTTP/1.1" 200 -
+2026-05-04 10:24:15,141 [INFO] 127.0.0.1 - - [04/May/2026 10:24:15] "GET / HTTP/1.1" 200 -
+2026-05-04 16:18:36,710 [INFO]   OK loaded: Qualite - Classification
+2026-05-04 16:18:37,017 [INFO]   OK loaded: Qualite - Regression
+2026-05-04 16:18:37,389 [INFO]   OK loaded: Qualite - Clustering
+2026-05-04 16:18:37,397 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-04 16:18:37,405 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-04 16:18:37,414 [INFO]   OK loaded: Finance - KMeans
+2026-05-04 16:18:37,423 [INFO]   OK loaded: Finance - Scaler
+2026-05-04 16:18:37,457 [INFO]   OK loaded: Produit - HistGBM
+2026-05-04 16:18:37,497 [INFO]   OK loaded: Produit - XGBoost
+2026-05-04 16:18:37,508 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-04 16:18:37,520 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-04 16:18:37,535 [INFO] ============================================================
+2026-05-04 16:18:37,535 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-04 16:18:37,536 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-04 16:18:37,536 [INFO] Health:   http://localhost:5000/health
+2026-05-04 16:18:37,536 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-04 16:18:37,536 [INFO] Finance:  /audit, /forecast
+2026-05-04 16:18:37,536 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-04 16:18:37,537 [INFO] ============================================================
+2026-05-04 16:18:37,587 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.11.100:5000
+2026-05-04 16:18:37,588 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-04 16:19:35,226 [INFO] 127.0.0.1 - - [04/May/2026 16:19:35] "GET / HTTP/1.1" 200 -
+2026-05-05 14:57:04,970 [INFO]   OK loaded: Qualite - Classification
+2026-05-05 14:57:05,334 [INFO]   OK loaded: Qualite - Regression
+2026-05-05 14:57:05,792 [INFO]   OK loaded: Qualite - Clustering
+2026-05-05 14:57:05,800 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-05 14:57:05,812 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-05 14:57:05,822 [INFO]   OK loaded: Finance - KMeans
+2026-05-05 14:57:05,832 [INFO]   OK loaded: Finance - Scaler
+2026-05-05 14:57:05,876 [INFO]   OK loaded: Produit - HistGBM
+2026-05-05 14:57:05,941 [INFO]   OK loaded: Produit - XGBoost
+2026-05-05 14:57:05,955 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-05 14:57:05,969 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-05 14:57:05,988 [INFO] ============================================================
+2026-05-05 14:57:05,988 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-05 14:57:05,988 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-05 14:57:05,989 [INFO] Health:   http://localhost:5000/health
+2026-05-05 14:57:05,989 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-05 14:57:05,989 [INFO] Finance:  /audit, /forecast
+2026-05-05 14:57:05,989 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-05 14:57:05,989 [INFO] ============================================================
+2026-05-05 14:57:06,045 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.6.185:5000
+2026-05-05 14:57:06,045 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-05 14:57:33,409 [INFO] 127.0.0.1 - - [05/May/2026 14:57:33] "GET / HTTP/1.1" 200 -
+2026-05-05 15:17:47,136 [INFO] 127.0.0.1 - - [05/May/2026 15:17:47] "GET / HTTP/1.1" 200 -
+2026-05-05 15:25:49,674 [INFO]   OK loaded: Qualite - Classification
+2026-05-05 15:25:49,728 [INFO]   OK loaded: Qualite - Regression
+2026-05-05 15:25:49,840 [INFO]   OK loaded: Qualite - Clustering
+2026-05-05 15:25:49,841 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-05 15:25:49,841 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-05 15:25:49,842 [INFO]   OK loaded: Finance - KMeans
+2026-05-05 15:25:49,843 [INFO]   OK loaded: Finance - Scaler
+2026-05-05 15:25:49,865 [INFO]   OK loaded: Produit - HistGBM
+2026-05-05 15:25:49,880 [INFO]   OK loaded: Produit - XGBoost
+2026-05-05 15:25:49,882 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-05 15:25:49,883 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-05 15:25:49,890 [INFO] ============================================================
+2026-05-05 15:25:49,890 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-05 15:25:49,890 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-05 15:25:49,891 [INFO] Health:   http://localhost:5000/health
+2026-05-05 15:25:49,891 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-05 15:25:49,891 [INFO] Finance:  /audit, /forecast
+2026-05-05 15:25:49,891 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-05 15:25:49,891 [INFO] ============================================================
+2026-05-05 15:25:49,918 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.6.185:5000
+2026-05-05 15:25:49,919 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-05 15:26:16,826 [INFO] 127.0.0.1 - - [05/May/2026 15:26:16] "GET / HTTP/1.1" 200 -
+2026-05-05 15:26:18,611 [INFO] 127.0.0.1 - - [05/May/2026 15:26:18] "GET / HTTP/1.1" 200 -
+2026-05-06 18:29:02,970 [INFO]   OK loaded: Qualite - Classification
+2026-05-06 18:29:03,333 [INFO]   OK loaded: Qualite - Regression
+2026-05-06 18:29:03,751 [INFO]   OK loaded: Qualite - Clustering
+2026-05-06 18:29:03,759 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-06 18:29:03,770 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-06 18:29:03,780 [INFO]   OK loaded: Finance - KMeans
+2026-05-06 18:29:03,791 [INFO]   OK loaded: Finance - Scaler
+2026-05-06 18:29:03,826 [INFO]   OK loaded: Produit - HistGBM
+2026-05-06 18:29:03,884 [INFO]   OK loaded: Produit - XGBoost
+2026-05-06 18:29:03,894 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-06 18:29:03,907 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-06 18:29:03,923 [INFO] ============================================================
+2026-05-06 18:29:03,924 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-06 18:29:03,924 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-06 18:29:03,924 [INFO] Health:   http://localhost:5000/health
+2026-05-06 18:29:03,924 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-06 18:29:03,924 [INFO] Finance:  /audit, /forecast
+2026-05-06 18:29:03,924 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-06 18:29:03,925 [INFO] ============================================================
+2026-05-06 18:29:03,978 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-06 18:29:03,978 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-06 19:08:45,497 [INFO]   OK loaded: Qualite - Classification
+2026-05-06 19:08:45,553 [INFO]   OK loaded: Qualite - Regression
+2026-05-06 19:08:45,652 [INFO]   OK loaded: Qualite - Clustering
+2026-05-06 19:08:45,653 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-06 19:08:45,654 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-06 19:08:45,655 [INFO]   OK loaded: Finance - KMeans
+2026-05-06 19:08:45,656 [INFO]   OK loaded: Finance - Scaler
+2026-05-06 19:08:45,681 [INFO]   OK loaded: Produit - HistGBM
+2026-05-06 19:08:45,701 [INFO]   OK loaded: Produit - XGBoost
+2026-05-06 19:08:45,702 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-06 19:08:45,705 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-06 19:08:45,712 [INFO] ============================================================
+2026-05-06 19:08:45,712 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-06 19:08:45,712 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-06 19:08:45,712 [INFO] Health:   http://localhost:5000/health
+2026-05-06 19:08:45,713 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-06 19:08:45,713 [INFO] Finance:  /audit, /forecast
+2026-05-06 19:08:45,713 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-06 19:08:45,713 [INFO] ============================================================
+2026-05-06 19:08:45,743 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-06 19:08:45,743 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-06 19:08:56,585 [INFO] 127.0.0.1 - - [06/May/2026 19:08:56] "GET / HTTP/1.1" 200 -
+2026-05-06 19:09:29,899 [INFO] 127.0.0.1 - - [06/May/2026 19:09:29] "GET / HTTP/1.1" 200 -
+2026-05-06 19:10:07,126 [INFO] 127.0.0.1 - - [06/May/2026 19:10:07] "[33mOPTIONS /marketing/roi HTTP/1.1[0m" 404 -
+2026-05-06 19:12:53,280 [INFO] 127.0.0.1 - - [06/May/2026 19:12:53] "GET /health HTTP/1.1" 200 -
+2026-05-06 19:12:55,001 [INFO] 127.0.0.1 - - [06/May/2026 19:12:55] "OPTIONS /produit/classification HTTP/1.1" 200 -
+2026-05-06 19:12:55,185 [INFO] 127.0.0.1 - - [06/May/2026 19:12:55] "POST /produit/classification HTTP/1.1" 200 -
+2026-05-06 19:13:00,073 [INFO] 127.0.0.1 - - [06/May/2026 19:13:00] "OPTIONS /produit/clustering HTTP/1.1" 200 -
+2026-05-06 19:13:00,274 [INFO] 127.0.0.1 - - [06/May/2026 19:13:00] "POST /produit/clustering HTTP/1.1" 200 -
+2026-05-06 19:13:03,393 [INFO] 127.0.0.1 - - [06/May/2026 19:13:03] "OPTIONS /produit/regression HTTP/1.1" 200 -
+2026-05-06 19:13:03,418 [INFO] 127.0.0.1 - - [06/May/2026 19:13:03] "POST /produit/regression HTTP/1.1" 200 -
+2026-05-06 19:13:11,486 [INFO] 127.0.0.1 - - [06/May/2026 19:13:11] "GET /health HTTP/1.1" 200 -
+2026-05-06 19:13:13,553 [INFO] 127.0.0.1 - - [06/May/2026 19:13:13] "OPTIONS /produit/classification HTTP/1.1" 200 -
+2026-05-06 19:13:13,605 [INFO] 127.0.0.1 - - [06/May/2026 19:13:13] "POST /produit/classification HTTP/1.1" 200 -
+2026-05-06 19:13:17,410 [INFO] 127.0.0.1 - - [06/May/2026 19:13:17] "OPTIONS /produit/regression HTTP/1.1" 200 -
+2026-05-06 19:13:17,425 [INFO] 127.0.0.1 - - [06/May/2026 19:13:17] "POST /produit/regression HTTP/1.1" 200 -
+2026-05-06 19:13:19,380 [INFO] 127.0.0.1 - - [06/May/2026 19:13:19] "OPTIONS /produit/clustering HTTP/1.1" 200 -
+2026-05-06 19:13:19,389 [INFO] 127.0.0.1 - - [06/May/2026 19:13:19] "POST /produit/clustering HTTP/1.1" 200 -
+2026-05-06 19:15:18,347 [INFO] 127.0.0.1 - - [06/May/2026 19:15:18] "GET / HTTP/1.1" 200 -
+2026-05-06 19:18:12,503 [INFO] 127.0.0.1 - - [06/May/2026 19:18:12] "[33mOPTIONS /marketing/roi HTTP/1.1[0m" 404 -
+2026-05-06 19:36:19,987 [INFO] 127.0.0.1 - - [06/May/2026 19:36:19] "GET / HTTP/1.1" 200 -
+2026-05-06 19:36:52,974 [INFO] 127.0.0.1 - - [06/May/2026 19:36:52] "GET / HTTP/1.1" 200 -
+2026-05-06 19:41:07,884 [INFO] 127.0.0.1 - - [06/May/2026 19:41:07] "GET / HTTP/1.1" 200 -
+2026-05-06 19:41:15,950 [INFO] 127.0.0.1 - - [06/May/2026 19:41:15] "GET / HTTP/1.1" 200 -
+2026-05-06 19:41:30,960 [INFO] 127.0.0.1 - - [06/May/2026 19:41:30] "GET / HTTP/1.1" 200 -
+2026-05-06 19:42:39,265 [INFO] 127.0.0.1 - - [06/May/2026 19:42:39] "GET / HTTP/1.1" 200 -
+2026-05-06 19:42:48,931 [INFO] 127.0.0.1 - - [06/May/2026 19:42:48] "GET / HTTP/1.1" 200 -
+2026-05-06 19:43:44,603 [INFO] 127.0.0.1 - - [06/May/2026 19:43:44] "GET / HTTP/1.1" 200 -
+2026-05-06 19:44:03,984 [INFO] 127.0.0.1 - - [06/May/2026 19:44:03] "GET / HTTP/1.1" 200 -
+2026-05-06 19:45:39,692 [INFO] 127.0.0.1 - - [06/May/2026 19:45:39] "GET / HTTP/1.1" 200 -
+2026-05-06 19:51:40,967 [INFO] 127.0.0.1 - - [06/May/2026 19:51:40] "GET /health HTTP/1.1" 200 -
+2026-05-06 19:58:59,026 [INFO] 127.0.0.1 - - [06/May/2026 19:58:59] "OPTIONS /produit/classification HTTP/1.1" 200 -
+2026-05-06 19:58:59,128 [INFO] 127.0.0.1 - - [06/May/2026 19:58:59] "POST /produit/classification HTTP/1.1" 200 -
+2026-05-06 20:17:41,963 [INFO] 127.0.0.1 - - [06/May/2026 20:17:41] "GET /health HTTP/1.1" 200 -
+2026-05-06 20:37:11,831 [INFO] 127.0.0.1 - - [06/May/2026 20:37:11] "OPTIONS /predict/classification HTTP/1.1" 200 -
+2026-05-06 20:37:11,881 [INFO] 127.0.0.1 - - [06/May/2026 20:37:11] "POST /predict/classification HTTP/1.1" 200 -
+2026-05-06 20:41:00,504 [INFO] 127.0.0.1 - - [06/May/2026 20:41:00] "OPTIONS /predict/regression HTTP/1.1" 200 -
+2026-05-06 20:41:00,520 [INFO] 127.0.0.1 - - [06/May/2026 20:41:00] "POST /predict/regression HTTP/1.1" 200 -
+2026-05-06 20:51:05,477 [INFO] 127.0.0.1 - - [06/May/2026 20:51:05] "GET / HTTP/1.1" 200 -
+2026-05-06 21:51:57,979 [INFO]   OK loaded: Qualite - Classification
+2026-05-06 21:51:58,303 [INFO]   OK loaded: Qualite - Regression
+2026-05-06 21:51:58,575 [INFO]   OK loaded: Qualite - Clustering
+2026-05-06 21:51:58,578 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-06 21:51:58,580 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-06 21:51:58,584 [INFO]   OK loaded: Finance - KMeans
+2026-05-06 21:51:58,587 [INFO]   OK loaded: Finance - Scaler
+2026-05-06 21:51:58,691 [INFO]   OK loaded: Produit - HistGBM
+2026-05-06 21:51:58,738 [INFO]   OK loaded: Produit - XGBoost
+2026-05-06 21:51:58,743 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-06 21:51:58,750 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-06 21:51:58,780 [INFO] ============================================================
+2026-05-06 21:51:58,781 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-06 21:51:58,783 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-06 21:51:58,784 [INFO] Health:   http://localhost:5000/health
+2026-05-06 21:51:58,785 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-06 21:51:58,785 [INFO] Finance:  /audit, /forecast
+2026-05-06 21:51:58,786 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-06 21:51:58,791 [INFO] ============================================================
+2026-05-06 21:51:58,858 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-06 21:51:58,859 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-06 21:55:09,772 [INFO] 127.0.0.1 - - [06/May/2026 21:55:09] "GET / HTTP/1.1" 200 -
+2026-05-06 21:55:49,839 [INFO] 127.0.0.1 - - [06/May/2026 21:55:49] "GET /health HTTP/1.1" 200 -
+2026-05-06 21:58:00,943 [INFO] 127.0.0.1 - - [06/May/2026 21:58:00] "GET /health HTTP/1.1" 200 -
+2026-05-06 21:58:46,909 [INFO] 127.0.0.1 - - [06/May/2026 21:58:46] "GET /health HTTP/1.1" 200 -
+2026-05-06 21:59:05,775 [INFO] 127.0.0.1 - - [06/May/2026 21:59:05] "GET /health HTTP/1.1" 200 -
+2026-05-06 23:45:57,632 [INFO] 127.0.0.1 - - [06/May/2026 23:45:57] "GET /health HTTP/1.1" 200 -
+2026-05-06 23:51:01,426 [INFO] 127.0.0.1 - - [06/May/2026 23:51:01] "GET /health HTTP/1.1" 200 -
+2026-05-07 00:22:40,419 [INFO] 127.0.0.1 - - [07/May/2026 00:22:40] "GET /health HTTP/1.1" 200 -
+2026-05-07 10:43:26,252 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 10:43:26,594 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 10:43:27,033 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 10:43:27,043 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 10:43:27,059 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 10:43:27,075 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 10:43:27,092 [INFO]   OK loaded: Finance - Scaler
+2026-05-07 10:43:27,140 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 10:43:27,190 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 10:43:27,203 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-07 10:43:27,215 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 10:43:27,237 [INFO] ============================================================
+2026-05-07 10:43:27,237 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 10:43:27,237 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 10:43:27,238 [INFO] Health:   http://localhost:5000/health
+2026-05-07 10:43:27,238 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 10:43:27,238 [INFO] Finance:  /audit, /forecast
+2026-05-07 10:43:27,238 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 10:43:27,238 [INFO] ============================================================
+2026-05-07 10:43:27,295 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 10:43:27,296 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 10:48:42,462 [INFO] 127.0.0.1 - - [07/May/2026 10:48:42] "GET / HTTP/1.1" 200 -
+2026-05-07 10:49:19,027 [INFO] 127.0.0.1 - - [07/May/2026 10:49:19] "GET /health HTTP/1.1" 200 -
+2026-05-07 10:50:16,932 [INFO] 127.0.0.1 - - [07/May/2026 10:50:16] "GET / HTTP/1.1" 200 -
+2026-05-07 10:50:24,292 [INFO] 127.0.0.1 - - [07/May/2026 10:50:24] "[33mOPTIONS /marketing/roi HTTP/1.1[0m" 404 -
+2026-05-07 11:57:08,550 [INFO] 127.0.0.1 - - [07/May/2026 11:57:08] "GET / HTTP/1.1" 200 -
+2026-05-07 12:12:03,225 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 12:12:03,297 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 12:12:03,403 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 12:12:03,404 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 12:12:03,405 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 12:12:03,406 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 12:12:03,407 [INFO]   OK loaded: Finance - Scaler
+2026-05-07 12:12:03,437 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 12:12:03,461 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 12:12:03,465 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-07 12:12:03,467 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models/clf_mkt.pkl
+2026-05-07 12:12:03,470 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models/scaler_clf_mkt.pkl
+2026-05-07 12:12:03,473 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models/reg_mkt.pkl
+2026-05-07 12:12:03,473 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models/scaler_reg_mkt.pkl
+2026-05-07 12:12:03,475 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models/kmeans_mkt.pkl
+2026-05-07 12:12:03,477 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models/scaler_clust_mkt.pkl
+2026-05-07 12:12:03,482 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 12:12:03,495 [INFO] ============================================================
+2026-05-07 12:12:03,498 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 12:12:03,499 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 12:12:03,501 [INFO] Health:   http://localhost:5000/health
+2026-05-07 12:12:03,502 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 12:12:03,504 [INFO] Finance:  /audit, /forecast
+2026-05-07 12:12:03,515 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 12:12:03,529 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 12:12:03,531 [INFO] ============================================================
+2026-05-07 12:12:03,575 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 12:12:03,575 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 12:12:56,106 [INFO] 127.0.0.1 - - [07/May/2026 12:12:56] "GET / HTTP/1.1" 200 -
+2026-05-07 12:12:56,528 [INFO] 127.0.0.1 - - [07/May/2026 12:12:56] "GET / HTTP/1.1" 200 -
+2026-05-07 12:13:50,484 [INFO] 127.0.0.1 - - [07/May/2026 12:13:50] "GET / HTTP/1.1" 200 -
+2026-05-07 12:14:00,461 [INFO] 127.0.0.1 - - [07/May/2026 12:14:00] "[33mOPTIONS /marketing/conversion HTTP/1.1[0m" 404 -
+2026-05-07 12:14:01,403 [INFO] 127.0.0.1 - - [07/May/2026 12:14:01] "[33mOPTIONS /marketing/conversion HTTP/1.1[0m" 404 -
+2026-05-07 12:14:03,978 [INFO] 127.0.0.1 - - [07/May/2026 12:14:03] "[33mOPTIONS /marketing/segmentation HTTP/1.1[0m" 404 -
+2026-05-07 12:14:07,717 [INFO] 127.0.0.1 - - [07/May/2026 12:14:07] "[33mOPTIONS /marketing/roi HTTP/1.1[0m" 404 -
+2026-05-07 12:14:08,209 [INFO] 127.0.0.1 - - [07/May/2026 12:14:08] "[33mOPTIONS /marketing/roi HTTP/1.1[0m" 404 -
+2026-05-07 12:15:35,027 [INFO] 127.0.0.1 - - [07/May/2026 12:15:35] "GET / HTTP/1.1" 200 -
+2026-05-07 12:19:04,445 [INFO] 127.0.0.1 - - [07/May/2026 12:19:04] "GET /health HTTP/1.1" 200 -
+2026-05-07 12:33:08,925 [INFO] 127.0.0.1 - - [07/May/2026 12:33:08] "GET /health HTTP/1.1" 200 -
+2026-05-07 12:33:15,505 [INFO] 127.0.0.1 - - [07/May/2026 12:33:15] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 12:33:15,511 [INFO] 127.0.0.1 - - [07/May/2026 12:33:15] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 12:33:21,083 [INFO] 127.0.0.1 - - [07/May/2026 12:33:21] "OPTIONS /marketing/regression HTTP/1.1" 200 -
+2026-05-07 12:33:21,089 [INFO] 127.0.0.1 - - [07/May/2026 12:33:21] "[35m[1mPOST /marketing/regression HTTP/1.1[0m" 503 -
+2026-05-07 12:33:24,169 [INFO] 127.0.0.1 - - [07/May/2026 12:33:24] "OPTIONS /marketing/clustering HTTP/1.1" 200 -
+2026-05-07 12:33:24,174 [INFO] 127.0.0.1 - - [07/May/2026 12:33:24] "[35m[1mPOST /marketing/clustering HTTP/1.1[0m" 503 -
+2026-05-07 12:33:24,432 [INFO] 127.0.0.1 - - [07/May/2026 12:33:24] "[35m[1mPOST /marketing/clustering HTTP/1.1[0m" 503 -
+2026-05-07 12:33:25,253 [INFO] 127.0.0.1 - - [07/May/2026 12:33:25] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-07 12:33:26,759 [INFO] 127.0.0.1 - - [07/May/2026 12:33:26] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-07 12:35:56,018 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 12:35:56,068 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 12:35:56,164 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 12:35:56,165 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 12:35:56,166 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 12:35:56,167 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 12:35:56,168 [INFO]   OK loaded: Finance - Scaler
+2026-05-07 12:35:56,192 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 12:35:56,212 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 12:35:56,213 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-07 12:35:56,214 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models/clf_mkt.pkl
+2026-05-07 12:35:56,214 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models/scaler_clf_mkt.pkl
+2026-05-07 12:35:56,215 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models/reg_mkt.pkl
+2026-05-07 12:35:56,215 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models/scaler_reg_mkt.pkl
+2026-05-07 12:35:56,215 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models/kmeans_mkt.pkl
+2026-05-07 12:35:56,215 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models/scaler_clust_mkt.pkl
+2026-05-07 12:35:56,218 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 12:35:56,226 [INFO] ============================================================
+2026-05-07 12:35:56,227 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 12:35:56,227 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 12:35:56,227 [INFO] Health:   http://localhost:5000/health
+2026-05-07 12:35:56,227 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 12:35:56,228 [INFO] Finance:  /audit, /forecast
+2026-05-07 12:35:56,228 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 12:35:56,228 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 12:35:56,228 [INFO] ============================================================
+2026-05-07 12:35:56,256 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 12:35:56,257 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 12:36:08,170 [INFO] 127.0.0.1 - - [07/May/2026 12:36:08] "GET /health HTTP/1.1" 200 -
+2026-05-07 12:36:10,264 [INFO] 127.0.0.1 - - [07/May/2026 12:36:10] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 12:36:10,273 [INFO] 127.0.0.1 - - [07/May/2026 12:36:10] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 12:36:14,442 [INFO] 127.0.0.1 - - [07/May/2026 12:36:14] "OPTIONS /marketing/clustering HTTP/1.1" 200 -
+2026-05-07 12:36:14,449 [INFO] 127.0.0.1 - - [07/May/2026 12:36:14] "[35m[1mPOST /marketing/clustering HTTP/1.1[0m" 503 -
+2026-05-07 12:36:17,722 [INFO] 127.0.0.1 - - [07/May/2026 12:36:17] "OPTIONS /marketing/regression HTTP/1.1" 200 -
+2026-05-07 12:36:17,730 [INFO] 127.0.0.1 - - [07/May/2026 12:36:17] "[35m[1mPOST /marketing/regression HTTP/1.1[0m" 503 -
+2026-05-07 12:41:18,753 [INFO] 127.0.0.1 - - [07/May/2026 12:41:18] "GET /health HTTP/1.1" 200 -
+2026-05-07 12:41:21,738 [INFO] 127.0.0.1 - - [07/May/2026 12:41:21] "OPTIONS /predict/regression HTTP/1.1" 200 -
+2026-05-07 12:41:21,847 [INFO] 127.0.0.1 - - [07/May/2026 12:41:21] "POST /predict/regression HTTP/1.1" 200 -
+2026-05-07 12:41:32,107 [INFO] 127.0.0.1 - - [07/May/2026 12:41:32] "OPTIONS /predict/clustering HTTP/1.1" 200 -
+2026-05-07 12:41:32,359 [INFO] 127.0.0.1 - - [07/May/2026 12:41:32] "POST /predict/clustering HTTP/1.1" 200 -
+2026-05-07 12:41:36,919 [INFO] 127.0.0.1 - - [07/May/2026 12:41:36] "OPTIONS /predict/classification HTTP/1.1" 200 -
+2026-05-07 12:41:36,986 [INFO] 127.0.0.1 - - [07/May/2026 12:41:36] "POST /predict/classification HTTP/1.1" 200 -
+2026-05-07 12:42:17,187 [INFO] 127.0.0.1 - - [07/May/2026 12:42:17] "GET /health HTTP/1.1" 200 -
+2026-05-07 12:42:19,280 [INFO] 127.0.0.1 - - [07/May/2026 12:42:19] "OPTIONS /predict/classification HTTP/1.1" 200 -
+2026-05-07 12:42:19,316 [INFO] 127.0.0.1 - - [07/May/2026 12:42:19] "POST /predict/classification HTTP/1.1" 200 -
+2026-05-07 12:42:21,885 [INFO] 127.0.0.1 - - [07/May/2026 12:42:21] "OPTIONS /predict/regression HTTP/1.1" 200 -
+2026-05-07 12:42:21,905 [INFO] 127.0.0.1 - - [07/May/2026 12:42:21] "POST /predict/regression HTTP/1.1" 200 -
+2026-05-07 12:42:24,287 [INFO] 127.0.0.1 - - [07/May/2026 12:42:24] "OPTIONS /predict/clustering HTTP/1.1" 200 -
+2026-05-07 12:42:24,296 [INFO] 127.0.0.1 - - [07/May/2026 12:42:24] "POST /predict/clustering HTTP/1.1" 200 -
+2026-05-07 12:42:27,987 [INFO] 127.0.0.1 - - [07/May/2026 12:42:27] "GET /health HTTP/1.1" 200 -
+2026-05-07 12:44:02,021 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 12:44:02,085 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 12:44:02,190 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 12:44:02,191 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 12:44:02,191 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 12:44:02,193 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 12:44:02,195 [INFO]   OK loaded: Finance - Scaler
+2026-05-07 12:44:02,223 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 12:44:02,244 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 12:44:02,246 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-07 12:44:02,246 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models/clf_mkt.pkl
+2026-05-07 12:44:02,246 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models/scaler_clf_mkt.pkl
+2026-05-07 12:44:02,247 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models/reg_mkt.pkl
+2026-05-07 12:44:02,247 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models/scaler_reg_mkt.pkl
+2026-05-07 12:44:02,247 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models/kmeans_mkt.pkl
+2026-05-07 12:44:02,248 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models/scaler_clust_mkt.pkl
+2026-05-07 12:44:02,251 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 12:44:02,261 [INFO] ============================================================
+2026-05-07 12:44:02,261 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 12:44:02,262 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 12:44:02,262 [INFO] Health:   http://localhost:5000/health
+2026-05-07 12:44:02,262 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 12:44:02,262 [INFO] Finance:  /audit, /forecast
+2026-05-07 12:44:02,263 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 12:44:02,263 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 12:44:02,263 [INFO] ============================================================
+2026-05-07 12:44:02,294 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 12:44:02,294 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 12:44:15,217 [INFO] 127.0.0.1 - - [07/May/2026 12:44:15] "GET /health HTTP/1.1" 200 -
+2026-05-07 12:44:54,817 [INFO] 127.0.0.1 - - [07/May/2026 12:44:54] "GET /health HTTP/1.1" 200 -
+2026-05-07 12:44:58,405 [INFO] 127.0.0.1 - - [07/May/2026 12:44:58] "OPTIONS /produit/classification HTTP/1.1" 200 -
+2026-05-07 12:44:58,674 [INFO] 127.0.0.1 - - [07/May/2026 12:44:58] "POST /produit/classification HTTP/1.1" 200 -
+2026-05-07 12:45:43,926 [INFO] 127.0.0.1 - - [07/May/2026 12:45:43] "GET /health HTTP/1.1" 200 -
+2026-05-07 12:45:50,381 [INFO] 127.0.0.1 - - [07/May/2026 12:45:50] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 12:45:50,392 [INFO] 127.0.0.1 - - [07/May/2026 12:45:50] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 12:45:55,269 [INFO] 127.0.0.1 - - [07/May/2026 12:45:55] "OPTIONS /marketing/regression HTTP/1.1" 200 -
+2026-05-07 12:45:55,276 [INFO] 127.0.0.1 - - [07/May/2026 12:45:55] "[35m[1mPOST /marketing/regression HTTP/1.1[0m" 503 -
+2026-05-07 12:50:46,263 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 12:50:46,326 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 12:50:46,429 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 12:50:46,430 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 12:50:46,431 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 12:50:46,432 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 12:50:46,433 [INFO]   OK loaded: Finance - Scaler
+2026-05-07 12:50:46,457 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 12:50:46,474 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 12:50:46,475 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-07 12:50:46,476 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-07 12:50:46,476 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-07 12:50:46,476 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-07 12:50:46,477 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-07 12:50:46,477 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-07 12:50:46,477 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-07 12:50:46,480 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 12:50:46,490 [INFO] ============================================================
+2026-05-07 12:50:46,491 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 12:50:46,491 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 12:50:46,491 [INFO] Health:   http://localhost:5000/health
+2026-05-07 12:50:46,491 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 12:50:46,491 [INFO] Finance:  /audit, /forecast
+2026-05-07 12:50:46,492 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 12:50:46,492 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 12:50:46,492 [INFO] ============================================================
+2026-05-07 12:50:46,523 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 12:50:46,523 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 12:52:16,826 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 12:52:16,887 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 12:52:16,988 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 12:52:16,989 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 12:52:16,990 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 12:52:16,991 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 12:52:16,992 [INFO]   OK loaded: Finance - Scaler
+2026-05-07 12:52:17,018 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 12:52:17,035 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 12:52:17,037 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-07 12:52:17,037 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models/clf_mkt.pkl
+2026-05-07 12:52:17,037 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models/scaler_clf_mkt.pkl
+2026-05-07 12:52:17,038 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models/reg_mkt.pkl
+2026-05-07 12:52:17,038 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models/scaler_reg_mkt.pkl
+2026-05-07 12:52:17,038 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models/kmeans_mkt.pkl
+2026-05-07 12:52:17,038 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models/scaler_clust_mkt.pkl
+2026-05-07 12:52:17,040 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 12:52:17,051 [INFO] ============================================================
+2026-05-07 12:52:17,051 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 12:52:17,051 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 12:52:17,051 [INFO] Health:   http://localhost:5000/health
+2026-05-07 12:52:17,052 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 12:52:17,052 [INFO] Finance:  /audit, /forecast
+2026-05-07 12:52:17,052 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 12:52:17,052 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 12:52:17,052 [INFO] ============================================================
+2026-05-07 12:52:17,081 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 12:52:17,082 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 12:52:25,099 [INFO] 127.0.0.1 - - [07/May/2026 12:52:25] "GET /health HTTP/1.1" 200 -
+2026-05-07 12:52:27,786 [INFO] 127.0.0.1 - - [07/May/2026 12:52:27] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 12:52:27,792 [INFO] 127.0.0.1 - - [07/May/2026 12:52:27] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 12:53:10,755 [INFO] 127.0.0.1 - - [07/May/2026 12:53:10] "GET /health HTTP/1.1" 200 -
+2026-05-07 12:53:13,860 [INFO] 127.0.0.1 - - [07/May/2026 12:53:13] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 12:53:13,865 [INFO] 127.0.0.1 - - [07/May/2026 12:53:13] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 12:55:46,448 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 12:55:46,516 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 12:55:46,625 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 12:55:46,626 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 12:55:46,626 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 12:55:46,627 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 12:55:46,628 [INFO]   OK loaded: Finance - Scaler
+2026-05-07 12:55:46,655 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 12:55:46,674 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 12:55:46,676 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-07 12:55:46,676 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models/clf_mkt.pkl
+2026-05-07 12:55:46,676 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models/scaler_clf_mkt.pkl
+2026-05-07 12:55:46,676 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models/reg_mkt.pkl
+2026-05-07 12:55:46,677 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models/scaler_reg_mkt.pkl
+2026-05-07 12:55:46,677 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models/kmeans_mkt.pkl
+2026-05-07 12:55:46,677 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models/scaler_clust_mkt.pkl
+2026-05-07 12:55:46,679 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 12:55:46,691 [INFO] ============================================================
+2026-05-07 12:55:46,692 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 12:55:46,692 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 12:55:46,692 [INFO] Health:   http://localhost:5000/health
+2026-05-07 12:55:46,693 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 12:55:46,693 [INFO] Finance:  /audit, /forecast
+2026-05-07 12:55:46,693 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 12:55:46,693 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 12:55:46,694 [INFO] ============================================================
+2026-05-07 12:55:46,725 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 12:55:46,725 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 12:56:10,323 [INFO] 127.0.0.1 - - [07/May/2026 12:56:10] "GET /health HTTP/1.1" 200 -
+2026-05-07 12:56:13,147 [INFO] 127.0.0.1 - - [07/May/2026 12:56:13] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 12:56:13,154 [INFO] 127.0.0.1 - - [07/May/2026 12:56:13] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 12:59:52,531 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 12:59:52,598 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 12:59:52,695 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 12:59:52,696 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 12:59:52,697 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 12:59:52,698 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 12:59:52,699 [INFO]   OK loaded: Finance - Scaler
+2026-05-07 12:59:52,724 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 12:59:52,745 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 12:59:52,746 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-07 12:59:52,747 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-07 12:59:52,747 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-07 12:59:52,747 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-07 12:59:52,747 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-07 12:59:52,748 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-07 12:59:52,748 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-07 12:59:52,749 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 12:59:52,760 [INFO] ============================================================
+2026-05-07 12:59:52,761 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 12:59:52,761 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 12:59:52,761 [INFO] Health:   http://localhost:5000/health
+2026-05-07 12:59:52,761 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 12:59:52,762 [INFO] Finance:  /audit, /forecast
+2026-05-07 12:59:52,762 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 12:59:52,762 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 12:59:52,762 [INFO] ============================================================
+2026-05-07 12:59:52,794 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 12:59:52,794 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 13:00:16,925 [INFO] 127.0.0.1 - - [07/May/2026 13:00:16] "GET /health HTTP/1.1" 200 -
+2026-05-07 13:00:18,870 [INFO] 127.0.0.1 - - [07/May/2026 13:00:18] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 13:00:18,876 [INFO] 127.0.0.1 - - [07/May/2026 13:00:18] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 13:05:10,352 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 13:05:10,420 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 13:05:10,525 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 13:05:10,527 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 13:05:10,528 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 13:05:10,529 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 13:05:10,530 [INFO]   OK loaded: Finance - Scaler
+2026-05-07 13:05:10,557 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 13:05:10,578 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 13:05:10,580 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-07 13:05:10,580 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-07 13:05:10,580 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-07 13:05:10,580 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-07 13:05:10,581 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-07 13:05:10,581 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-07 13:05:10,581 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-07 13:05:10,583 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 13:05:10,594 [INFO] ============================================================
+2026-05-07 13:05:10,594 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 13:05:10,594 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 13:05:10,595 [INFO] Health:   http://localhost:5000/health
+2026-05-07 13:05:10,595 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 13:05:10,595 [INFO] Finance:  /audit, /forecast
+2026-05-07 13:05:10,596 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 13:05:10,596 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 13:05:10,596 [INFO] ============================================================
+2026-05-07 13:05:10,624 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 13:05:10,625 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 13:05:30,172 [INFO] 127.0.0.1 - - [07/May/2026 13:05:30] "GET /health HTTP/1.1" 200 -
+2026-05-07 13:05:32,242 [INFO] 127.0.0.1 - - [07/May/2026 13:05:32] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 13:05:32,248 [INFO] 127.0.0.1 - - [07/May/2026 13:05:32] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 13:05:40,962 [INFO] 127.0.0.1 - - [07/May/2026 13:05:40] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-07 13:05:42,125 [INFO] 127.0.0.1 - - [07/May/2026 13:05:42] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-07 13:05:43,055 [INFO] 127.0.0.1 - - [07/May/2026 13:05:43] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-07 13:07:42,648 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 13:07:42,740 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 13:07:42,841 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 13:07:42,842 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 13:07:42,843 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 13:07:42,844 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 13:07:42,845 [INFO]   OK loaded: Finance - Scaler
+2026-05-07 13:07:42,873 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 13:07:42,890 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 13:07:42,892 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-07 13:07:42,892 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-07 13:07:42,892 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-07 13:07:42,892 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-07 13:07:42,893 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-07 13:07:42,893 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-07 13:07:42,893 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-07 13:07:42,895 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 13:07:42,907 [INFO] ============================================================
+2026-05-07 13:07:42,907 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 13:07:42,908 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 13:07:42,908 [INFO] Health:   http://localhost:5000/health
+2026-05-07 13:07:42,908 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 13:07:42,908 [INFO] Finance:  /audit, /forecast
+2026-05-07 13:07:42,908 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 13:07:42,909 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 13:07:42,909 [INFO] ============================================================
+2026-05-07 13:07:42,939 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 13:07:42,939 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 13:07:59,558 [INFO] 127.0.0.1 - - [07/May/2026 13:07:59] "GET /health HTTP/1.1" 200 -
+2026-05-07 13:08:01,719 [INFO] 127.0.0.1 - - [07/May/2026 13:08:01] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 13:08:01,729 [INFO] 127.0.0.1 - - [07/May/2026 13:08:01] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 13:08:04,072 [INFO] 127.0.0.1 - - [07/May/2026 13:08:04] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-07 13:08:05,374 [INFO] 127.0.0.1 - - [07/May/2026 13:08:05] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-07 13:08:06,018 [INFO] 127.0.0.1 - - [07/May/2026 13:08:06] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-07 13:08:06,456 [INFO] 127.0.0.1 - - [07/May/2026 13:08:06] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-07 13:08:06,890 [INFO] 127.0.0.1 - - [07/May/2026 13:08:06] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-07 13:13:53,375 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 13:13:53,426 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 13:13:53,509 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 13:13:53,510 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 13:13:53,510 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 13:13:53,511 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 13:13:53,512 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-07 13:13:53,536 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 13:13:53,551 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 13:13:53,552 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-07 13:13:53,552 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-07 13:13:53,552 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-07 13:13:53,553 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-07 13:13:53,553 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-07 13:13:53,553 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-07 13:13:53,553 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-07 13:13:53,556 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 13:13:53,562 [INFO] ============================================================
+2026-05-07 13:13:53,562 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 13:13:53,563 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-07 13:13:53,563 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 13:13:53,563 [INFO] Health:   http://localhost:5000/health
+2026-05-07 13:13:53,563 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 13:13:53,563 [INFO] Finance:  /audit, /forecast
+2026-05-07 13:13:53,563 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 13:13:53,563 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 13:13:53,563 [INFO] ============================================================
+2026-05-07 13:13:53,583 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 13:13:53,583 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 13:14:09,330 [INFO] 127.0.0.1 - - [07/May/2026 13:14:09] "GET /health HTTP/1.1" 200 -
+2026-05-07 13:14:11,551 [INFO] 127.0.0.1 - - [07/May/2026 13:14:11] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 13:14:11,558 [INFO] 127.0.0.1 - - [07/May/2026 13:14:11] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 13:22:04,796 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 13:22:04,917 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 13:22:05,025 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 13:22:05,027 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 13:22:05,027 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 13:22:05,028 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 13:22:05,029 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-07 13:22:05,049 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 13:22:05,063 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 13:22:05,064 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-07 13:22:05,065 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-07 13:22:05,065 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-07 13:22:05,065 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-07 13:22:05,065 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-07 13:22:05,065 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-07 13:22:05,065 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-07 13:22:05,067 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 13:22:05,073 [INFO] ============================================================
+2026-05-07 13:22:05,073 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 13:22:05,074 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-07 13:22:05,074 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 13:22:05,074 [INFO] Health:   http://localhost:5000/health
+2026-05-07 13:22:05,074 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 13:22:05,074 [INFO] Finance:  /audit, /forecast
+2026-05-07 13:22:05,074 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 13:22:05,074 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 13:22:05,075 [INFO] ============================================================
+2026-05-07 13:22:05,099 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 13:22:05,099 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 13:22:52,692 [INFO] 127.0.0.1 - - [07/May/2026 13:22:52] "GET / HTTP/1.1" 200 -
+2026-05-07 13:22:54,065 [INFO] 127.0.0.1 - - [07/May/2026 13:22:54] "OPTIONS /audit HTTP/1.1" 200 -
+2026-05-07 13:22:54,231 [INFO] 127.0.0.1 - - [07/May/2026 13:22:54] "POST /audit HTTP/1.1" 200 -
+2026-05-07 13:23:14,747 [INFO] 127.0.0.1 - - [07/May/2026 13:23:14] "GET /health HTTP/1.1" 200 -
+2026-05-07 13:23:17,090 [INFO] 127.0.0.1 - - [07/May/2026 13:23:17] "OPTIONS /marketing/regression HTTP/1.1" 200 -
+2026-05-07 13:23:17,097 [INFO] 127.0.0.1 - - [07/May/2026 13:23:17] "[35m[1mPOST /marketing/regression HTTP/1.1[0m" 503 -
+2026-05-07 13:23:50,293 [INFO] 127.0.0.1 - - [07/May/2026 13:23:50] "GET / HTTP/1.1" 200 -
+2026-05-07 13:24:38,488 [INFO] 127.0.0.1 - - [07/May/2026 13:24:38] "GET /health HTTP/1.1" 200 -
+2026-05-07 13:30:44,364 [INFO] 127.0.0.1 - - [07/May/2026 13:30:44] "GET /health HTTP/1.1" 200 -
+2026-05-07 13:34:13,420 [INFO] 127.0.0.1 - - [07/May/2026 13:34:13] "GET /health HTTP/1.1" 200 -
+2026-05-07 13:34:25,180 [INFO] 127.0.0.1 - - [07/May/2026 13:34:25] "GET /health HTTP/1.1" 200 -
+2026-05-07 13:34:27,362 [INFO] 127.0.0.1 - - [07/May/2026 13:34:27] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 13:34:27,370 [INFO] 127.0.0.1 - - [07/May/2026 13:34:27] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 13:47:35,708 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 13:47:35,765 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 13:47:35,849 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 13:47:35,851 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 13:47:35,852 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 13:47:35,853 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 13:47:35,854 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-07 13:47:35,879 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 13:47:35,894 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 13:47:35,895 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-07 13:47:35,895 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-07 13:47:35,896 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-07 13:47:35,896 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-07 13:47:35,896 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-07 13:47:35,896 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-07 13:47:35,896 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-07 13:47:35,898 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 13:47:35,906 [INFO] ============================================================
+2026-05-07 13:47:35,906 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 13:47:35,906 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-07 13:47:35,906 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 13:47:35,906 [INFO] Health:   http://localhost:5000/health
+2026-05-07 13:47:35,906 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 13:47:35,907 [INFO] Finance:  /audit, /forecast
+2026-05-07 13:47:35,907 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 13:47:35,907 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 13:47:35,907 [INFO] ============================================================
+2026-05-07 13:47:35,928 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.11.100:5000
+2026-05-07 13:47:35,929 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 13:47:51,895 [INFO] 127.0.0.1 - - [07/May/2026 13:47:51] "GET /health HTTP/1.1" 200 -
+2026-05-07 13:47:54,832 [INFO] 127.0.0.1 - - [07/May/2026 13:47:54] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 13:47:54,837 [INFO] 127.0.0.1 - - [07/May/2026 13:47:54] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 13:51:14,307 [INFO] 127.0.0.1 - - [07/May/2026 13:51:14] "GET /health HTTP/1.1" 200 -
+2026-05-07 13:51:17,398 [INFO] 127.0.0.1 - - [07/May/2026 13:51:17] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 13:51:17,404 [INFO] 127.0.0.1 - - [07/May/2026 13:51:17] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 13:59:45,026 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 13:59:45,092 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 13:59:45,184 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 13:59:45,186 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 13:59:45,187 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 13:59:45,188 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 13:59:45,189 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-07 13:59:45,221 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 13:59:45,237 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 13:59:45,239 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-07 13:59:45,240 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-07 13:59:45,240 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-07 13:59:45,240 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-07 13:59:45,241 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-07 13:59:45,241 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-07 13:59:45,241 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-07 13:59:45,243 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 13:59:45,249 [INFO] ============================================================
+2026-05-07 13:59:45,250 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 13:59:45,250 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-07 13:59:45,250 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 13:59:45,250 [INFO] Health:   http://localhost:5000/health
+2026-05-07 13:59:45,250 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 13:59:45,250 [INFO] Finance:  /audit, /forecast
+2026-05-07 13:59:45,251 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 13:59:45,251 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 13:59:45,251 [INFO] ============================================================
+2026-05-07 13:59:45,275 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 13:59:45,275 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 14:00:00,191 [INFO] 127.0.0.1 - - [07/May/2026 14:00:00] "GET / HTTP/1.1" 200 -
+2026-05-07 14:00:00,245 [INFO] 127.0.0.1 - - [07/May/2026 14:00:00] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-05-07 14:02:39,195 [INFO] 127.0.0.1 - - [07/May/2026 14:02:39] "GET /health HTTP/1.1" 200 -
+2026-05-07 14:02:41,514 [INFO] 127.0.0.1 - - [07/May/2026 14:02:41] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 14:02:41,527 [INFO] 127.0.0.1 - - [07/May/2026 14:02:41] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 14:18:15,495 [INFO] 127.0.0.1 - - [07/May/2026 14:18:15] "GET /health HTTP/1.1" 200 -
+2026-05-07 14:18:37,815 [INFO] 127.0.0.1 - - [07/May/2026 14:18:37] "GET /health HTTP/1.1" 200 -
+2026-05-07 14:22:08,608 [INFO] 127.0.0.1 - - [07/May/2026 14:22:08] "GET /health HTTP/1.1" 200 -
+2026-05-07 14:22:11,141 [INFO] 127.0.0.1 - - [07/May/2026 14:22:11] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 14:22:11,150 [INFO] 127.0.0.1 - - [07/May/2026 14:22:11] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 14:26:58,578 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 14:26:58,641 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 14:26:58,748 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 14:26:58,750 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 14:26:58,751 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 14:26:58,752 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 14:26:58,754 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-07 14:26:58,785 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 14:26:58,803 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 14:26:58,805 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-07 14:26:58,806 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-07 14:26:58,806 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-07 14:26:58,807 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-07 14:26:58,807 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-07 14:26:58,807 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-07 14:26:58,807 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-07 14:26:58,814 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 14:26:58,830 [INFO] ============================================================
+2026-05-07 14:26:58,832 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 14:26:58,832 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-07 14:26:58,833 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 14:26:58,834 [INFO] Health:   http://localhost:5000/health
+2026-05-07 14:26:58,834 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 14:26:58,835 [INFO] Finance:  /audit, /forecast
+2026-05-07 14:26:58,835 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 14:26:58,839 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 14:26:58,841 [INFO] ============================================================
+2026-05-07 14:26:58,877 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.234:5000
+2026-05-07 14:26:58,878 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 14:27:39,299 [INFO] 127.0.0.1 - - [07/May/2026 14:27:39] "GET /health HTTP/1.1" 200 -
+2026-05-07 14:27:42,389 [INFO] 127.0.0.1 - - [07/May/2026 14:27:42] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 14:27:42,396 [INFO] 127.0.0.1 - - [07/May/2026 14:27:42] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 14:28:37,524 [INFO] 127.0.0.1 - - [07/May/2026 14:28:37] "GET /health HTTP/1.1" 200 -
+2026-05-07 14:49:53,459 [INFO] 127.0.0.1 - - [07/May/2026 14:49:53] "GET /health HTTP/1.1" 200 -
+2026-05-07 14:49:55,742 [INFO] 127.0.0.1 - - [07/May/2026 14:49:55] "OPTIONS /produit/classification HTTP/1.1" 200 -
+2026-05-07 14:49:55,913 [INFO] 127.0.0.1 - - [07/May/2026 14:49:55] "POST /produit/classification HTTP/1.1" 200 -
+2026-05-07 15:10:32,670 [INFO] 127.0.0.1 - - [07/May/2026 15:10:32] "GET /health HTTP/1.1" 200 -
+2026-05-07 15:27:26,067 [INFO] 127.0.0.1 - - [07/May/2026 15:27:26] "GET /health HTTP/1.1" 200 -
+2026-05-07 15:37:24,675 [INFO] 127.0.0.1 - - [07/May/2026 15:37:24] "GET /health HTTP/1.1" 200 -
+2026-05-07 18:48:23,699 [INFO]   OK loaded: Qualite - Classification
+2026-05-07 18:48:23,954 [INFO]   OK loaded: Qualite - Regression
+2026-05-07 18:48:24,122 [INFO]   OK loaded: Qualite - Clustering
+2026-05-07 18:48:24,124 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-07 18:48:24,125 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-07 18:48:24,127 [INFO]   OK loaded: Finance - KMeans
+2026-05-07 18:48:24,129 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-07 18:48:24,236 [INFO]   OK loaded: Produit - HistGBM
+2026-05-07 18:48:24,265 [INFO]   OK loaded: Produit - XGBoost
+2026-05-07 18:48:24,268 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-07 18:48:24,268 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-07 18:48:24,268 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-07 18:48:24,269 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-07 18:48:24,269 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-07 18:48:24,269 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-07 18:48:24,270 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-07 18:48:24,272 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-07 18:48:24,283 [INFO] ============================================================
+2026-05-07 18:48:24,284 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-07 18:48:24,284 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-07 18:48:24,284 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-07 18:48:24,285 [INFO] Health:   http://localhost:5000/health
+2026-05-07 18:48:24,285 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-07 18:48:24,286 [INFO] Finance:  /audit, /forecast
+2026-05-07 18:48:24,286 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-07 18:48:24,286 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-07 18:48:24,286 [INFO] ============================================================
+2026-05-07 18:48:24,328 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.20.10.8:5000
+2026-05-07 18:48:24,328 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-07 18:52:55,259 [INFO] 127.0.0.1 - - [07/May/2026 18:52:55] "GET /health HTTP/1.1" 200 -
+2026-05-07 18:54:44,695 [INFO] 127.0.0.1 - - [07/May/2026 18:54:44] "GET /health HTTP/1.1" 200 -
+2026-05-07 18:54:47,379 [INFO] 127.0.0.1 - - [07/May/2026 18:54:47] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 18:54:47,386 [INFO] 127.0.0.1 - - [07/May/2026 18:54:47] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-07 18:54:55,916 [INFO] 127.0.0.1 - - [07/May/2026 18:54:55] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-07 18:54:58,497 [INFO] 127.0.0.1 - - [07/May/2026 18:54:58] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-07 18:55:16,967 [INFO] 127.0.0.1 - - [07/May/2026 18:55:16] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-07 18:55:16,980 [INFO] 127.0.0.1 - - [07/May/2026 18:55:16] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-08 03:54:04,417 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 03:54:04,587 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 03:54:04,738 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 03:54:04,739 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 03:54:04,740 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 03:54:04,742 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 03:54:04,743 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 03:54:04,775 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 03:54:04,795 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 03:54:04,796 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 03:54:04,797 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-08 03:54:04,797 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-08 03:54:04,797 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-08 03:54:04,798 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-08 03:54:04,798 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-08 03:54:04,798 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-08 03:54:04,800 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 03:54:04,811 [INFO] ============================================================
+2026-05-08 03:54:04,811 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-08 03:54:04,812 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 03:54:04,812 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 03:54:04,812 [INFO] Health:   http://localhost:5000/health
+2026-05-08 03:54:04,812 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 03:54:04,812 [INFO] Finance:  /audit, /forecast
+2026-05-08 03:54:04,812 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 03:54:04,813 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 03:54:04,813 [INFO] ============================================================
+2026-05-08 03:54:04,845 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-08 03:54:04,845 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 03:55:17,291 [INFO] 127.0.0.1 - - [08/May/2026 03:55:17] "GET /health HTTP/1.1" 200 -
+2026-05-08 03:55:19,840 [INFO] 127.0.0.1 - - [08/May/2026 03:55:19] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-08 03:55:19,845 [INFO] 127.0.0.1 - - [08/May/2026 03:55:19] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-08 03:55:24,082 [INFO] 127.0.0.1 - - [08/May/2026 03:55:24] "OPTIONS /marketing/regression HTTP/1.1" 200 -
+2026-05-08 03:55:24,091 [INFO] 127.0.0.1 - - [08/May/2026 03:55:24] "[35m[1mPOST /marketing/regression HTTP/1.1[0m" 503 -
+2026-05-08 03:55:26,731 [INFO] 127.0.0.1 - - [08/May/2026 03:55:26] "OPTIONS /marketing/clustering HTTP/1.1" 200 -
+2026-05-08 03:55:26,737 [INFO] 127.0.0.1 - - [08/May/2026 03:55:26] "[35m[1mPOST /marketing/clustering HTTP/1.1[0m" 503 -
+2026-05-08 03:55:27,778 [INFO] 127.0.0.1 - - [08/May/2026 03:55:27] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-08 03:55:28,832 [INFO] 127.0.0.1 - - [08/May/2026 03:55:28] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-08 03:55:36,685 [INFO] 127.0.0.1 - - [08/May/2026 03:55:36] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-08 03:55:38,859 [INFO] 127.0.0.1 - - [08/May/2026 03:55:38] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-08 03:55:38,866 [INFO] 127.0.0.1 - - [08/May/2026 03:55:38] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-08 03:58:02,823 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 03:58:02,895 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 03:58:02,986 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 03:58:02,987 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 03:58:02,988 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 03:58:02,989 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 03:58:02,989 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 03:58:03,018 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 03:58:03,037 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 03:58:03,038 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 03:58:03,043 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-08 03:58:03,044 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-08 03:58:03,082 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-08 03:58:03,083 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-08 03:58:03,084 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-08 03:58:03,085 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-08 03:58:03,087 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 03:59:37,397 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 03:59:37,474 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 03:59:37,570 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 03:59:37,571 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 03:59:37,572 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 03:59:37,573 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 03:59:37,574 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 03:59:37,602 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 03:59:37,620 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 03:59:37,622 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 03:59:37,622 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-08 03:59:37,622 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-08 03:59:37,622 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-08 03:59:37,622 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-08 03:59:37,622 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-08 03:59:37,623 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-08 03:59:37,624 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 04:00:32,052 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 04:00:32,120 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 04:00:32,212 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 04:00:32,213 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 04:00:32,214 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 04:00:32,215 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 04:00:32,216 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 04:00:32,243 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 04:00:32,260 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 04:00:32,262 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 04:00:32,262 [WARNING]   MISSING: Marketing - Classification CAC at C:\eventzilla_mlops\flask_ml\models_marketing/models/clf_mkt.pkl
+2026-05-08 04:00:32,263 [WARNING]   MISSING: Marketing - Scaler CLF at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clf_mkt.pkl
+2026-05-08 04:00:32,263 [WARNING]   MISSING: Marketing - Regression Conversion at C:\eventzilla_mlops\flask_ml\models_marketing/models/reg_mkt.pkl
+2026-05-08 04:00:32,263 [WARNING]   MISSING: Marketing - Scaler REG at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_reg_mkt.pkl
+2026-05-08 04:00:32,263 [WARNING]   MISSING: Marketing - KMeans Canaux at C:\eventzilla_mlops\flask_ml\models_marketing/models/kmeans_mkt.pkl
+2026-05-08 04:00:32,263 [WARNING]   MISSING: Marketing - Scaler CLUST at C:\eventzilla_mlops\flask_ml\models_marketing/models/scaler_clust_mkt.pkl
+2026-05-08 04:00:32,265 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 04:00:32,272 [INFO] ============================================================
+2026-05-08 04:00:32,273 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-08 04:00:32,273 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 04:00:32,273 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 04:00:32,274 [INFO] Health:   http://localhost:5000/health
+2026-05-08 04:00:32,274 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 04:00:32,274 [INFO] Finance:  /audit, /forecast
+2026-05-08 04:00:32,275 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 04:00:32,275 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 04:00:32,275 [INFO] ============================================================
+2026-05-08 04:00:32,300 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-08 04:00:32,301 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 04:00:56,809 [INFO] 127.0.0.1 - - [08/May/2026 04:00:56] "GET /health HTTP/1.1" 200 -
+2026-05-08 04:00:58,027 [INFO] 127.0.0.1 - - [08/May/2026 04:00:58] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-08 04:00:58,033 [INFO] 127.0.0.1 - - [08/May/2026 04:00:58] "[35m[1mPOST /marketing/classification HTTP/1.1[0m" 503 -
+2026-05-08 04:01:02,637 [INFO] 127.0.0.1 - - [08/May/2026 04:01:02] "OPTIONS /marketing/regression HTTP/1.1" 200 -
+2026-05-08 04:01:02,651 [INFO] 127.0.0.1 - - [08/May/2026 04:01:02] "[35m[1mPOST /marketing/regression HTTP/1.1[0m" 503 -
+2026-05-08 04:01:05,644 [INFO] 127.0.0.1 - - [08/May/2026 04:01:05] "OPTIONS /marketing/clustering HTTP/1.1" 200 -
+2026-05-08 04:01:05,652 [INFO] 127.0.0.1 - - [08/May/2026 04:01:05] "[35m[1mPOST /marketing/clustering HTTP/1.1[0m" 503 -
+2026-05-08 04:02:59,232 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 04:02:59,303 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 04:02:59,389 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 04:02:59,390 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 04:02:59,391 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 04:02:59,392 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 04:02:59,393 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 04:02:59,422 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 04:02:59,441 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 04:02:59,442 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 04:02:59,447 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-08 04:02:59,448 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-08 04:02:59,480 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-08 04:02:59,482 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-08 04:02:59,482 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-08 04:02:59,483 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-08 04:02:59,485 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 04:02:59,494 [INFO] ============================================================
+2026-05-08 04:02:59,495 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-08 04:02:59,495 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 04:02:59,495 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 04:02:59,495 [INFO] Health:   http://localhost:5000/health
+2026-05-08 04:02:59,495 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 04:02:59,496 [INFO] Finance:  /audit, /forecast
+2026-05-08 04:02:59,496 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 04:02:59,496 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 04:02:59,496 [INFO] ============================================================
+2026-05-08 04:02:59,537 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-08 04:02:59,570 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 04:03:32,022 [INFO] 127.0.0.1 - - [08/May/2026 04:03:32] "GET /health HTTP/1.1" 200 -
+2026-05-08 04:03:34,395 [INFO] 127.0.0.1 - - [08/May/2026 04:03:34] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-08 04:03:34,444 [WARNING] [DEGRADATION] marketing_clf: accuracy drop 2.1% â€” monitoring closely
+2026-05-08 04:03:34,444 [WARNING] [MARKETING DRIFT] Confiance faible: 0.009
+2026-05-08 04:03:34,445 [INFO] [MKT-CLF] prediction=0 confidence=0.009 latency=36.9ms
+2026-05-08 04:03:34,446 [INFO] 127.0.0.1 - - [08/May/2026 04:03:34] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-08 04:03:39,873 [INFO] 127.0.0.1 - - [08/May/2026 04:03:39] "OPTIONS /marketing/regression HTTP/1.1" 200 -
+2026-05-08 04:03:39,969 [INFO] [MKT-REG] conversion_rate=0.4532 latency=90.6ms
+2026-05-08 04:03:39,971 [INFO] 127.0.0.1 - - [08/May/2026 04:03:39] "POST /marketing/regression HTTP/1.1" 200 -
+2026-05-08 04:03:43,162 [INFO] 127.0.0.1 - - [08/May/2026 04:03:43] "OPTIONS /marketing/clustering HTTP/1.1" 200 -
+2026-05-08 04:03:43,518 [INFO] [MKT-CLUST] segment=3 latency=349.9ms
+2026-05-08 04:03:43,521 [INFO] 127.0.0.1 - - [08/May/2026 04:03:43] "POST /marketing/clustering HTTP/1.1" 200 -
+2026-05-08 04:03:45,119 [INFO] 127.0.0.1 - - [08/May/2026 04:03:45] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-08 04:03:46,862 [INFO] 127.0.0.1 - - [08/May/2026 04:03:46] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-08 04:03:48,663 [INFO] 127.0.0.1 - - [08/May/2026 04:03:48] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-08 04:05:10,286 [INFO] 127.0.0.1 - - [08/May/2026 04:05:10] "GET /health HTTP/1.1" 200 -
+2026-05-08 04:05:16,100 [INFO] 127.0.0.1 - - [08/May/2026 04:05:16] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-08 04:05:17,253 [INFO] 127.0.0.1 - - [08/May/2026 04:05:17] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-08 04:08:28,624 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 04:08:28,697 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 04:08:28,814 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 04:08:28,815 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 04:08:28,816 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 04:08:28,819 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 04:08:28,821 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 04:08:28,848 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 04:08:28,869 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 04:08:28,872 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 04:08:28,877 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-08 04:08:28,878 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-08 04:08:28,923 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-08 04:08:28,925 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-08 04:08:28,926 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-08 04:08:28,928 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-08 04:08:28,930 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 04:08:28,941 [INFO] ============================================================
+2026-05-08 04:08:28,942 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-08 04:08:28,942 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 04:08:28,942 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 04:08:28,942 [INFO] Health:   http://localhost:5000/health
+2026-05-08 04:08:28,943 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 04:08:28,943 [INFO] Finance:  /audit, /forecast
+2026-05-08 04:08:28,943 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 04:08:28,943 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 04:08:28,943 [INFO] ============================================================
+2026-05-08 04:08:28,980 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-08 04:08:28,980 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 04:08:50,199 [INFO] 127.0.0.1 - - [08/May/2026 04:08:50] "GET /health HTTP/1.1" 200 -
+2026-05-08 04:08:52,837 [INFO] 127.0.0.1 - - [08/May/2026 04:08:52] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-08 04:08:52,854 [WARNING] [MARKETING DRIFT] Confiance faible: 0.009
+2026-05-08 04:08:52,855 [INFO] [MKT-CLF] prediction=0 confidence=0.009 latency=12.0ms
+2026-05-08 04:08:52,858 [INFO] 127.0.0.1 - - [08/May/2026 04:08:52] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-08 04:08:57,182 [INFO] 127.0.0.1 - - [08/May/2026 04:08:57] "OPTIONS /marketing/regression HTTP/1.1" 200 -
+2026-05-08 04:08:57,279 [INFO] [MKT-REG] conversion_rate=0.4532 latency=82.0ms
+2026-05-08 04:08:57,280 [INFO] 127.0.0.1 - - [08/May/2026 04:08:57] "POST /marketing/regression HTTP/1.1" 200 -
+2026-05-08 04:08:59,079 [INFO] 127.0.0.1 - - [08/May/2026 04:08:59] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-08 04:09:00,197 [INFO] 127.0.0.1 - - [08/May/2026 04:09:00] "[33mGET /marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-08 04:09:02,698 [INFO] 127.0.0.1 - - [08/May/2026 04:09:02] "OPTIONS /marketing/clustering HTTP/1.1" 200 -
+2026-05-08 04:09:02,954 [INFO] [MKT-CLUST] segment=3 latency=252.2ms
+2026-05-08 04:09:02,956 [INFO] 127.0.0.1 - - [08/May/2026 04:09:02] "POST /marketing/clustering HTTP/1.1" 200 -
+2026-05-08 04:10:23,948 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 04:10:24,004 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 04:10:24,103 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 04:10:24,104 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 04:10:24,105 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 04:10:24,106 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 04:10:24,108 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 04:10:24,144 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 04:10:24,165 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 04:10:24,167 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 04:10:24,171 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-08 04:10:24,173 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-08 04:10:24,216 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-08 04:10:24,217 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-08 04:10:24,218 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-08 04:10:24,219 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-08 04:10:24,220 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 04:10:24,233 [INFO] ============================================================
+2026-05-08 04:10:24,233 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-08 04:10:24,233 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 04:10:24,234 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 04:10:24,234 [INFO] Health:   http://localhost:5000/health
+2026-05-08 04:10:24,234 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 04:10:24,234 [INFO] Finance:  /audit, /forecast
+2026-05-08 04:10:24,234 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 04:10:24,235 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 04:10:24,235 [INFO] ============================================================
+2026-05-08 04:10:24,265 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-08 04:10:24,265 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 04:10:35,129 [INFO] 127.0.0.1 - - [08/May/2026 04:10:35] "GET /health HTTP/1.1" 200 -
+2026-05-08 04:10:37,193 [INFO] [MKT-ARIMA] forecast returned 6 months
+2026-05-08 04:10:37,194 [INFO] 127.0.0.1 - - [08/May/2026 04:10:37] "GET /marketing/forecast HTTP/1.1" 200 -
+2026-05-08 04:10:38,691 [INFO] [MKT-ARIMA] forecast returned 6 months
+2026-05-08 04:10:38,693 [INFO] 127.0.0.1 - - [08/May/2026 04:10:38] "GET /marketing/forecast HTTP/1.1" 200 -
+2026-05-08 04:11:56,429 [INFO] [MKT-ARIMA] forecast returned 6 months
+2026-05-08 04:11:56,430 [INFO] 127.0.0.1 - - [08/May/2026 04:11:56] "GET /marketing/forecast HTTP/1.1" 200 -
+2026-05-08 04:12:55,905 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 04:12:56,009 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 04:12:56,114 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 04:12:56,115 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 04:12:56,116 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 04:12:56,118 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 04:12:56,119 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 04:12:56,156 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 04:12:56,179 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 04:12:56,181 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 04:12:56,185 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-08 04:12:56,188 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-08 04:12:56,231 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-08 04:12:56,232 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-08 04:12:56,233 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-08 04:12:56,234 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-08 04:12:56,237 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 04:12:56,247 [INFO] ============================================================
+2026-05-08 04:12:56,247 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-08 04:12:56,247 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 04:12:56,248 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 04:12:56,248 [INFO] Health:   http://localhost:5000/health
+2026-05-08 04:12:56,248 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 04:12:56,248 [INFO] Finance:  /audit, /forecast
+2026-05-08 04:12:56,248 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 04:12:56,248 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 04:12:56,249 [INFO] ============================================================
+2026-05-08 04:12:56,291 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-08 04:12:56,292 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 04:13:06,669 [INFO] 127.0.0.1 - - [08/May/2026 04:13:06] "GET /health HTTP/1.1" 200 -
+2026-05-08 04:13:09,169 [INFO] [MKT-ARIMA] forecast returned 6 months
+2026-05-08 04:13:09,171 [INFO] 127.0.0.1 - - [08/May/2026 04:13:09] "GET /marketing/forecast HTTP/1.1" 200 -
+2026-05-08 04:13:11,391 [INFO] [MKT-ARIMA] forecast returned 6 months
+2026-05-08 04:13:11,393 [INFO] 127.0.0.1 - - [08/May/2026 04:13:11] "GET /marketing/forecast HTTP/1.1" 200 -
+2026-05-08 04:23:12,379 [WARNING] [MARKETING DRIFT] Confiance faible: 0.009
+2026-05-08 04:23:12,380 [INFO] [MKT-CLF] prediction=0 confidence=0.009 latency=6.1ms
+2026-05-08 04:23:12,380 [INFO] 127.0.0.1 - - [08/May/2026 04:23:12] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-08 04:23:12,596 [INFO] [MKT-REG] conversion_rate=0.1926 latency=32.3ms
+2026-05-08 04:23:12,597 [INFO] 127.0.0.1 - - [08/May/2026 04:23:12] "POST /marketing/regression HTTP/1.1" 200 -
+2026-05-08 04:23:12,894 [INFO] [MKT-CLUST] segment=3 latency=122.3ms
+2026-05-08 04:23:12,895 [INFO] 127.0.0.1 - - [08/May/2026 04:23:12] "POST /marketing/clustering HTTP/1.1" 200 -
+2026-05-08 04:23:24,834 [WARNING] [MARKETING DRIFT] Confiance faible: 0.009
+2026-05-08 04:23:24,834 [INFO] [MKT-CLF] prediction=0 confidence=0.009 latency=5.2ms
+2026-05-08 04:23:24,835 [INFO] 127.0.0.1 - - [08/May/2026 04:23:24] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-08 04:23:25,079 [INFO] [MKT-REG] conversion_rate=0.1926 latency=36.6ms
+2026-05-08 04:23:25,080 [INFO] 127.0.0.1 - - [08/May/2026 04:23:25] "POST /marketing/regression HTTP/1.1" 200 -
+2026-05-08 04:23:25,208 [INFO] [MKT-CLUST] segment=3 latency=2.0ms
+2026-05-08 04:23:25,209 [INFO] 127.0.0.1 - - [08/May/2026 04:23:25] "POST /marketing/clustering HTTP/1.1" 200 -
+2026-05-08 04:23:36,571 [WARNING] [DEGRADATION] marketing_clf: accuracy drop 2.1% â€” monitoring closely
+2026-05-08 04:23:36,571 [WARNING] [MARKETING DRIFT] Confiance faible: 0.009
+2026-05-08 04:23:36,571 [INFO] [MKT-CLF] prediction=0 confidence=0.009 latency=5.3ms
+2026-05-08 04:23:36,572 [INFO] 127.0.0.1 - - [08/May/2026 04:23:36] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-08 04:25:38,338 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 04:25:38,625 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 04:25:39,291 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 04:25:39,304 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 04:25:39,322 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 04:25:39,341 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 04:25:39,361 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 04:25:39,401 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 04:25:39,461 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 04:25:39,474 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 04:25:39,504 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-08 04:25:39,517 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-08 04:25:39,565 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-08 04:25:39,578 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-08 04:25:39,590 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-08 04:25:39,602 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-08 04:25:39,618 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 04:25:39,639 [INFO] ============================================================
+2026-05-08 04:25:39,639 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-08 04:25:39,640 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 04:25:39,640 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 04:25:39,640 [INFO] Health:   http://localhost:5000/health
+2026-05-08 04:25:39,641 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 04:25:39,641 [INFO] Finance:  /audit, /forecast
+2026-05-08 04:25:39,641 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 04:25:39,642 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 04:25:39,642 [INFO] ============================================================
+2026-05-08 04:25:39,707 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-08 04:25:39,708 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 04:26:19,395 [INFO] 127.0.0.1 - - [08/May/2026 04:26:19] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-08 04:26:19,421 [WARNING] [MARKETING DRIFT] Confiance faible: 0.009
+2026-05-08 04:26:19,422 [INFO] [MKT-CLF] prediction=0 confidence=0.009 latency=20.2ms
+2026-05-08 04:26:19,424 [INFO] 127.0.0.1 - - [08/May/2026 04:26:19] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-08 04:26:22,805 [INFO] 127.0.0.1 - - [08/May/2026 04:26:22] "OPTIONS /marketing/regression HTTP/1.1" 200 -
+2026-05-08 04:26:22,891 [INFO] [MKT-REG] conversion_rate=0.4532 latency=82.4ms
+2026-05-08 04:26:22,893 [INFO] 127.0.0.1 - - [08/May/2026 04:26:22] "POST /marketing/regression HTTP/1.1" 200 -
+2026-05-08 12:12:07,753 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 12:12:08,118 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 12:12:08,728 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 12:12:08,731 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 12:12:08,735 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 12:12:08,752 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 12:12:08,756 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 12:12:08,795 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 12:12:08,847 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 12:12:08,860 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 12:12:08,883 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-08 12:12:08,887 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-08 12:12:08,929 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-08 12:12:08,932 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-08 12:12:08,935 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-08 12:12:08,947 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-08 12:12:08,959 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 12:12:08,984 [INFO] ============================================================
+2026-05-08 12:12:08,984 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-08 12:12:08,985 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 12:12:08,985 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 12:12:08,985 [INFO] Health:   http://localhost:5000/health
+2026-05-08 12:12:08,985 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 12:12:08,986 [INFO] Finance:  /audit, /forecast
+2026-05-08 12:12:08,986 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 12:12:08,986 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 12:12:08,987 [INFO] ============================================================
+2026-05-08 12:12:09,035 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.6.7:5000
+2026-05-08 12:12:09,035 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 12:12:50,689 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 12:12:50,773 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 12:12:50,877 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 12:12:50,879 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 12:12:50,880 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 12:12:50,881 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 12:12:50,881 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 12:12:50,915 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 12:12:50,931 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 12:12:50,932 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 12:12:50,936 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-08 12:12:50,938 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-08 12:12:50,977 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-08 12:12:50,979 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-08 12:12:50,980 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-08 12:12:50,981 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-08 12:12:50,983 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 12:12:50,996 [INFO] ============================================================
+2026-05-08 12:12:50,996 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-08 12:12:50,996 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 12:12:50,997 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 12:12:50,998 [INFO] Health:   http://localhost:5000/health
+2026-05-08 12:12:50,998 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 12:12:50,998 [INFO] Finance:  /audit, /forecast
+2026-05-08 12:12:50,998 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 12:12:50,998 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 12:12:50,999 [INFO] ============================================================
+2026-05-08 12:12:51,030 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.6.7:5000
+2026-05-08 12:12:51,180 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 12:14:45,484 [INFO] 127.0.0.1 - - [08/May/2026 12:14:45] "GET / HTTP/1.1" 200 -
+2026-05-08 12:15:16,535 [INFO] 127.0.0.1 - - [08/May/2026 12:15:16] "GET /health HTTP/1.1" 200 -
+2026-05-08 12:15:19,014 [INFO] 127.0.0.1 - - [08/May/2026 12:15:19] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-08 12:15:19,083 [WARNING] [DEGRADATION] marketing_clf: accuracy drop 3.1% â€” monitoring closely
+2026-05-08 12:15:19,084 [WARNING] [MARKETING DRIFT] Confiance faible: 0.009
+2026-05-08 12:15:19,085 [INFO] [MKT-CLF] prediction=0 confidence=0.009 latency=59.3ms
+2026-05-08 12:15:19,087 [INFO] 127.0.0.1 - - [08/May/2026 12:15:19] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-08 12:15:22,210 [INFO] 127.0.0.1 - - [08/May/2026 12:15:22] "OPTIONS /marketing/regression HTTP/1.1" 200 -
+2026-05-08 12:15:22,347 [WARNING] [DEGRADATION] marketing_reg: accuracy drop 2.7% â€” monitoring closely
+2026-05-08 12:15:22,348 [INFO] [MKT-REG] conversion_rate=0.4532 latency=131.5ms
+2026-05-08 12:15:22,349 [INFO] 127.0.0.1 - - [08/May/2026 12:15:22] "POST /marketing/regression HTTP/1.1" 200 -
+2026-05-08 12:15:25,388 [INFO] 127.0.0.1 - - [08/May/2026 12:15:25] "OPTIONS /marketing/clustering HTTP/1.1" 200 -
+2026-05-08 12:15:25,759 [INFO] [MKT-CLUST] segment=3 latency=364.7ms
+2026-05-08 12:15:25,761 [INFO] 127.0.0.1 - - [08/May/2026 12:15:25] "POST /marketing/clustering HTTP/1.1" 200 -
+2026-05-08 12:15:27,206 [INFO] [MKT-ARIMA] forecast returned 6 months
+2026-05-08 12:15:27,209 [INFO] 127.0.0.1 - - [08/May/2026 12:15:27] "GET /marketing/forecast HTTP/1.1" 200 -
+2026-05-08 12:15:28,636 [INFO] [MKT-ARIMA] forecast returned 6 months
+2026-05-08 12:15:28,638 [INFO] 127.0.0.1 - - [08/May/2026 12:15:28] "GET /marketing/forecast HTTP/1.1" 200 -
+2026-05-08 12:33:00,424 [INFO] 127.0.0.1 - - [08/May/2026 12:33:00] "GET /health HTTP/1.1" 200 -
+2026-05-08 13:04:21,778 [INFO] 127.0.0.1 - - [08/May/2026 13:04:21] "GET /health HTTP/1.1" 200 -
+2026-05-08 13:05:42,482 [INFO] 127.0.0.1 - - [08/May/2026 13:05:42] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-08 13:05:42,506 [WARNING] [MARKETING DRIFT] Confiance faible: 0.009
+2026-05-08 13:05:42,507 [INFO] [MKT-CLF] prediction=0 confidence=0.009 latency=14.5ms
+2026-05-08 13:05:42,511 [INFO] 127.0.0.1 - - [08/May/2026 13:05:42] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-08 14:31:11,974 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 14:31:12,151 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 14:31:12,320 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 14:31:12,322 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 14:31:12,323 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 14:31:12,324 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 14:31:12,325 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 14:31:12,358 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 14:31:12,380 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 14:31:12,382 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 14:31:12,386 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-08 14:31:12,387 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-08 14:31:12,423 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-08 14:31:12,424 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-08 14:31:12,425 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-08 14:31:12,427 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-08 14:31:12,431 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 14:31:12,441 [INFO] ============================================================
+2026-05-08 14:31:12,441 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-08 14:31:12,441 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 14:31:12,441 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 14:31:12,442 [INFO] Health:   http://localhost:5000/health
+2026-05-08 14:31:12,442 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 14:31:12,448 [INFO] Finance:  /audit, /forecast
+2026-05-08 14:31:12,450 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 14:31:12,451 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 14:31:12,453 [INFO] ============================================================
+2026-05-08 14:31:12,490 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.6.7:5000
+2026-05-08 14:31:12,498 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 14:45:03,064 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 14:45:03,138 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 14:45:03,251 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 14:45:03,253 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 14:45:03,254 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 14:45:03,255 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 14:45:03,257 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 14:45:03,287 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 14:45:03,307 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 14:45:03,309 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 14:45:03,314 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-08 14:45:03,315 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-08 14:45:03,384 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-08 14:45:03,385 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-08 14:45:03,386 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-08 14:45:03,387 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-08 14:45:03,389 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 14:45:03,401 [INFO] ============================================================
+2026-05-08 14:45:03,402 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-08 14:45:03,402 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 14:45:03,403 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 14:45:03,403 [INFO] Health:   http://localhost:5000/health
+2026-05-08 14:45:03,403 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 14:45:03,404 [INFO] Finance:  /audit, /forecast
+2026-05-08 14:45:03,404 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 14:45:03,404 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 14:45:03,405 [INFO] ============================================================
+2026-05-08 14:45:03,432 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.6.7:5000
+2026-05-08 14:45:03,432 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 14:55:16,110 [INFO] 127.0.0.1 - - [08/May/2026 14:55:16] "GET /health HTTP/1.1" 200 -
+2026-05-08 14:55:45,383 [INFO] [MKT-ARIMA] forecast returned 6 months
+2026-05-08 14:55:45,385 [INFO] 127.0.0.1 - - [08/May/2026 14:55:45] "GET /marketing/forecast HTTP/1.1" 200 -
+2026-05-08 14:56:13,401 [INFO] 127.0.0.1 - - [08/May/2026 14:56:13] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-08 14:56:13,471 [WARNING] [MARKETING DRIFT] Confiance faible: 0.009
+2026-05-08 14:56:13,472 [INFO] [MKT-CLF] prediction=0 confidence=0.009 latency=60.6ms
+2026-05-08 14:56:13,475 [INFO] 127.0.0.1 - - [08/May/2026 14:56:13] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-08 14:56:16,591 [INFO] 127.0.0.1 - - [08/May/2026 14:56:16] "OPTIONS /marketing/regression HTTP/1.1" 200 -
+2026-05-08 14:56:16,736 [INFO] [MKT-REG] conversion_rate=0.4532 latency=137.7ms
+2026-05-08 14:56:16,739 [INFO] 127.0.0.1 - - [08/May/2026 14:56:16] "POST /marketing/regression HTTP/1.1" 200 -
+2026-05-08 14:56:20,663 [INFO] 127.0.0.1 - - [08/May/2026 14:56:20] "OPTIONS /marketing/clustering HTTP/1.1" 200 -
+2026-05-08 14:56:21,044 [INFO] [MKT-CLUST] segment=3 latency=373.3ms
+2026-05-08 14:56:21,046 [INFO] 127.0.0.1 - - [08/May/2026 14:56:21] "POST /marketing/clustering HTTP/1.1" 200 -
+2026-05-08 14:57:27,562 [INFO] 127.0.0.1 - - [08/May/2026 14:57:27] "GET /health HTTP/1.1" 200 -
+2026-05-08 14:57:30,163 [INFO] 127.0.0.1 - - [08/May/2026 14:57:30] "GET /health HTTP/1.1" 200 -
+2026-05-08 14:57:49,234 [INFO] 127.0.0.1 - - [08/May/2026 14:57:49] "GET /health HTTP/1.1" 200 -
+2026-05-08 14:58:41,183 [INFO] 127.0.0.1 - - [08/May/2026 14:58:41] "GET /health HTTP/1.1" 200 -
+2026-05-08 14:58:49,131 [INFO] 127.0.0.1 - - [08/May/2026 14:58:49] "GET /health HTTP/1.1" 200 -
+2026-05-08 14:59:03,200 [INFO] 127.0.0.1 - - [08/May/2026 14:59:03] "GET /health HTTP/1.1" 200 -
+2026-05-08 15:00:01,608 [INFO] 127.0.0.1 - - [08/May/2026 15:00:01] "GET /health HTTP/1.1" 200 -
+2026-05-08 15:05:09,278 [INFO] 127.0.0.1 - - [08/May/2026 15:05:09] "GET /health HTTP/1.1" 200 -
+2026-05-08 15:05:33,064 [INFO] 127.0.0.1 - - [08/May/2026 15:05:33] "OPTIONS /marketing/classification HTTP/1.1" 200 -
+2026-05-08 15:05:33,086 [WARNING] [MARKETING DRIFT] Confiance faible: 0.009
+2026-05-08 15:05:33,088 [INFO] [MKT-CLF] prediction=0 confidence=0.009 latency=14.9ms
+2026-05-08 15:05:33,091 [INFO] 127.0.0.1 - - [08/May/2026 15:05:33] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-08 15:21:31,946 [INFO] 127.0.0.1 - - [08/May/2026 15:21:31] "GET /health HTTP/1.1" 200 -
+2026-05-08 15:26:06,443 [INFO] 127.0.0.1 - - [08/May/2026 15:26:06] "GET /health HTTP/1.1" 200 -
+2026-05-08 15:26:10,139 [INFO] 127.0.0.1 - - [08/May/2026 15:26:10] "OPTIONS /marketing/regression HTTP/1.1" 200 -
+2026-05-08 15:26:10,186 [INFO] [MKT-REG] conversion_rate=0.4532 latency=44.1ms
+2026-05-08 15:26:10,187 [INFO] 127.0.0.1 - - [08/May/2026 15:26:10] "POST /marketing/regression HTTP/1.1" 200 -
+2026-05-08 22:26:42,745 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 22:26:43,095 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 22:26:43,670 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 22:26:43,683 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 22:26:43,697 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 22:26:43,713 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 22:26:43,731 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 22:26:43,785 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 22:26:43,837 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 22:26:43,851 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 22:26:43,877 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-08 22:26:43,891 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-08 22:26:43,947 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-08 22:26:43,962 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-08 22:26:43,976 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-08 22:26:43,990 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-08 22:26:44,006 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 22:26:44,039 [INFO] ============================================================
+2026-05-08 22:26:44,039 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-08 22:26:44,040 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 22:26:44,040 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 22:26:44,041 [INFO] Health:   http://localhost:5000/health
+2026-05-08 22:26:44,041 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 22:26:44,041 [INFO] Finance:  /audit, /forecast
+2026-05-08 22:26:44,042 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 22:26:44,042 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 22:26:44,043 [INFO] ============================================================
+2026-05-08 22:26:44,117 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-08 22:26:44,117 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 22:48:54,742 [INFO]   OK loaded: Qualite - Classification
+2026-05-08 22:48:55,133 [INFO]   OK loaded: Qualite - Regression
+2026-05-08 22:48:55,883 [INFO]   OK loaded: Qualite - Clustering
+2026-05-08 22:48:55,907 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-08 22:48:55,931 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-08 22:48:55,958 [INFO]   OK loaded: Finance - KMeans
+2026-05-08 22:48:55,985 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-08 22:48:56,060 [INFO]   OK loaded: Produit - HistGBM
+2026-05-08 22:48:56,139 [INFO]   OK loaded: Produit - XGBoost
+2026-05-08 22:48:56,152 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-08 22:48:56,176 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-08 22:48:56,188 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-08 22:48:56,239 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-08 22:48:56,252 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-08 22:48:56,264 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-08 22:48:56,278 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-08 22:48:56,297 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-08 22:48:56,321 [INFO] ============================================================
+2026-05-08 22:48:56,321 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-08 22:48:56,321 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-08 22:48:56,321 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-08 22:48:56,322 [INFO] Health:   http://localhost:5000/health
+2026-05-08 22:48:56,322 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-08 22:48:56,322 [INFO] Finance:  /audit, /forecast
+2026-05-08 22:48:56,322 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-08 22:48:56,322 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-08 22:48:56,323 [INFO] ============================================================
+2026-05-08 22:48:56,391 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-08 22:48:56,391 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-08 22:50:02,415 [INFO] 127.0.0.1 - - [08/May/2026 22:50:02] "GET / HTTP/1.1" 200 -
+2026-05-08 22:50:03,894 [INFO] 127.0.0.1 - - [08/May/2026 22:50:03] "OPTIONS /audit HTTP/1.1" 200 -
+2026-05-08 22:50:04,118 [INFO] 127.0.0.1 - - [08/May/2026 22:50:04] "POST /audit HTTP/1.1" 200 -
+2026-05-08 22:50:21,065 [INFO] 127.0.0.1 - - [08/May/2026 22:50:21] "GET / HTTP/1.1" 200 -
+2026-05-08 22:50:45,852 [INFO] 127.0.0.1 - - [08/May/2026 22:50:45] "GET /health HTTP/1.1" 200 -
+2026-05-08 22:50:55,749 [INFO] 127.0.0.1 - - [08/May/2026 22:50:55] "OPTIONS /produit/regression HTTP/1.1" 200 -
+2026-05-08 22:50:55,827 [INFO] 127.0.0.1 - - [08/May/2026 22:50:55] "POST /produit/regression HTTP/1.1" 200 -
+2026-05-08 22:50:59,750 [INFO] 127.0.0.1 - - [08/May/2026 22:50:59] "OPTIONS /produit/classification HTTP/1.1" 200 -
+2026-05-08 22:51:00,004 [INFO] 127.0.0.1 - - [08/May/2026 22:51:00] "POST /produit/classification HTTP/1.1" 200 -
+2026-05-08 22:51:02,596 [INFO] 127.0.0.1 - - [08/May/2026 22:51:02] "OPTIONS /produit/clustering HTTP/1.1" 200 -
+2026-05-08 22:51:02,605 [INFO] 127.0.0.1 - - [08/May/2026 22:51:02] "POST /produit/clustering HTTP/1.1" 200 -
+2026-05-08 22:58:02,086 [INFO] 127.0.0.1 - - [08/May/2026 22:58:02] "GET /health HTTP/1.1" 200 -
+2026-05-08 23:13:42,709 [INFO] 127.0.0.1 - - [08/May/2026 23:13:42] "GET /health HTTP/1.1" 200 -
+2026-05-09 08:59:37,595 [INFO] 127.0.0.1 - - [09/May/2026 08:59:37] "GET /health HTTP/1.1" 200 -
+2026-05-09 08:59:39,481 [INFO] 127.0.0.1 - - [09/May/2026 08:59:39] "GET /health HTTP/1.1" 200 -
+2026-05-09 09:36:47,025 [INFO] 127.0.0.1 - - [09/May/2026 09:36:47] "GET /health HTTP/1.1" 200 -
+2026-05-09 09:53:59,687 [INFO] 127.0.0.1 - - [09/May/2026 09:53:59] "OPTIONS /produit/classification HTTP/1.1" 200 -
+2026-05-09 09:53:59,767 [INFO] 127.0.0.1 - - [09/May/2026 09:53:59] "POST /produit/classification HTTP/1.1" 200 -
+2026-05-09 09:54:17,536 [INFO] 127.0.0.1 - - [09/May/2026 09:54:17] "OPTIONS /produit/regression HTTP/1.1" 200 -
+2026-05-09 09:54:17,552 [INFO] 127.0.0.1 - - [09/May/2026 09:54:17] "POST /produit/regression HTTP/1.1" 200 -
+2026-05-09 09:54:27,107 [INFO] 127.0.0.1 - - [09/May/2026 09:54:27] "OPTIONS /produit/clustering HTTP/1.1" 200 -
+2026-05-09 09:54:27,116 [INFO] 127.0.0.1 - - [09/May/2026 09:54:27] "POST /produit/clustering HTTP/1.1" 200 -
+2026-05-09 09:54:35,788 [INFO] 127.0.0.1 - - [09/May/2026 09:54:35] "GET /health HTTP/1.1" 200 -
+2026-05-09 10:04:05,137 [INFO]   OK loaded: Qualite - Classification
+2026-05-09 10:04:05,219 [INFO]   OK loaded: Qualite - Regression
+2026-05-09 10:04:05,331 [INFO]   OK loaded: Qualite - Clustering
+2026-05-09 10:04:05,333 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-09 10:04:05,334 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-09 10:04:05,335 [INFO]   OK loaded: Finance - KMeans
+2026-05-09 10:04:05,336 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-09 10:04:05,359 [INFO]   OK loaded: Produit - HistGBM
+2026-05-09 10:04:05,376 [INFO]   OK loaded: Produit - XGBoost
+2026-05-09 10:04:05,378 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-09 10:04:05,382 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-09 10:04:05,383 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-09 10:04:05,409 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-09 10:04:05,410 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-09 10:04:05,411 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-09 10:04:05,412 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-09 10:04:05,414 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-09 10:04:05,422 [INFO] ============================================================
+2026-05-09 10:04:05,422 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-09 10:04:05,422 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-09 10:04:05,423 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-09 10:04:05,423 [INFO] Health:   http://localhost:5000/health
+2026-05-09 10:04:05,423 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-09 10:04:05,423 [INFO] Finance:  /audit, /forecast
+2026-05-09 10:04:05,423 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-09 10:04:05,424 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-09 10:04:05,424 [INFO] ============================================================
+2026-05-09 10:04:05,452 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-09 10:04:05,452 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-09 10:04:14,973 [INFO] 127.0.0.1 - - [09/May/2026 10:04:14] "GET /health HTTP/1.1" 200 -
+2026-05-09 10:04:16,593 [INFO] 127.0.0.1 - - [09/May/2026 10:04:16] "OPTIONS /produit/classification HTTP/1.1" 200 -
+2026-05-09 10:04:16,740 [INFO] 127.0.0.1 - - [09/May/2026 10:04:16] "POST /produit/classification HTTP/1.1" 200 -
+2026-05-09 10:04:19,177 [INFO] 127.0.0.1 - - [09/May/2026 10:04:19] "OPTIONS /produit/regression HTTP/1.1" 200 -
+2026-05-09 10:04:19,197 [INFO] 127.0.0.1 - - [09/May/2026 10:04:19] "POST /produit/regression HTTP/1.1" 200 -
+2026-05-09 10:04:21,992 [INFO] 127.0.0.1 - - [09/May/2026 10:04:21] "OPTIONS /produit/clustering HTTP/1.1" 200 -
+2026-05-09 10:04:22,260 [INFO] 127.0.0.1 - - [09/May/2026 10:04:22] "POST /produit/clustering HTTP/1.1" 200 -
+2026-05-09 10:04:48,998 [INFO] 127.0.0.1 - - [09/May/2026 10:04:48] "OPTIONS /produit/regression HTTP/1.1" 200 -
+2026-05-09 10:04:49,019 [INFO] 127.0.0.1 - - [09/May/2026 10:04:49] "POST /produit/regression HTTP/1.1" 200 -
+2026-05-09 10:04:51,600 [INFO] 127.0.0.1 - - [09/May/2026 10:04:51] "OPTIONS /produit/classification HTTP/1.1" 200 -
+2026-05-09 10:04:51,712 [WARNING] [DEGRADATION] produit_clf: accuracy drop 2.1% â€” monitoring closely
+2026-05-09 10:04:51,713 [INFO] 127.0.0.1 - - [09/May/2026 10:04:51] "POST /produit/classification HTTP/1.1" 200 -
+2026-05-09 10:04:52,180 [INFO] 127.0.0.1 - - [09/May/2026 10:04:52] "POST /produit/classification HTTP/1.1" 200 -
+2026-05-09 10:04:53,569 [INFO] 127.0.0.1 - - [09/May/2026 10:04:53] "POST /produit/regression HTTP/1.1" 200 -
+2026-05-09 10:08:34,339 [INFO]   OK loaded: Qualite - Classification
+2026-05-09 10:08:34,408 [INFO]   OK loaded: Qualite - Regression
+2026-05-09 10:08:34,500 [INFO]   OK loaded: Qualite - Clustering
+2026-05-09 10:08:34,501 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-09 10:08:34,502 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-09 10:08:34,503 [INFO]   OK loaded: Finance - KMeans
+2026-05-09 10:08:34,504 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-09 10:08:34,531 [INFO]   OK loaded: Produit - HistGBM
+2026-05-09 10:08:34,554 [INFO]   OK loaded: Produit - XGBoost
+2026-05-09 10:08:34,556 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-09 10:08:34,560 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-09 10:08:34,561 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-09 10:08:34,603 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-09 10:08:34,604 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-09 10:08:34,605 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-09 10:08:34,606 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-09 10:08:34,609 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-09 10:08:34,619 [INFO] ============================================================
+2026-05-09 10:08:34,620 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-09 10:08:34,620 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-09 10:08:34,620 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-09 10:08:34,620 [INFO] Health:   http://localhost:5000/health
+2026-05-09 10:08:34,621 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-09 10:08:34,621 [INFO] Finance:  /audit, /forecast
+2026-05-09 10:08:34,621 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-09 10:08:34,621 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-09 10:08:34,621 [INFO] ============================================================
+2026-05-09 10:08:34,653 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-09 10:08:34,654 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-09 10:11:01,756 [INFO] 127.0.0.1 - - [09/May/2026 10:11:01] "GET /health HTTP/1.1" 200 -
+2026-05-09 10:11:03,404 [INFO] 127.0.0.1 - - [09/May/2026 10:11:03] "OPTIONS /produit/classification HTTP/1.1" 200 -
+2026-05-09 10:11:03,521 [INFO] 127.0.0.1 - - [09/May/2026 10:11:03] "POST /produit/classification HTTP/1.1" 200 -
+2026-05-09 10:11:05,849 [INFO] 127.0.0.1 - - [09/May/2026 10:11:05] "OPTIONS /produit/regression HTTP/1.1" 200 -
+2026-05-09 10:11:05,876 [INFO] 127.0.0.1 - - [09/May/2026 10:11:05] "POST /produit/regression HTTP/1.1" 200 -
+2026-05-09 10:11:07,140 [INFO] 127.0.0.1 - - [09/May/2026 10:11:07] "OPTIONS /produit/clustering HTTP/1.1" 200 -
+2026-05-09 10:11:07,407 [INFO] 127.0.0.1 - - [09/May/2026 10:11:07] "POST /produit/clustering HTTP/1.1" 200 -
+2026-05-09 10:11:19,668 [INFO] 127.0.0.1 - - [09/May/2026 10:11:19] "OPTIONS /produit/regression HTTP/1.1" 200 -
+2026-05-09 10:11:19,682 [INFO] 127.0.0.1 - - [09/May/2026 10:11:19] "POST /produit/regression HTTP/1.1" 200 -
+2026-05-09 10:11:23,990 [INFO] 127.0.0.1 - - [09/May/2026 10:11:23] "POST /produit/regression HTTP/1.1" 200 -
+2026-05-09 10:11:34,513 [INFO] 127.0.0.1 - - [09/May/2026 10:11:34] "OPTIONS /produit/regression HTTP/1.1" 200 -
+2026-05-09 10:11:34,534 [INFO] 127.0.0.1 - - [09/May/2026 10:11:34] "POST /produit/regression HTTP/1.1" 200 -
+2026-05-09 10:11:36,911 [INFO] 127.0.0.1 - - [09/May/2026 10:11:36] "OPTIONS /produit/clustering HTTP/1.1" 200 -
+2026-05-09 10:11:36,925 [INFO] 127.0.0.1 - - [09/May/2026 10:11:36] "POST /produit/clustering HTTP/1.1" 200 -
+2026-05-09 10:11:37,455 [INFO] 127.0.0.1 - - [09/May/2026 10:11:37] "POST /produit/clustering HTTP/1.1" 200 -
+2026-05-09 10:12:56,534 [INFO] 127.0.0.1 - - [09/May/2026 10:12:56] "GET /health HTTP/1.1" 200 -
+2026-05-09 10:18:57,578 [INFO]   OK loaded: Qualite - Classification
+2026-05-09 10:18:57,700 [INFO]   OK loaded: Qualite - Regression
+2026-05-09 10:18:57,833 [INFO]   OK loaded: Qualite - Clustering
+2026-05-09 10:18:57,835 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-09 10:18:57,836 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-09 10:18:57,839 [INFO]   OK loaded: Finance - KMeans
+2026-05-09 10:18:57,841 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-09 10:18:57,866 [INFO]   OK loaded: Produit - HistGBM
+2026-05-09 10:18:57,887 [INFO]   OK loaded: Produit - XGBoost
+2026-05-09 10:18:57,890 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-09 10:18:57,896 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-09 10:18:57,898 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-09 10:18:57,936 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-09 10:18:57,939 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-09 10:18:57,940 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-09 10:18:57,941 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-09 10:18:57,944 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-09 10:18:57,953 [INFO] ============================================================
+2026-05-09 10:18:57,954 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-09 10:18:57,954 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-09 10:18:57,955 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-09 10:18:57,955 [INFO] Health:   http://localhost:5000/health
+2026-05-09 10:18:57,955 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-09 10:18:57,955 [INFO] Finance:  /audit, /forecast
+2026-05-09 10:18:57,956 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-09 10:18:57,956 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-09 10:18:57,956 [INFO] ============================================================
+2026-05-09 10:18:57,999 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-09 10:18:58,000 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-09 10:20:45,853 [INFO] 127.0.0.1 - - [09/May/2026 10:20:45] "GET /health HTTP/1.1" 200 -
+2026-05-09 10:23:55,254 [INFO] 127.0.0.1 - - [09/May/2026 10:23:55] "GET /health HTTP/1.1" 200 -
+2026-05-09 10:23:57,701 [WARNING] [MARKETING DRIFT] Confiance faible: 0.009
+2026-05-09 10:23:57,702 [INFO] [MKT-CLF] prediction=0 confidence=0.009 latency=18.4ms
+2026-05-09 10:23:57,703 [INFO] 127.0.0.1 - - [09/May/2026 10:23:57] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-09 10:24:01,884 [INFO] [MKT-REG] conversion_rate=0.4532 latency=89.1ms
+2026-05-09 10:24:01,886 [INFO] 127.0.0.1 - - [09/May/2026 10:24:01] "POST /marketing/regression HTTP/1.1" 200 -
+2026-05-09 10:24:04,148 [INFO] [MKT-ARIMA] forecast returned 6 months
+2026-05-09 10:24:04,151 [INFO] 127.0.0.1 - - [09/May/2026 10:24:04] "GET /marketing/forecast HTTP/1.1" 200 -
+2026-05-09 10:24:07,687 [INFO] [MKT-CLUST] segment=3 latency=226.6ms
+2026-05-09 10:24:07,688 [INFO] 127.0.0.1 - - [09/May/2026 10:24:07] "POST /marketing/clustering HTTP/1.1" 200 -
+2026-05-09 10:26:15,448 [INFO] 127.0.0.1 - - [09/May/2026 10:26:15] "GET /health HTTP/1.1" 200 -
+2026-05-09 10:26:29,362 [WARNING] [MARKETING DRIFT] Confiance faible: 0.009
+2026-05-09 10:26:29,363 [INFO] [MKT-CLF] prediction=0 confidence=0.009 latency=15.6ms
+2026-05-09 10:26:29,365 [INFO] 127.0.0.1 - - [09/May/2026 10:26:29] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-09 10:26:32,945 [INFO] [MKT-REG] conversion_rate=0.4532 latency=87.2ms
+2026-05-09 10:26:32,947 [INFO] 127.0.0.1 - - [09/May/2026 10:26:32] "POST /marketing/regression HTTP/1.1" 200 -
+2026-05-09 10:26:35,058 [INFO] [MKT-CLUST] segment=3 latency=2.6ms
+2026-05-09 10:26:35,061 [INFO] 127.0.0.1 - - [09/May/2026 10:26:35] "POST /marketing/clustering HTTP/1.1" 200 -
+2026-05-09 10:26:36,255 [INFO] [MKT-ARIMA] forecast returned 6 months
+2026-05-09 10:26:36,257 [INFO] 127.0.0.1 - - [09/May/2026 10:26:36] "GET /marketing/forecast HTTP/1.1" 200 -
+2026-05-09 10:27:09,154 [INFO] 127.0.0.1 - - [09/May/2026 10:27:09] "GET /health HTTP/1.1" 200 -
+2026-05-09 10:27:44,196 [INFO] 127.0.0.1 - - [09/May/2026 10:27:44] "GET /health HTTP/1.1" 200 -
+2026-05-09 10:28:43,335 [INFO] 127.0.0.1 - - [09/May/2026 10:28:43] "GET /health HTTP/1.1" 200 -
+2026-05-09 10:28:58,147 [INFO]   OK loaded: Qualite - Classification
+2026-05-09 10:28:58,225 [INFO]   OK loaded: Qualite - Regression
+2026-05-09 10:28:58,347 [INFO]   OK loaded: Qualite - Clustering
+2026-05-09 10:28:58,349 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-09 10:28:58,349 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-09 10:28:58,351 [INFO]   OK loaded: Finance - KMeans
+2026-05-09 10:28:58,352 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-09 10:28:58,381 [INFO]   OK loaded: Produit - HistGBM
+2026-05-09 10:28:58,399 [INFO]   OK loaded: Produit - XGBoost
+2026-05-09 10:28:58,401 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-09 10:28:58,405 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-09 10:28:58,407 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-09 10:28:58,450 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-09 10:28:58,451 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-09 10:28:58,452 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-09 10:28:58,453 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-09 10:28:58,455 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-09 10:28:58,466 [INFO] ============================================================
+2026-05-09 10:28:58,467 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-09 10:28:58,467 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-09 10:28:58,468 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-09 10:28:58,468 [INFO] Health:   http://localhost:5000/health
+2026-05-09 10:28:58,468 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-09 10:28:58,468 [INFO] Finance:  /audit, /forecast
+2026-05-09 10:28:58,469 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-09 10:28:58,469 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-09 10:28:58,469 [INFO] ============================================================
+2026-05-09 10:28:58,507 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-09 10:28:58,508 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-09 10:34:24,426 [INFO] 127.0.0.1 - - [09/May/2026 10:34:24] "[33mGET /api/health HTTP/1.1[0m" 404 -
+2026-05-09 10:34:25,600 [INFO] 127.0.0.1 - - [09/May/2026 10:34:25] "[33mGET /api/health HTTP/1.1[0m" 404 -
+2026-05-09 10:34:27,387 [INFO] 127.0.0.1 - - [09/May/2026 10:34:27] "[33mPOST /api/marketing/classification HTTP/1.1[0m" 404 -
+2026-05-09 10:34:29,154 [INFO] 127.0.0.1 - - [09/May/2026 10:34:29] "[33mPOST /api/marketing/classification HTTP/1.1[0m" 404 -
+2026-05-09 10:34:31,901 [INFO] 127.0.0.1 - - [09/May/2026 10:34:31] "[33mPOST /api/marketing/regression HTTP/1.1[0m" 404 -
+2026-05-09 10:34:34,598 [INFO] 127.0.0.1 - - [09/May/2026 10:34:34] "[33mPOST /api/marketing/clustering HTTP/1.1[0m" 404 -
+2026-05-09 10:34:35,719 [INFO] 127.0.0.1 - - [09/May/2026 10:34:35] "[33mGET /api/marketing/forecast HTTP/1.1[0m" 404 -
+2026-05-09 10:36:06,381 [INFO] 127.0.0.1 - - [09/May/2026 10:36:06] "[33mGET /api/health HTTP/1.1[0m" 404 -
+2026-05-09 10:37:45,268 [INFO] 127.0.0.1 - - [09/May/2026 10:37:45] "[33mGET /api/health HTTP/1.1[0m" 404 -
+2026-05-09 10:37:47,013 [INFO] 127.0.0.1 - - [09/May/2026 10:37:47] "[33mPOST /api/produit/classification HTTP/1.1[0m" 404 -
+2026-05-09 10:37:50,463 [INFO] 127.0.0.1 - - [09/May/2026 10:37:50] "[33mPOST /api/produit/regression HTTP/1.1[0m" 404 -
+2026-05-09 10:37:52,964 [INFO] 127.0.0.1 - - [09/May/2026 10:37:52] "[33mPOST /api/produit/clustering HTTP/1.1[0m" 404 -
+2026-05-09 10:40:32,139 [INFO]   OK loaded: Qualite - Classification
+2026-05-09 10:40:32,203 [INFO]   OK loaded: Qualite - Regression
+2026-05-09 10:40:32,301 [INFO]   OK loaded: Qualite - Clustering
+2026-05-09 10:40:32,302 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-09 10:40:32,303 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-09 10:40:32,304 [INFO]   OK loaded: Finance - KMeans
+2026-05-09 10:40:32,305 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-09 10:40:32,330 [INFO]   OK loaded: Produit - HistGBM
+2026-05-09 10:40:32,349 [INFO]   OK loaded: Produit - XGBoost
+2026-05-09 10:40:32,351 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-09 10:40:32,356 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-09 10:40:32,358 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-09 10:40:32,398 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-09 10:40:32,399 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-09 10:40:32,400 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-09 10:40:32,401 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-09 10:40:32,403 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-09 10:40:32,413 [INFO] ============================================================
+2026-05-09 10:40:32,414 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-09 10:40:32,414 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-09 10:40:32,415 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-09 10:40:32,415 [INFO] Health:   http://localhost:5000/health
+2026-05-09 10:40:32,415 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-09 10:40:32,416 [INFO] Finance:  /audit, /forecast
+2026-05-09 10:40:32,416 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-09 10:40:32,416 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-09 10:40:32,416 [INFO] ============================================================
+2026-05-09 10:40:32,455 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-09 10:40:32,455 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-09 10:40:55,570 [INFO] 127.0.0.1 - - [09/May/2026 10:40:55] "[33mGET /api/health HTTP/1.1[0m" 404 -
+2026-05-09 10:40:56,977 [INFO] 127.0.0.1 - - [09/May/2026 10:40:56] "[33mPOST /api/produit/classification HTTP/1.1[0m" 404 -
+2026-05-09 10:40:59,420 [INFO] 127.0.0.1 - - [09/May/2026 10:40:59] "[33mPOST /api/produit/regression HTTP/1.1[0m" 404 -
+2026-05-09 10:41:01,137 [INFO] 127.0.0.1 - - [09/May/2026 10:41:01] "[33mPOST /api/produit/clustering HTTP/1.1[0m" 404 -
+2026-05-09 10:42:54,393 [INFO]   OK loaded: Qualite - Classification
+2026-05-09 10:42:54,448 [INFO]   OK loaded: Qualite - Regression
+2026-05-09 10:42:54,546 [INFO]   OK loaded: Qualite - Clustering
+2026-05-09 10:42:54,548 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-09 10:42:54,549 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-09 10:42:54,550 [INFO]   OK loaded: Finance - KMeans
+2026-05-09 10:42:54,551 [INFO]   OK loaded: Finance - Scaler (racine)
+2026-05-09 10:42:54,573 [INFO]   OK loaded: Produit - HistGBM
+2026-05-09 10:42:54,591 [INFO]   OK loaded: Produit - XGBoost
+2026-05-09 10:42:54,593 [INFO]   OK loaded: Produit - Reg Scaler (racine)
+2026-05-09 10:42:54,598 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-09 10:42:54,600 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-09 10:42:54,638 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-09 10:42:54,639 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-09 10:42:54,640 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-09 10:42:54,641 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-09 10:42:54,643 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-09 10:42:54,653 [INFO] ============================================================
+2026-05-09 10:42:54,653 [INFO] EventZilla ML API v4.0 â€” Monitoring Enabled
+2026-05-09 10:42:54,654 [INFO] BASE directory: C:\eventzilla_mlops\flask_ml
+2026-05-09 10:42:54,654 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-09 10:42:54,655 [INFO] Health:   http://localhost:5000/health
+2026-05-09 10:42:54,655 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-09 10:42:54,655 [INFO] Finance:  /audit, /forecast
+2026-05-09 10:42:54,655 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-09 10:42:54,655 [INFO] Marketing:/marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-09 10:42:54,656 [INFO] ============================================================
+2026-05-09 10:42:54,685 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-09 10:42:54,686 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-09 12:28:16,869 [INFO]   OK loaded: Qualite - Classification
+2026-05-09 12:28:17,049 [INFO]   OK loaded: Qualite - Regression
+2026-05-09 12:28:17,398 [INFO]   OK loaded: Qualite - Clustering
+2026-05-09 12:28:17,399 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-09 12:28:17,400 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-09 12:28:17,422 [INFO]   OK loaded: Finance - KMeans
+2026-05-09 12:28:17,423 [INFO]   OK loaded: Finance - Scaler
+2026-05-09 12:28:17,441 [INFO]   OK loaded: Produit - HistGBM
+2026-05-09 12:28:17,475 [INFO]   OK loaded: Produit - XGBoost
+2026-05-09 12:28:17,476 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-09 12:28:17,479 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-09 12:28:17,481 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-09 12:28:17,505 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-09 12:28:17,506 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-09 12:28:17,507 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-09 12:28:17,508 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-09 12:28:17,509 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-09 12:28:17,515 [INFO] ============================================================
+2026-05-09 12:28:17,515 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-09 12:28:17,516 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-09 12:28:17,516 [INFO] Health:   http://localhost:5000/health
+2026-05-09 12:28:17,516 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-09 12:28:17,516 [INFO] Finance:  /audit, /forecast
+2026-05-09 12:28:17,516 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-09 12:28:17,517 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-09 12:28:17,517 [INFO] ============================================================
+2026-05-09 12:28:17,574 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-09 12:28:17,575 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-09 15:03:45,026 [INFO]   OK loaded: Qualite - Classification
+2026-05-09 15:03:45,079 [INFO]   OK loaded: Qualite - Regression
+2026-05-09 15:03:45,166 [INFO]   OK loaded: Qualite - Clustering
+2026-05-09 15:03:45,167 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-09 15:03:45,168 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-09 15:03:45,169 [INFO]   OK loaded: Finance - KMeans
+2026-05-09 15:03:45,171 [INFO]   OK loaded: Finance - Scaler
+2026-05-09 15:03:45,198 [INFO]   OK loaded: Produit - HistGBM
+2026-05-09 15:03:45,216 [INFO]   OK loaded: Produit - XGBoost
+2026-05-09 15:03:45,217 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-09 15:03:45,221 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-09 15:03:45,224 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-09 15:03:45,251 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-09 15:03:45,253 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-09 15:03:45,254 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-09 15:03:45,256 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-09 15:03:45,257 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-09 15:03:45,265 [INFO] ============================================================
+2026-05-09 15:03:45,265 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-09 15:03:45,265 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-09 15:03:45,265 [INFO] Health:   http://localhost:5000/health
+2026-05-09 15:03:45,265 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-09 15:03:45,266 [INFO] Finance:  /audit, /forecast
+2026-05-09 15:03:45,266 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-09 15:03:45,266 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-09 15:03:45,266 [INFO] ============================================================
+2026-05-09 15:03:45,298 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-09 15:03:45,299 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-09 18:39:32,213 [INFO] 127.0.0.1 - - [09/May/2026 18:39:32] "GET /health HTTP/1.1" 200 -
+2026-05-09 18:39:35,835 [WARNING] [DATA QUALITY] Missing feature 'top_lead_type_enc' in marketing_classification
+2026-05-09 18:39:35,836 [WARNING] [DATA QUALITY] Missing feature 'event_type_enc' in marketing_classification
+2026-05-09 18:39:35,837 [WARNING] [DATA QUALITY] Missing feature 'nom_categorie_enc' in marketing_classification
+2026-05-09 18:39:35,838 [WARNING] [DATA QUALITY] Missing feature 'service_type_enc' in marketing_classification
+2026-05-09 18:39:35,838 [WARNING] [DATA QUALITY] Missing feature 'city_enc' in marketing_classification
+2026-05-09 18:39:35,921 [INFO] 127.0.0.1 - - [09/May/2026 18:39:35] "POST /marketing/classification HTTP/1.1" 200 -
+2026-05-09 18:39:40,351 [INFO] 127.0.0.1 - - [09/May/2026 18:39:40] "POST /marketing/forecast HTTP/1.1" 200 -
+2026-05-09 18:39:41,576 [INFO] 127.0.0.1 - - [09/May/2026 18:39:41] "POST /marketing/forecast HTTP/1.1" 200 -
+2026-05-09 19:07:34,755 [INFO]   OK loaded: Qualite - Classification
+2026-05-09 19:07:34,970 [INFO]   OK loaded: Qualite - Regression
+2026-05-09 19:07:35,086 [INFO]   OK loaded: Qualite - Clustering
+2026-05-09 19:07:35,088 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-09 19:07:35,090 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-09 19:07:35,140 [INFO]   OK loaded: Finance - KMeans
+2026-05-09 19:07:35,143 [INFO]   OK loaded: Finance - Scaler
+2026-05-09 19:07:35,185 [INFO]   OK loaded: Produit - HistGBM
+2026-05-09 19:07:35,250 [INFO]   OK loaded: Produit - XGBoost
+2026-05-09 19:07:35,260 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-09 19:07:35,277 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-09 19:07:35,280 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-09 19:07:35,316 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-09 19:07:35,318 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-09 19:07:35,321 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-09 19:07:35,323 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-09 19:07:35,326 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-09 19:07:35,334 [INFO] ============================================================
+2026-05-09 19:07:35,334 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-09 19:07:35,335 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-09 19:07:35,335 [INFO] Health:   http://localhost:5000/health
+2026-05-09 19:07:35,335 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-09 19:07:35,336 [INFO] Finance:  /audit, /forecast
+2026-05-09 19:07:35,336 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-09 19:07:35,336 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-09 19:07:35,336 [INFO] ============================================================
+2026-05-09 19:07:35,386 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.11.100:5000
+2026-05-09 19:07:35,386 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-09 23:39:42,871 [INFO]   OK loaded: Qualite - Classification
+2026-05-09 23:39:42,924 [INFO]   OK loaded: Qualite - Regression
+2026-05-09 23:39:43,007 [INFO]   OK loaded: Qualite - Clustering
+2026-05-09 23:39:43,008 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-09 23:39:43,009 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-09 23:39:43,011 [INFO]   OK loaded: Finance - KMeans
+2026-05-09 23:39:43,012 [INFO]   OK loaded: Finance - Scaler
+2026-05-09 23:39:43,034 [INFO]   OK loaded: Produit - HistGBM
+2026-05-09 23:39:43,051 [INFO]   OK loaded: Produit - XGBoost
+2026-05-09 23:39:43,052 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-09 23:39:43,056 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-09 23:39:43,057 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-09 23:39:43,085 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-09 23:39:43,086 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-09 23:39:43,087 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-09 23:39:43,088 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-09 23:39:43,090 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-09 23:39:43,096 [INFO] ============================================================
+2026-05-09 23:39:43,096 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-09 23:39:43,096 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-09 23:39:43,096 [INFO] Health:   http://localhost:5000/health
+2026-05-09 23:39:43,096 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-09 23:39:43,097 [INFO] Finance:  /audit, /forecast
+2026-05-09 23:39:43,097 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-09 23:39:43,097 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-09 23:39:43,097 [INFO] ============================================================
+2026-05-09 23:39:43,126 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.11:5000
+2026-05-09 23:39:43,127 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-10 06:54:19,412 [INFO]   OK loaded: Qualite - Classification
+2026-05-10 06:54:19,618 [INFO]   OK loaded: Qualite - Regression
+2026-05-10 06:54:19,939 [INFO]   OK loaded: Qualite - Clustering
+2026-05-10 06:54:19,941 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-10 06:54:19,943 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-10 06:54:19,960 [INFO]   OK loaded: Finance - KMeans
+2026-05-10 06:54:19,963 [INFO]   OK loaded: Finance - Scaler
+2026-05-10 06:54:20,008 [INFO]   OK loaded: Produit - HistGBM
+2026-05-10 06:54:20,056 [INFO]   OK loaded: Produit - XGBoost
+2026-05-10 06:54:20,058 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-10 06:54:20,071 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-10 06:54:20,074 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-10 06:54:20,107 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-10 06:54:20,109 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-10 06:54:20,111 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-10 06:54:20,113 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-10 06:54:20,116 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-10 06:54:20,124 [INFO] ============================================================
+2026-05-10 06:54:20,124 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-10 06:54:20,124 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-10 06:54:20,124 [INFO] Health:   http://localhost:5000/health
+2026-05-10 06:54:20,125 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-10 06:54:20,125 [INFO] Finance:  /audit, /forecast
+2026-05-10 06:54:20,125 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-10 06:54:20,125 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-10 06:54:20,125 [INFO] ============================================================
+2026-05-10 06:54:20,178 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.22.193:5000
+2026-05-10 06:54:20,178 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-10 11:52:34,501 [INFO]   OK loaded: Qualite - Classification
+2026-05-10 11:52:34,862 [INFO]   OK loaded: Qualite - Regression
+2026-05-10 11:52:35,394 [INFO]   OK loaded: Qualite - Clustering
+2026-05-10 11:52:35,410 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-10 11:52:35,421 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-10 11:52:35,446 [INFO]   OK loaded: Finance - KMeans
+2026-05-10 11:52:35,458 [INFO]   OK loaded: Finance - Scaler
+2026-05-10 11:52:35,536 [INFO]   OK loaded: Produit - HistGBM
+2026-05-10 11:52:35,618 [INFO]   OK loaded: Produit - XGBoost
+2026-05-10 11:52:35,631 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-10 11:52:35,674 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-10 11:52:35,691 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-10 11:52:35,813 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-10 11:52:35,828 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-10 11:52:35,842 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-10 11:52:35,857 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-10 11:52:35,873 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-10 11:52:35,901 [INFO] ============================================================
+2026-05-10 11:52:35,901 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-10 11:52:35,902 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-10 11:52:35,902 [INFO] Health:   http://localhost:5000/health
+2026-05-10 11:52:35,902 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-10 11:52:35,903 [INFO] Finance:  /audit, /forecast
+2026-05-10 11:52:35,903 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-10 11:52:35,903 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-10 11:52:35,904 [INFO] ============================================================
+2026-05-10 11:52:35,980 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.20.26:5000
+2026-05-10 11:52:35,980 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-10 14:53:36,777 [INFO]   OK loaded: Qualite - Classification
+2026-05-10 14:53:36,984 [INFO]   OK loaded: Qualite - Regression
+2026-05-10 14:53:37,529 [INFO]   OK loaded: Qualite - Clustering
+2026-05-10 14:53:37,532 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-10 14:53:37,534 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-10 14:53:37,568 [INFO]   OK loaded: Finance - KMeans
+2026-05-10 14:53:37,571 [INFO]   OK loaded: Finance - Scaler
+2026-05-10 14:53:37,605 [INFO]   OK loaded: Produit - HistGBM
+2026-05-10 14:53:37,660 [INFO]   OK loaded: Produit - XGBoost
+2026-05-10 14:53:37,662 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-10 14:53:37,676 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-10 14:53:37,679 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-10 14:53:37,717 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-10 14:53:37,719 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-10 14:53:37,720 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-10 14:53:37,722 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-10 14:53:37,724 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-10 14:53:37,732 [INFO] ============================================================
+2026-05-10 14:53:37,732 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-10 14:53:37,732 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-10 14:53:37,733 [INFO] Health:   http://localhost:5000/health
+2026-05-10 14:53:37,733 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-10 14:53:37,733 [INFO] Finance:  /audit, /forecast
+2026-05-10 14:53:37,733 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-10 14:53:37,733 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-10 14:53:37,733 [INFO] ============================================================
+2026-05-10 14:53:37,786 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.20.26:5000
+2026-05-10 14:53:37,787 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-11 09:37:17,832 [INFO]   OK loaded: Qualite - Classification
+2026-05-11 09:37:18,115 [INFO]   OK loaded: Qualite - Regression
+2026-05-11 09:37:18,553 [INFO]   OK loaded: Qualite - Clustering
+2026-05-11 09:37:18,553 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-11 09:37:18,554 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-11 09:37:18,570 [INFO]   OK loaded: Finance - KMeans
+2026-05-11 09:37:18,572 [INFO]   OK loaded: Finance - Scaler
+2026-05-11 09:37:18,603 [INFO]   OK loaded: Produit - HistGBM
+2026-05-11 09:37:18,651 [INFO]   OK loaded: Produit - XGBoost
+2026-05-11 09:37:18,652 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-11 09:37:18,658 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-11 09:37:18,661 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-11 09:37:18,704 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-11 09:37:18,705 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-11 09:37:18,708 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-11 09:37:18,710 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-11 09:37:18,712 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-11 09:37:18,724 [INFO] ============================================================
+2026-05-11 09:37:18,725 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-11 09:37:18,726 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-11 09:37:18,726 [INFO] Health:   http://localhost:5000/health
+2026-05-11 09:37:18,726 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-11 09:37:18,727 [INFO] Finance:  /audit, /forecast
+2026-05-11 09:37:18,727 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-11 09:37:18,728 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-11 09:37:18,728 [INFO] ============================================================
+2026-05-11 09:37:18,792 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.171:5000
+2026-05-11 09:37:18,792 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-11 11:43:25,813 [INFO]   OK loaded: Qualite - Classification
+2026-05-11 11:43:26,022 [INFO]   OK loaded: Qualite - Regression
+2026-05-11 11:43:26,728 [INFO]   OK loaded: Qualite - Clustering
+2026-05-11 11:43:26,758 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-11 11:43:26,777 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-11 11:43:26,845 [INFO]   OK loaded: Finance - KMeans
+2026-05-11 11:43:26,866 [INFO]   OK loaded: Finance - Scaler
+2026-05-11 11:43:26,990 [INFO]   OK loaded: Produit - HistGBM
+2026-05-11 11:43:27,099 [INFO]   OK loaded: Produit - XGBoost
+2026-05-11 11:43:27,109 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-11 11:43:27,130 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-11 11:43:27,140 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-11 11:43:27,186 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-11 11:43:27,198 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-11 11:43:27,210 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-11 11:43:27,222 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-11 11:43:27,235 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-11 11:43:27,253 [INFO] ============================================================
+2026-05-11 11:43:27,253 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-11 11:43:27,253 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-11 11:43:27,253 [INFO] Health:   http://localhost:5000/health
+2026-05-11 11:43:27,253 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-11 11:43:27,254 [INFO] Finance:  /audit, /forecast
+2026-05-11 11:43:27,254 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-11 11:43:27,254 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-11 11:43:27,254 [INFO] ============================================================
+2026-05-11 11:43:27,314 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.171:5000
+2026-05-11 11:43:27,315 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-11 14:09:49,194 [INFO]   OK loaded: Qualite - Classification
+2026-05-11 14:09:49,445 [INFO]   OK loaded: Qualite - Regression
+2026-05-11 14:09:50,191 [INFO]   OK loaded: Qualite - Clustering
+2026-05-11 14:09:50,194 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-11 14:09:50,197 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-11 14:09:50,251 [INFO]   OK loaded: Finance - KMeans
+2026-05-11 14:09:50,271 [INFO]   OK loaded: Finance - Scaler
+2026-05-11 14:09:50,316 [INFO]   OK loaded: Produit - HistGBM
+2026-05-11 14:09:50,376 [INFO]   OK loaded: Produit - XGBoost
+2026-05-11 14:09:50,379 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-11 14:09:50,396 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-11 14:09:50,399 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-11 14:09:50,442 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-11 14:09:50,444 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-11 14:09:50,446 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-11 14:09:50,457 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-11 14:09:50,460 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-11 14:09:50,470 [INFO] ============================================================
+2026-05-11 14:09:50,471 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-11 14:09:50,471 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-11 14:09:50,471 [INFO] Health:   http://localhost:5000/health
+2026-05-11 14:09:50,471 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-11 14:09:50,472 [INFO] Finance:  /audit, /forecast
+2026-05-11 14:09:50,472 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-11 14:09:50,472 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-11 14:09:50,472 [INFO] ============================================================
+2026-05-11 14:09:50,525 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.171:5000
+2026-05-11 14:09:50,525 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-11 14:47:48,431 [INFO]   OK loaded: Qualite - Classification
+2026-05-11 14:47:48,497 [INFO]   OK loaded: Qualite - Regression
+2026-05-11 14:47:48,610 [INFO]   OK loaded: Qualite - Clustering
+2026-05-11 14:47:48,611 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-11 14:47:48,612 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-11 14:47:48,615 [INFO]   OK loaded: Finance - KMeans
+2026-05-11 14:47:48,616 [INFO]   OK loaded: Finance - Scaler
+2026-05-11 14:47:48,642 [INFO]   OK loaded: Produit - HistGBM
+2026-05-11 14:47:48,661 [INFO]   OK loaded: Produit - XGBoost
+2026-05-11 14:47:48,663 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-11 14:47:48,667 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-11 14:47:48,669 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-11 14:47:48,752 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-11 14:47:48,753 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-11 14:47:48,754 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-11 14:47:48,755 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-11 14:47:48,756 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-11 14:47:48,766 [INFO] ============================================================
+2026-05-11 14:47:48,766 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-11 14:47:48,767 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-11 14:47:48,767 [INFO] Health:   http://localhost:5000/health
+2026-05-11 14:47:48,767 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-11 14:47:48,768 [INFO] Finance:  /audit, /forecast
+2026-05-11 14:47:48,768 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-11 14:47:48,768 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-11 14:47:48,769 [INFO] ============================================================
+2026-05-11 14:47:48,796 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.171:5000
+2026-05-11 14:47:48,815 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-12 09:45:30,281 [INFO]   OK loaded: Qualite - Classification
+2026-05-12 09:45:30,401 [INFO]   OK loaded: Qualite - Regression
+2026-05-12 09:45:30,530 [INFO]   OK loaded: Qualite - Clustering
+2026-05-12 09:45:30,532 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-12 09:45:30,532 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-12 09:45:30,535 [INFO]   OK loaded: Finance - KMeans
+2026-05-12 09:45:30,536 [INFO]   OK loaded: Finance - Scaler
+2026-05-12 09:45:30,558 [INFO]   OK loaded: Produit - HistGBM
+2026-05-12 09:45:30,577 [INFO]   OK loaded: Produit - XGBoost
+2026-05-12 09:45:30,579 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-12 09:45:30,585 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-12 09:45:30,587 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-12 09:45:30,627 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-12 09:45:30,629 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-12 09:45:30,630 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-12 09:45:30,632 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-12 09:45:30,635 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-12 09:45:30,645 [INFO] ============================================================
+2026-05-12 09:45:30,645 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-12 09:45:30,646 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-12 09:45:30,646 [INFO] Health:   http://localhost:5000/health
+2026-05-12 09:45:30,646 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-12 09:45:30,647 [INFO] Finance:  /audit, /forecast
+2026-05-12 09:45:30,647 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-12 09:45:30,647 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-12 09:45:30,647 [INFO] ============================================================
+2026-05-12 09:45:30,684 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.194:5000
+2026-05-12 09:45:30,684 [INFO] [33mPress CTRL+C to quit[0m
+2026-05-12 12:25:42,511 [INFO]   OK loaded: Qualite - Classification
+2026-05-12 12:25:42,758 [INFO]   OK loaded: Qualite - Regression
+2026-05-12 12:25:43,348 [INFO]   OK loaded: Qualite - Clustering
+2026-05-12 12:25:43,364 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-12 12:25:43,380 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-12 12:25:43,420 [INFO]   OK loaded: Finance - KMeans
+2026-05-12 12:25:43,438 [INFO]   OK loaded: Finance - Scaler
+2026-05-12 12:25:43,479 [INFO]   OK loaded: Produit - HistGBM
+2026-05-12 12:25:43,617 [INFO]   OK loaded: Produit - XGBoost
+2026-05-12 12:25:43,629 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-12 12:25:43,658 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-12 12:25:43,671 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-12 12:25:43,716 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-12 12:25:43,727 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-12 12:25:43,738 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-12 12:25:43,749 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-12 12:25:43,762 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-12 12:25:43,786 [INFO] ============================================================
+2026-05-12 12:25:43,786 [INFO] EventZilla ML API v4.0 — Monitoring Enabled
+2026-05-12 12:25:43,787 [INFO] Metrics:  http://localhost:5000/metrics
+2026-05-12 12:25:43,787 [INFO] Health:   http://localhost:5000/health
+2026-05-12 12:25:43,787 [INFO] Qualite:  /predict/classification, /predict/regression, /predict/clustering
+2026-05-12 12:25:43,787 [INFO] Finance:  /audit, /forecast
+2026-05-12 12:25:43,788 [INFO] Produit:  /produit/classification, /produit/regression, /produit/clustering
+2026-05-12 12:25:43,788 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-12 12:25:43,788 [INFO] ============================================================
+2026-05-12 12:25:43,844 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.5.194:5000
+2026-05-12 12:25:43,845 [INFO] [33mPress CTRL+C to quit[0m
