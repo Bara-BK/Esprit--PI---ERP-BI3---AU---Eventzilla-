@@ -1,0 +1,32 @@
+@import '../../shared/dashboard.shared.css';
+
+.roi-big { display:flex;align-items:baseline;gap:8px;margin-bottom:12px }
+.roi-num { font-size:52px;font-weight:800;color:#ec4899;letter-spacing:-1px }
+.roi-label { font-size:22px;color:#94a3b8 }
+
+.roi-stats { display:flex;gap:24px;margin-bottom:12px }
+.stat-item { display:flex;flex-direction:column;gap:2px }
+.stat-val { font-size:20px;font-weight:700;color:#0f172a }
+.stat-lbl { font-size:11px;color:#94a3b8 }
+
+.roi-preview {
+  background:#fdf2f8;border:1px solid #fbcfe8;border-radius:9px;
+  padding:10px 14px;font-size:13px;color:#9d174d;margin-bottom:16px;
+}
+
+.score-row { display:flex;align-items:center;gap:10px;margin-bottom:8px }
+.score-bar-bg { flex:1;height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden }
+.score-bar { height:100%;background:linear-gradient(90deg,#ec4899,#8b5cf6);border-radius:4px;transition:width 0.6s }
+.score-val { font-size:13px;font-weight:700;color:#ec4899;min-width:40px;text-align:right }
+
+.prob-section { display:flex;flex-direction:column;gap:6px }
+.prob-bar-bg { height:10px;background:#e2e8f0;border-radius:5px;overflow:hidden }
+.prob-bar { height:100%;border-radius:5px;transition:width 0.6s }
+.prob-high { background:#10b981 }
+.prob-med  { background:#f59e0b }
+.prob-low  { background:#ef4444 }
+
+.logo img {
+  width: 80px;
+  height: auto;
+}

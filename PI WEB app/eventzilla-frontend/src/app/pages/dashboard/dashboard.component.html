@@ -1,0 +1,249 @@
+<app-layout title="Espace Responsable Qualité" subtitle="Évaluation prestataires · Analyse réclamations · Profils"
+  accentColor="#6366f1" [navItems]="navItems" [activeTab]="activeTab" [apiStatus]="apiStatus"
+  [onTabChange]="setTab.bind(this)">
+
+  <div *ngIf="activeTab==='accueil'" class="accueil-wrap">
+    <div class="accueil-hero accueil-anim-0">
+      <div class="accueil-hero-text">
+        <div class="accueil-greeting">🌟 Bienvenue, {{ user?.name || 'Responsable' }}</div>
+        <div class="accueil-date">{{ todayLabel }}</div>
+      </div>
+      <div class="accueil-hero-badge">Qualité & Fiabilité</div>
+    </div>
+
+    <div class="accueil-kpi-row">
+      <div class="accueil-kpi accueil-anim-1" style="--ak:#6366f1;--ak-bg:#e0e7ff">
+        <div class="ak-icon">✅</div>
+        <div class="ak-val" [class.ak-counting]="kpiReady">{{ kpiReady ? '88%' : '0%' }}</div>
+        <div class="ak-label">Taux de fiabilité prestataires</div>
+        <div class="ak-trend up">↑ +3.2% ce mois</div>
+      </div>
+      <div class="accueil-kpi accueil-anim-2" style="--ak:#10b981;--ak-bg:#d1fae5">
+        <div class="ak-icon">🔍</div>
+        <div class="ak-val" [class.ak-counting]="kpiReady">{{ kpiReady ? '142' : '0' }}</div>
+        <div class="ak-label">Évaluations effectuées</div>
+        <div class="ak-trend up">↑ +18 cette semaine</div>
+      </div>
+      <div class="accueil-kpi accueil-anim-3" style="--ak:#f59e0b;--ak-bg:#fef3c7">
+        <div class="ak-icon">⚠️</div>
+        <div class="ak-val" [class.ak-counting]="kpiReady">{{ kpiReady ? '2.4' : '0' }}</div>
+        <div class="ak-label">Gravité moy. réclamations</div>
+        <div class="ak-trend down">↓ -0.3 ce mois</div>
+      </div>
+      <div class="accueil-kpi accueil-anim-4" style="--ak:#8b5cf6;--ak-bg:#ede9fe">
+        <div class="ak-icon">🎯</div>
+        <div class="ak-val" [class.ak-counting]="kpiReady">{{ kpiReady ? '8' : '0' }}</div>
+        <div class="ak-label">Profils prestataires actifs</div>
+        <div class="ak-trend neutral">→ stable</div>
+      </div>
+    </div>
+
+    <div class="accueil-charts-row">
+      <div class="accueil-chart-card accueil-anim-5">
+        <div class="acc-chart-title">📊 Fiabilité par mois</div>
+        <div class="acc-bar-chart">
+          <div class="acc-bar-group" *ngFor="let m of qualiteMonths; let i=index">
+            <div class="acc-bar-track">
+              <div class="acc-bar" [style.height]="kpiReady ? m.val+'%' : '0%'"
+                [style.background]="'linear-gradient(180deg, #6366f1, #8b5cf6)'"
+                [style.transition-delay]="(i*0.08)+'s'"></div>
+            </div>
+            <div class="acc-bar-label">{{ m.label }}</div>
+            <div class="acc-bar-val">{{ m.val }}%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accueil-chart-card accueil-anim-6">
+        <div class="acc-chart-title">🎯 Répartition des profils</div>
+        <div class="acc-donut-wrap">
+          <svg viewBox="0 0 120 120" class="acc-donut" [class.ready]="kpiReady">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#e0e7ff" stroke-width="18" />
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#6366f1" stroke-width="18" stroke-dasharray="120 182"
+              stroke-dashoffset="0" stroke-linecap="round" />
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#8b5cf6" stroke-width="18" stroke-dasharray="60 242"
+              stroke-dashoffset="-120" stroke-linecap="round" />
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#a78bfa" stroke-width="18" stroke-dasharray="40 262"
+              stroke-dashoffset="-180" stroke-linecap="round" />
+            <text x="60" y="55" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">8</text>
+            <text x="60" y="70" text-anchor="middle" font-size="8" fill="#64748b">profils</text>
+          </svg>
+          <div class="acc-legend">
+            <div class="acc-leg-item"><span style="background:#6366f1"></span>Fiables (40%)</div>
+            <div class="acc-leg-item"><span style="background:#8b5cf6"></span>Moyens (25%)</div>
+            <div class="acc-leg-item"><span style="background:#a78bfa"></span>À risque (15%)</div>
+            <div class="acc-leg-item"><span style="background:#e0e7ff"></span>Non évalués (20%)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accueil-chart-card accueil-anim-7">
+        <div class="acc-chart-title">🕒 Activité récente</div>
+        <div class="acc-feed">
+          <div class="acc-feed-item" *ngFor="let e of qualiteEvents; let i=index"
+            [style.animation-delay]="(i*0.12+0.4)+'s'">
+            <div class="acc-feed-dot" [style.background]="e.color"></div>
+            <div class="acc-feed-body">
+              <div class="acc-feed-title">{{ e.title }}</div>
+              <div class="acc-feed-time">{{ e.time }}</div>
+            </div>
+            <span class="acc-feed-badge" [style.background]="e.color+'22'" [style.color]="e.color">{{ e.tag }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab==='classification'">
+    <div class="card">
+      <div class="card-title">🔍 Évaluation de Fiabilité Prestataire</div>
+      <div class="card-subtitle">Ce prestataire est-il fiable pour votre événement ? · Fiabilité 88%</div>
+
+      <div class="form-grid">
+        <div class="field"><label>Taux de réclamations passées</label>
+          <input type="number" step="0.01" [(ngModel)]="clf.taux_reclamation_hist" />
+        </div>
+        <div class="field"><label>Taux d'acceptation des missions</label>
+          <input type="number" step="0.01" [(ngModel)]="clf.taux_acceptation_prest" />
+        </div>
+        <div class="field"><label>Taux d'annulations passées</label>
+          <input type="number" step="0.01" [(ngModel)]="clf.taux_annulation_hist" />
+        </div>
+        <div class="field"><label>Nombre total de réservations</label>
+          <input type="number" [(ngModel)]="clf.nb_reservations_total" />
+        </div>
+        <div class="field"><label>Score de qualité global</label>
+          <input type="number" step="0.01" [(ngModel)]="clf.qualite_score" />
+        </div>
+        <div class="field"><label>Mois d'activité (1–12)</label>
+          <input type="number" [(ngModel)]="clf.month" />
+        </div>
+        <div class="field"><label>Trimestre (1–4)</label>
+          <input type="number" [(ngModel)]="clf.quarter" />
+        </div>
+      </div>
+
+      <button class="btn-primary" (click)="predictClassification()" [disabled]="clfLoading">
+        <span class="spinning" *ngIf="clfLoading">↻</span>
+        {{ clfLoading ? 'Évaluation en cours...' : '🔍 Évaluer le Prestataire' }}
+      </button>
+
+      <div class="result-box" *ngIf="clfResult && !clfResult.error">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <span class="badge" [class.badge-success]="clfResult.prestataire_fiable===1"
+            [class.badge-danger]="clfResult.prestataire_fiable===0">
+            {{ clfResult.label }}
+          </span>
+          <span style="font-size:13px;color:#64748b">Niveau de confiance : <strong style="color:#0f172a">{{
+              (clfResult.probability * 100).toFixed(1) }}%</strong></span>
+        </div>
+      </div>
+      <div class="result-box result-error" *ngIf="clfResult?.error">❌ {{ clfResult.error }}</div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab==='regression'">
+    <div class="card">
+      <div class="card-title">📋 Analyse de Gravité des Réclamations</div>
+      <div class="card-subtitle">Évaluez l'impact d'une réclamation sur votre activité · Précision 85%</div>
+
+      <div class="form-grid">
+        <div class="field"><label>Taux de réclamations passées</label>
+          <input type="number" step="0.01" [(ngModel)]="reg.taux_reclamation_hist" />
+        </div>
+        <div class="field"><label>Taux d'acceptation des missions</label>
+          <input type="number" step="0.01" [(ngModel)]="reg.taux_acceptation_prest" />
+        </div>
+        <div class="field"><label>Taux d'annulations passées</label>
+          <input type="number" step="0.01" [(ngModel)]="reg.taux_annulation_hist" />
+        </div>
+        <div class="field"><label>Nombre total de réservations</label>
+          <input type="number" [(ngModel)]="reg.nb_reservations_total" />
+        </div>
+        <div class="field"><label>Score de qualité global</label>
+          <input type="number" step="0.01" [(ngModel)]="reg.qualite_score" />
+        </div>
+        <div class="field"><label>Réservations confirmées</label>
+          <input type="number" [(ngModel)]="reg.bookedcount" />
+        </div>
+        <div class="field"><label>Mois d'activité (1–12)</label>
+          <input type="number" [(ngModel)]="reg.month" />
+        </div>
+        <div class="field"><label>Trimestre (1–4)</label>
+          <input type="number" [(ngModel)]="reg.quarter" />
+        </div>
+      </div>
+
+      <button class="btn-primary" (click)="predictRegression()" [disabled]="regLoading">
+        <span class="spinning" *ngIf="regLoading">↻</span>
+        {{ regLoading ? 'Analyse en cours...' : '📋 Analyser la Réclamation' }}
+      </button>
+
+      <div class="result-box" *ngIf="regResult && !regResult.error">
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:10px">
+          <span style="font-size:48px;font-weight:800;color:#6366f1;letter-spacing:-1px">{{
+            regResult.gravite_reclamation }}</span>
+          <span style="font-size:20px;color:#94a3b8">/ 5</span>
+        </div>
+        <span class="badge badge-warning">Niveau : {{ regResult.niveau_gravite }}</span>
+      </div>
+      <div class="result-box result-error" *ngIf="regResult?.error">❌ {{ regResult.error }}</div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab==='clustering'">
+    <div class="card">
+      <div class="card-title">🎯 Identification du Profil Prestataire</div>
+      <div class="card-subtitle">Classez votre prestataire parmi 8 profils métier · 8 profils identifiés</div>
+
+      <div class="form-grid">
+        <div class="field"><label>Note client (1–5)</label>
+          <input type="number" step="0.1" [(ngModel)]="clust.rating" />
+        </div>
+        <div class="field"><label>Réclamation résolue (Oui=1 / Non=0)</label>
+          <input type="number" [(ngModel)]="clust.is_resolue" />
+        </div>
+        <div class="field"><label>Délai de résolution (jours)</label>
+          <input type="number" [(ngModel)]="clust.delai_resolution" />
+        </div>
+        <div class="field"><label>Réservation annulée (Oui=1 / Non=0)</label>
+          <input type="number" [(ngModel)]="clust.is_annulee" />
+        </div>
+        <div class="field"><label>Mission acceptée (Oui=1 / Non=0)</label>
+          <input type="number" [(ngModel)]="clust.is_acceptee" />
+        </div>
+        <div class="field"><label>Score de qualité global</label>
+          <input type="number" step="0.01" [(ngModel)]="clust.qualite_score" />
+        </div>
+        <div class="field"><label>Taux d'acceptation des missions</label>
+          <input type="number" step="0.01" [(ngModel)]="clust.taux_acceptation_prest" />
+        </div>
+      </div>
+
+      <button class="btn-primary" (click)="predictClustering()" [disabled]="clustLoading">
+        <span class="spinning" *ngIf="clustLoading">↻</span>
+        {{ clustLoading ? 'Identification...' : '🎯 Identifier le Profil' }}
+      </button>
+
+      <div class="result-box" *ngIf="clustResult && !clustResult.error">
+        <span class="badge badge-purple" style="font-size:14px;padding:8px 20px">{{ clustResult.segment }}</span>
+        <div style="margin-top:12px;font-size:13px;color:#64748b">Profil n°{{ clustResult.cluster }}</div>
+      </div>
+      <div class="result-box result-error" *ngIf="clustResult?.error">❌ {{ clustResult.error }}</div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab==='powerbi'">
+    <div class="powerbi-wrapper powerbi-fullwidth">
+      <div class="powerbi-header">
+        <div class="powerbi-header-left">
+          <span class="powerbi-badge">📊 Microsoft Power BI</span>
+          <span class="powerbi-subtitle">Tableau de Bord Qualité — Analyse interactive</span>
+        </div>
+        <a href="https://app.fabric.microsoft.com" target="_blank" class="powerbi-open-btn">🔗 Plein écran</a>
+      </div>
+      <iframe [src]="powerBIUrl" frameborder="0" allowFullScreen="true" class="powerbi-frame"></iframe>
+    </div>
+  </div>
+
+</app-layout>

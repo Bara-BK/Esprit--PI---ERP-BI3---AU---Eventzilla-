@@ -1,0 +1,372 @@
+<app-layout title="Espace Responsable Produit" subtitle="Réservations · Tarification · Segments de marché"
+  accentColor="#f59e0b" [navItems]="navItems" [activeTab]="activeTab" [apiStatus]="apiStatus"
+  [onTabChange]="setTab.bind(this)">
+
+  <div *ngIf="activeTab==='accueil'" class="accueil-wrap">
+
+    <div class="accueil-hero accueil-anim-0">
+      <div class="accueil-hero-text">
+        <div class="accueil-greeting">🛒 Bienvenue, {{ user?.name }}</div>
+        <div class="accueil-date">{{ todayLabel }}</div>
+      </div>
+      <div class="accueil-hero-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706)">Produit & Réservations
+      </div>
+    </div>
+
+    <div class="accueil-kpi-row">
+      <div class="accueil-kpi accueil-anim-1" style="--ak:#f59e0b;--ak-bg:#fef3c7">
+        <div class="ak-icon">✅</div>
+        <div class="ak-val" [class.ak-counting]="kpiReady">{{ kpiReady ? '73%' : '0%' }}</div>
+        <div class="ak-label">Taux de confirmation</div>
+        <div class="ak-trend up">↑ +4% ce mois</div>
+      </div>
+      <div class="accueil-kpi accueil-anim-2" style="--ak:#10b981;--ak-bg:#d1fae5">
+        <div class="ak-icon">📦</div>
+        <div class="ak-val" [class.ak-counting]="kpiReady">{{ kpiReady ? '2.1K' : '0' }}</div>
+        <div class="ak-label">Réservations ce mois</div>
+        <div class="ak-trend up">↑ +280 vs dernier</div>
+      </div>
+      <div class="accueil-kpi accueil-anim-3" style="--ak:#6366f1;--ak-bg:#e0e7ff">
+        <div class="ak-icon">💰</div>
+        <div class="ak-val" [class.ak-counting]="kpiReady">{{ kpiReady ? '1850' : '0' }}</div>
+        <div class="ak-label">Prix moyen service (TND)</div>
+        <div class="ak-trend neutral">→ stable</div>
+      </div>
+      <div class="accueil-kpi accueil-anim-4" style="--ak:#ec4899;--ak-bg:#fce7f3">
+        <div class="ak-icon">🎯</div>
+        <div class="ak-val" [class.ak-counting]="kpiReady">{{ kpiReady ? '3' : '0' }}</div>
+        <div class="ak-label">Segments de marché</div>
+        <div class="ak-trend neutral">→ Premium, Std, Budget</div>
+      </div>
+    </div>
+
+    <div class="accueil-charts-row">
+
+      <div class="accueil-chart-card accueil-anim-5">
+        <div class="acc-chart-title">📊 Réservations par type d'événement</div>
+        <div class="acc-bar-chart">
+          <div class="acc-bar-group" *ngFor="let e of produitEvents; let i=index">
+            <div class="acc-bar-track">
+              <div class="acc-bar" [style.height]="kpiReady ? e.val+'%' : '0%'"
+                [style.background]="'linear-gradient(180deg,#f59e0b,#d97706)'" [style.transition-delay]="(i*0.08)+'s'">
+              </div>
+            </div>
+            <div class="acc-bar-label">{{ e.label }}</div>
+            <div class="acc-bar-val">{{ e.val }}%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accueil-chart-card accueil-anim-6">
+        <div class="acc-chart-title">🎯 Segments de marché</div>
+        <div class="acc-donut-wrap">
+          <svg viewBox="0 0 120 120" class="acc-donut" [class.ready]="kpiReady">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#fef3c7" stroke-width="18" />
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#f59e0b" stroke-width="18" stroke-dasharray="150 152"
+              stroke-dashoffset="0" stroke-linecap="round" />
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#6366f1" stroke-width="18" stroke-dasharray="90 212"
+              stroke-dashoffset="-150" stroke-linecap="round" />
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#10b981" stroke-width="18" stroke-dasharray="62 240"
+              stroke-dashoffset="-240" stroke-linecap="round" />
+            <text x="60" y="55" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">73%</text>
+            <text x="60" y="68" text-anchor="middle" font-size="7" fill="#64748b">confirmés</text>
+          </svg>
+          <div class="acc-legend">
+            <div class="acc-leg-item"><span style="background:#f59e0b"></span>Standard (49%)</div>
+            <div class="acc-leg-item"><span style="background:#6366f1"></span>Premium (30%)</div>
+            <div class="acc-leg-item"><span style="background:#10b981"></span>Budget (21%)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accueil-chart-card accueil-anim-7">
+        <div class="acc-chart-title">🕒 Activité récente</div>
+        <div class="acc-feed">
+          <div class="acc-feed-item" *ngFor="let e of produitFeed; let i=index"
+            [style.animation-delay]="(i*0.1+0.5)+'s'">
+            <div class="acc-feed-dot" [style.background]="e.color"></div>
+            <div class="acc-feed-body">
+              <div class="acc-feed-title">{{ e.title }}</div>
+              <div class="acc-feed-time">{{ e.time }}</div>
+            </div>
+            <span class="acc-feed-badge" [style.background]="e.color+'22'" [style.color]="e.color">{{ e.tag }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div *ngIf="activeTab==='classification'">
+    <div class="card">
+      <div class="card-title">✅ Prédiction de Confirmation de Réservation</div>
+      <div class="card-subtitle">Cette réservation sera-t-elle confirmée ? · MLOps v2 Pipeline</div>
+
+      <div class="form-grid">
+        <div class="field"><label>Booked Count</label><input type="number" [(ngModel)]="form.bookedcount" /></div>
+        <div class="field"><label>Capacity</label><input type="number" [(ngModel)]="form.capacity" /></div>
+        <div class="field"><label>Ticket Price (TND)</label><input type="number" step="0.01"
+            [(ngModel)]="form.ticket_price" /></div>
+        <div class="field"><label>Budget (TND)</label><input type="number" step="100" [(ngModel)]="form.budget" /></div>
+        <div class="field"><label>Month</label>
+          <select [(ngModel)]="form.month">
+            <option *ngFor="let m of MONTHS" [value]="m.value">{{ m.label }}</option>
+          </select>
+        </div>
+        <div class="field"><label>Quarter</label><input type="number" min="1" max="4" [(ngModel)]="form.quarter" />
+        </div>
+        <div class="field"><label>Year</label><input type="number" [(ngModel)]="form.year" /></div>
+        <div class="field"><label>Avg Provider Rating (1–5)</label><input type="number" min="1" max="5" step="0.1"
+            [(ngModel)]="form.avg_provider_rating" /></div>
+        <div class="field"><label>Avg Resolution Days</label><input type="number" step="0.5"
+            [(ngModel)]="form.avg_resolution_days" /></div>
+        <div class="field"><label>Service Type</label>
+          <select [(ngModel)]="form.service_type_enc">
+            <option *ngFor="let s of SERVICE_TYPES" [value]="s.value">{{ s.label }}</option>
+          </select>
+        </div>
+        <div class="field"><label>City</label>
+          <select [(ngModel)]="form.city_enc">
+            <option *ngFor="let c of CITIES" [value]="c.value">{{ c.label }}</option>
+          </select>
+        </div>
+        <div class="field"><label>Event Type</label>
+          <select [(ngModel)]="form.event_type_enc">
+            <option *ngFor="let e of EVENT_TYPES" [value]="e.value">{{ e.label }}</option>
+          </select>
+        </div>
+        <div class="field"><label>Subcategory</label>
+          <select [(ngModel)]="form.subcategory_enc">
+            <option *ngFor="let s of SUBCATEGORIES" [value]="s.value">{{ s.label }}</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary" (click)="predictClassification()" [disabled]="clfLoading" style="--accent:#f59e0b">
+        <span class="spinning" *ngIf="clfLoading">↻</span>
+        {{ clfLoading ? 'Analyse en cours...' : '🎯 Predict Confirmation Risk' }}
+      </button>
+
+      <div class="result-box" *ngIf="clfResult && !clfResult.error" style="--accent:#f59e0b">
+        <div style="font-size:18px; color:#1e293b; font-weight:700; margin-bottom:8px">
+          🛡️ {{ clfResult.status_business }}
+        </div>
+
+        <div style="font-size:14px; color:#475569; margin-bottom:16px">
+          <b>Conseil IA :</b> {{ clfResult.recommendation }}
+        </div>
+
+        <div style="display:flex; gap:16px; align-items:center; margin-bottom:20px">
+          <div style="flex:1">
+            <div style="font-size:11px; color:#64748b; text-transform:uppercase; margin-bottom:4px">Confiance de
+              Confirmation</div>
+            <div class="progress-bar" style="height:8px; background:#e2e8f0; border-radius:4px; overflow:hidden">
+              <div [style.width.%]="clfResult.probability * 100"
+                [style.background]="clfResult.probability > 0.75 ? '#10b981' : (clfResult.probability > 0.45 ? '#f59e0b' : '#ef4444')"
+                style="height:100%; transition: width 1s ease-in-out"></div>
+            </div>
+          </div>
+          <div style="font-size:24px; font-weight:700; color:#1e293b">
+            {{ (clfResult.probability * 100).toFixed(0) }}%
+          </div>
+        </div>
+
+        <details style="margin-top:16px; border-top:1px solid #e2e8f0; padding-top:12px">
+          <summary style="font-size:12px; color:#94a3b8; cursor:pointer">📊 Métriques Techniques (Expert Only)</summary>
+          <div style="font-size:11px; color:#94a3b8; margin-top:8px">
+            Statut Brut: {{ clfResult.label }} ·
+            KPI M21: {{ clfResult.kpi_m21 }} ·
+            Risk Score: {{ clfResult.risk_score }} ·
+            Model: {{ clfResult.model }}
+          </div>
+        </details>
+      </div>
+
+      <div class="result-box result-error" *ngIf="clfResult?.error">❌ {{ clfResult.error }}</div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab==='regression'">
+    <div class="card">
+      <div class="card-title">💰 Estimation du Prix de Service Optimal</div>
+      <div class="card-subtitle">Quel prix proposer pour ce service ? · MLOps v2 Pipeline</div>
+
+      <div class="form-grid">
+        <div class="field"><label>Booked Count</label><input type="number" [(ngModel)]="form.bookedcount" /></div>
+        <div class="field"><label>Capacity</label><input type="number" [(ngModel)]="form.capacity" /></div>
+        <div class="field"><label>Ticket Price (TND)</label><input type="number" step="0.01"
+            [(ngModel)]="form.ticket_price" /></div>
+        <div class="field"><label>Budget (TND)</label><input type="number" step="100" [(ngModel)]="form.budget" /></div>
+        <div class="field"><label>Month</label>
+          <select [(ngModel)]="form.month">
+            <option *ngFor="let m of MONTHS" [value]="m.value">{{ m.label }}</option>
+          </select>
+        </div>
+        <div class="field"><label>Quarter</label><input type="number" min="1" max="4" [(ngModel)]="form.quarter" />
+        </div>
+        <div class="field"><label>Year</label><input type="number" [(ngModel)]="form.year" /></div>
+        <div class="field"><label>Avg Provider Rating (1–5)</label><input type="number" min="1" max="5" step="0.1"
+            [(ngModel)]="form.avg_provider_rating" /></div>
+        <div class="field"><label>Avg Resolution Days</label><input type="number" step="0.5"
+            [(ngModel)]="form.avg_resolution_days" /></div>
+        <div class="field"><label>Service Type</label>
+          <select [(ngModel)]="form.service_type_enc">
+            <option *ngFor="let s of SERVICE_TYPES" [value]="s.value">{{ s.label }}</option>
+          </select>
+        </div>
+        <div class="field"><label>City</label>
+          <select [(ngModel)]="form.city_enc">
+            <option *ngFor="let c of CITIES" [value]="c.value">{{ c.label }}</option>
+          </select>
+        </div>
+        <div class="field"><label>Event Type</label>
+          <select [(ngModel)]="form.event_type_enc">
+            <option *ngFor="let e of EVENT_TYPES" [value]="e.value">{{ e.label }}</option>
+          </select>
+        </div>
+        <div class="field"><label>Subcategory</label>
+          <select [(ngModel)]="form.subcategory_enc">
+            <option *ngFor="let s of SUBCATEGORIES" [value]="s.value">{{ s.label }}</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary" (click)="predictRegression()" [disabled]="regLoading" style="--accent:#f59e0b">
+        <span class="spinning" *ngIf="regLoading">↻</span>
+        {{ regLoading ? 'Calcul en cours...' : '💰 Predict Service Price' }}
+      </button>
+
+      <div class="result-box" *ngIf="regResult && !regResult.error" style="--accent:#f59e0b">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:12px">
+          <div>
+            <div style="font-size:11px; color:#64748b; text-transform:uppercase; margin-bottom:4px">Estimation de Prix
+              Suggérée</div>
+            <div style="font-size:32px; font-weight:800; color:#1e293b">
+              {{ regResult.predicted_price_tnd | number:'1.0-0' }} <span
+                style="font-size:16px; color:#94a3b8">TND</span>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <span class="badge badge-success" style="font-size:12px; padding:6px 16px">
+              🎯 {{ regResult.market_position || 'Prix Optimal' }}
+            </span>
+          </div>
+        </div>
+
+        <div
+          style="font-size:14px; color:#475569; padding:12px; background:#f8fafc; border-radius:8px; border-left:4px solid #f59e0b">
+          <b>Stratégie :</b> {{ regResult.strategy || 'Ajuster selon la qualité du prestataire.' }}
+        </div>
+
+        <details style="margin-top:20px; border-top:1px solid #e2e8f0; padding-top:12px">
+          <summary style="font-size:12px; color:#94a3b8; cursor:pointer">📊 Métriques de Précision (Expert Only)
+          </summary>
+          <div style="font-size:11px; color:#94a3b8; margin-top:8px">
+            Confiance (R²): {{ regResult.r2 }} ·
+            Marge d'Erreur: {{ regResult.rmse_tnd }} TND ·
+            Source: {{ regResult.model }}
+          </div>
+        </details>
+      </div>
+
+      <div class="result-box result-error" *ngIf="regResult?.error">❌ {{ regResult.error }}</div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab==='clustering'">
+    <div class="card">
+      <div class="card-title">🎯 Identification du Segment de Marché</div>
+      <div class="card-subtitle">À quel segment appartient cet événement ? · MLOps v2 Pipeline</div>
+
+      <div class="form-grid">
+        <div class="field"><label>Booked Count</label><input type="number" [(ngModel)]="form.bookedcount" /></div>
+        <div class="field"><label>Capacity</label><input type="number" [(ngModel)]="form.capacity" /></div>
+        <div class="field"><label>Ticket Price (TND)</label><input type="number" step="0.01"
+            [(ngModel)]="form.ticket_price" /></div>
+        <div class="field"><label>Budget (TND)</label><input type="number" step="100" [(ngModel)]="form.budget" /></div>
+        <div class="field"><label>Month</label>
+          <select [(ngModel)]="form.month">
+            <option *ngFor="let m of MONTHS" [value]="m.value">{{ m.label }}</option>
+          </select>
+        </div>
+        <div class="field"><label>Quarter</label><input type="number" min="1" max="4" [(ngModel)]="form.quarter" />
+        </div>
+        <div class="field"><label>Year</label><input type="number" [(ngModel)]="form.year" /></div>
+        <div class="field"><label>Avg Provider Rating (1–5)</label><input type="number" min="1" max="5" step="0.1"
+            [(ngModel)]="form.avg_provider_rating" /></div>
+        <div class="field"><label>Avg Resolution Days</label><input type="number" step="0.5"
+            [(ngModel)]="form.avg_resolution_days" /></div>
+        <div class="field"><label>Service Type</label>
+          <select [(ngModel)]="form.service_type_enc">
+            <option *ngFor="let s of SERVICE_TYPES" [value]="s.value">{{ s.label }}</option>
+          </select>
+        </div>
+        <div class="field"><label>City</label>
+          <select [(ngModel)]="form.city_enc">
+            <option *ngFor="let c of CITIES" [value]="c.value">{{ c.label }}</option>
+          </select>
+        </div>
+        <div class="field"><label>Event Type</label>
+          <select [(ngModel)]="form.event_type_enc">
+            <option *ngFor="let e of EVENT_TYPES" [value]="e.value">{{ e.label }}</option>
+          </select>
+        </div>
+        <div class="field"><label>Subcategory</label>
+          <select [(ngModel)]="form.subcategory_enc">
+            <option *ngFor="let s of SUBCATEGORIES" [value]="s.value">{{ s.label }}</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary" (click)="predictClustering()" [disabled]="clustLoading" style="--accent:#f59e0b">
+        <span class="spinning" *ngIf="clustLoading">↻</span>
+        {{ clustLoading ? 'Identification...' : '🔍 Assign Segment' }}
+      </button>
+
+      <div class="result-box" *ngIf="clustResult && !clustResult.error" style="--accent:#f59e0b">
+        <div style="font-size:18px; color:#1e293b; font-weight:700; margin-bottom:8px">
+          🎯 Profil Client : {{ clustResult.segment_label }}
+        </div>
+
+        <div *ngIf="clustResult.profile" style="font-size:14px; color:#64748b; margin-bottom:16px; font-style:italic">
+          Caractéristiques : {{ clustResult.profile }}
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center; margin-bottom:20px">
+          <span class="badge" [class.badge-success]="clustResult.anomaly_label !== -1"
+            [class.badge-danger]="clustResult.anomaly_label === -1" style="font-size:12px; padding:4px 12px">
+            {{ clustResult.anomaly_label === -1 ? '⚠️ Réservation Atypique' : '✅ Comportement Habituel' }}
+          </span>
+          <span class="badge badge-info" style="font-size:12px; padding:4px 12px">
+            Indice de Fiabilité : {{ (clustResult.gmm_probability * 100).toFixed(0) }}%
+          </span>
+        </div>
+
+        <details style="margin-top:16px; border-top:1px solid #e2e8f0; padding-top:12px">
+          <summary style="font-size:12px; color:#94a3b8; cursor:pointer">📊 Données techniques (Expert Only)</summary>
+          <div style="font-size:11px; color:#94a3b8; margin-top:8px">
+            KMeans Cluster: {{ clustResult.kmeans_cluster }} ·
+            GMM Prob: {{ (clustResult.gmm_probability*100).toFixed(1) }}% ·
+            Anomaly Score: {{ clustResult.anomaly_score }} ·
+            Model: {{ clustResult.model }}
+          </div>
+        </details>
+      </div>
+      <div class="result-box result-error" *ngIf="clustResult?.error">❌ {{ clustResult.error }}</div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab==='powerbi'">
+    <div class="powerbi-wrapper powerbi-fullwidth">
+      <div class="powerbi-header">
+        <div class="powerbi-header-left">
+          <span class="powerbi-badge">📊 Microsoft Power BI</span>
+          <span class="powerbi-subtitle">Tableau de Bord Produit — Analyse interactive</span>
+        </div>
+        <a href="https://app.fabric.microsoft.com" target="_blank" class="powerbi-open-btn">🔗 Plein écran</a>
+      </div>
+      <iframe [src]="powerBIUrl" frameborder="0" allowFullScreen="true" class="powerbi-frame"></iframe>
+    </div>
+  </div>
+
+</app-layout>

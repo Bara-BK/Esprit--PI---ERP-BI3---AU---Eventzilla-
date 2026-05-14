@@ -1,0 +1,187 @@
+<app-layout title="Espace Responsable Finance" subtitle="Analyse ROI · Prévisions de chiffre d'affaires"
+  accentColor="#10b981" [navItems]="navItems" [activeTab]="activeTab" [apiStatus]="apiStatus"
+  [onTabChange]="setTab.bind(this)">
+
+  <div *ngIf="activeTab==='accueil'" class="accueil-wrap">
+
+    <div class="accueil-hero accueil-anim-0">
+      <div class="accueil-hero-text">
+        <div class="accueil-greeting">💰 Bienvenue, {{ user?.name }}</div>
+        <div class="accueil-date">{{ todayLabel }}</div>
+      </div>
+      <div class="accueil-hero-badge" style="background:linear-gradient(135deg,#10b981,#059669)">Finance & ROI</div>
+    </div>
+
+    <div class="accueil-kpi-row">
+      <div class="accueil-kpi accueil-anim-1" style="--ak:#10b981;--ak-bg:#d1fae5">
+        <div class="ak-icon">💹</div>
+        <div class="ak-val" [class.ak-counting]="kpiReady">{{ kpiReady ? '4.7x' : '0x' }}</div>
+        <div class="ak-label">ROI moyen campagnes</div>
+        <div class="ak-trend up">↑ +0.8x ce trimestre</div>
+      </div>
+      <div class="accueil-kpi accueil-anim-2" style="--ak:#3b82f6;--ak-bg:#dbeafe">
+        <div class="ak-icon">📈</div>
+        <div class="ak-val" [class.ak-counting]="kpiReady">{{ kpiReady ? '284K' : '0' }}</div>
+        <div class="ak-label">CA prévisionnel (TND)</div>
+        <div class="ak-trend up">↑ +12% vs N-1</div>
+      </div>
+      <div class="accueil-kpi accueil-anim-3" style="--ak:#f59e0b;--ak-bg:#fef3c7">
+        <div class="ak-icon">💸</div>
+        <div class="ak-val" [class.ak-counting]="kpiReady">{{ kpiReady ? '48K' : '0' }}</div>
+        <div class="ak-label">Budget marketing (TND)</div>
+        <div class="ak-trend neutral">→ dans l'objectif</div>
+      </div>
+      <div class="accueil-kpi accueil-anim-4" style="--ak:#6366f1;--ak-bg:#e0e7ff">
+        <div class="ak-icon">🏆</div>
+        <div class="ak-val" [class.ak-counting]="kpiReady">{{ kpiReady ? '91%' : '0%' }}</div>
+        <div class="ak-label">Taux d'objectif atteint</div>
+        <div class="ak-trend up">↑ +5% ce mois</div>
+      </div>
+    </div>
+
+    <div class="accueil-charts-row">
+
+      <div class="accueil-chart-card accueil-anim-5" style="flex:2">
+        <div class="acc-chart-title">📈 Évolution du Chiffre d'Affaires</div>
+        <div class="acc-line-chart">
+          <svg viewBox="0 0 400 130" preserveAspectRatio="none" class="acc-svg-line" [class.ready]="kpiReady">
+            <defs>
+              <linearGradient id="finGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.3" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M0,110 C40,90 80,70 120,60 C160,50 200,45 240,38 C280,31 320,25 360,18 L360,130 L0,130 Z"
+              fill="url(#finGrad)" class="acc-area" />
+            <path d="M0,110 C40,90 80,70 120,60 C160,50 200,45 240,38 C280,31 320,25 360,18" fill="none"
+              stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="acc-line-path" />
+            <circle cx="0" cy="110" r="4" fill="#10b981" class="acc-dot" />
+            <circle cx="72" cy="70" r="4" fill="#10b981" class="acc-dot" />
+            <circle cx="144" cy="58" r="4" fill="#10b981" class="acc-dot" />
+            <circle cx="216" cy="42" r="4" fill="#10b981" class="acc-dot" />
+            <circle cx="288" cy="30" r="4" fill="#10b981" class="acc-dot" />
+            <circle cx="360" cy="18" r="4" fill="#10b981" class="acc-dot" />
+          </svg>
+          <div class="acc-line-labels">
+            <span *ngFor="let m of finMonths">{{ m }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accueil-chart-card accueil-anim-6">
+        <div class="acc-chart-title">💹 Segments ROI</div>
+        <div class="acc-donut-wrap">
+          <svg viewBox="0 0 120 120" class="acc-donut" [class.ready]="kpiReady">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#d1fae5" stroke-width="18" />
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#10b981" stroke-width="18" stroke-dasharray="145 157"
+              stroke-dashoffset="0" stroke-linecap="round" />
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#f59e0b" stroke-width="18" stroke-dasharray="75 227"
+              stroke-dashoffset="-145" stroke-linecap="round" />
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#ef4444" stroke-width="18" stroke-dasharray="82 220"
+              stroke-dashoffset="-220" stroke-linecap="round" />
+            <text x="60" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">4.7x</text>
+            <text x="60" y="68" text-anchor="middle" font-size="7" fill="#64748b">ROI moyen</text>
+          </svg>
+          <div class="acc-legend">
+            <div class="acc-leg-item"><span style="background:#10b981"></span>Élevé &gt;5x (48%)</div>
+            <div class="acc-leg-item"><span style="background:#f59e0b"></span>Moyen 2–5x (25%)</div>
+            <div class="acc-leg-item"><span style="background:#ef4444"></span>Faible &lt;2x (27%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div *ngIf="activeTab==='audit'">
+    <div class="card">
+      <div class="card-title">💹 Analyse de Rentabilité — ROI Marketing</div>
+      <div class="card-subtitle">Évaluez le retour sur investissement de vos campagnes</div>
+
+      <div class="form-grid-2">
+        <div class="field">
+          <label>Revenu (€)</label>
+          <input type="number" [(ngModel)]="audit.revenue" placeholder="ex: 50000" />
+        </div>
+        <div class="field">
+          <label>Budget Marketing (€)</label>
+          <input type="number" [(ngModel)]="audit.marketing_spend" placeholder="ex: 10000" />
+        </div>
+      </div>
+
+      <div class="roi-preview" *ngIf="audit.revenue && audit.marketing_spend">
+        ROI estimé : <strong>{{ (audit.revenue / audit.marketing_spend).toFixed(2) }}x</strong>
+      </div>
+
+      <button class="btn-primary" (click)="predictAudit()" [disabled]="auditLoading" style="--accent:#10b981">
+        <span class="spinning" *ngIf="auditLoading">↻</span>
+        {{ auditLoading ? 'Analyse...' : '🔍 Analyser' }}
+      </button>
+
+      <div class="result-box" *ngIf="auditResult && !auditResult.error" style="--accent:#10b981">
+        <span class="badge" [class.badge-success]="getRoiClass()==='high'"
+          [class.badge-warning]="getRoiClass()==='medium'" [class.badge-danger]="getRoiClass()==='low'"
+          style="font-size:14px;padding:8px 20px;margin-bottom:16px;display:inline-flex">
+          {{ auditResult.result_seg }}
+        </span>
+        <div class="roi-big">
+          <span class="roi-num">{{ auditResult.result_roi }}</span>
+          <span class="roi-label">x ROI</span>
+        </div>
+        <div class="advice-box">💡 {{ auditResult.result_advice }}</div>
+      </div>
+      <div class="result-box result-error" *ngIf="auditResult?.error">❌ {{ auditResult.error }}</div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab==='forecast'">
+    <div class="card">
+      <div class="card-title">📈 Prévisions de Chiffre d'Affaires — 6 Mois</div>
+      <div class="card-subtitle">Simulez l'impact de votre budget marketing sur le CA</div>
+
+      <div class="form-grid-2">
+        <div class="field">
+          <label>Budget Simulation (€)</label>
+          <input type="number" [(ngModel)]="forecast.marketing_spend" placeholder="ex: 15000" />
+        </div>
+      </div>
+
+      <button class="btn-primary" (click)="predictForecast()" [disabled]="forecastLoading" style="--accent:#10b981">
+        <span class="spinning" *ngIf="forecastLoading">↻</span>
+        {{ forecastLoading ? 'Calcul...' : '📈 Prédire' }}
+      </button>
+
+      <div class="forecast-table" *ngIf="forecastResult?.predictions?.length > 0">
+        <table>
+          <thead>
+            <tr>
+              <th>Mois</th>
+              <th style="text-align:right">CA Estimé</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of forecastResult.predictions">
+              <td>{{ p.date }}</td>
+              <td class="ca-value">{{ p.valeur | number:'1.0-0' }} €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="result-box result-error" *ngIf="forecastResult?.error">❌ {{ forecastResult.error }}</div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab==='powerbi'">
+    <div class="powerbi-wrapper powerbi-fullwidth">
+      <div class="powerbi-header">
+        <div class="powerbi-header-left">
+          <span class="powerbi-badge">📊 Microsoft Power BI</span>
+          <span class="powerbi-subtitle">Dashboard Finance — Analyse interactive</span>
+        </div>
+        <a href="https://app.fabric.microsoft.com" target="_blank" class="powerbi-open-btn">🔗 Plein écran</a>
+      </div>
+      <iframe [src]="powerBIUrl" frameborder="0" allowFullScreen="true" class="powerbi-frame"></iframe>
+    </div>
+  </div>
+
+</app-layout>

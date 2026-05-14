@@ -1,0 +1,264 @@
+<app-layout
+  title="Centre de Supervision IA"
+  subtitle="Performance des algorithmes · Qualité des données · Alertes"
+  accentColor="#6366f1"
+  [navItems]="navItems"
+  [activeTab]="activeTab"
+  [apiStatus]="apiStatus"
+  [onTabChange]="setTab.bind(this)">
+
+  <!-- ════════════════ ACTIVITÉ ════════════════ -->
+  <div *ngIf="activeTab==='traffic'">
+
+    <div class="kpi-grid" style="margin-bottom:24px">
+      <div class="kpi-card" style="--kpi-color:#6366f1;--kpi-bg:#e0e7ff">
+        <div class="kpi-icon-wrap">📊</div>
+        <div class="kpi-value">{{ metrics.totalRequests | number }}</div>
+        <div class="kpi-label">Analyses Effectuées</div>
+        <svg class="spark" viewBox="0 0 100 32">
+          <path [attr.d]="getSparkline(trafficHistory)" stroke="#6366f1" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="kpi-card" style="--kpi-color:#3b82f6;--kpi-bg:#dbeafe">
+        <div class="kpi-icon-wrap">⚡</div>
+        <div class="kpi-value">{{ metrics.requestRate }}<span class="kpi-unit">/s</span></div>
+        <div class="kpi-label">Cadence d'Analyse</div>
+        <svg class="spark" viewBox="0 0 100 32">
+          <path [attr.d]="getSparkline(trafficHistory)" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="kpi-card" [class.danger]="metrics.errorRate > '10'" [class.warning]="metrics.errorRate > '0' && metrics.errorRate <= '10'">
+        <div class="kpi-icon-wrap">⚠️</div>
+        <div class="kpi-value">{{ metrics.errorRate }}<span class="kpi-unit">%</span></div>
+        <div class="kpi-label">Taux d'Indisponibilité</div>
+        <svg class="spark" viewBox="0 0 100 32">
+          <path [attr.d]="getSparkline(errorHistory)" stroke="#ef4444" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="kpi-card" [class.warning]="metrics.p95Latency > '500'" [class.danger]="metrics.p95Latency > '1000'">
+        <div class="kpi-icon-wrap">⏱️</div>
+        <div class="kpi-value">{{ metrics.p95Latency }}<span class="kpi-unit"> ms</span></div>
+        <div class="kpi-label">Temps de Réponse</div>
+        <svg class="spark" viewBox="0 0 100 32">
+          <path [attr.d]="getSparkline(latencyHistory)" stroke="#8b5cf6" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="kpi-card" style="--kpi-color:#10b981;--kpi-bg:#d1fae5">
+        <div class="kpi-icon-wrap">🔄</div>
+        <div class="kpi-value">{{ metrics.activeRequests }}</div>
+        <div class="kpi-label">Analyses en Cours</div>
+      </div>
+    </div>
+
+    <div class="mlops-card" style="margin-bottom:20px">
+      <div class="mlops-card-title">🎯 Résultats par Domaine Métier</div>
+      <div *ngIf="recentPredictions.length===0" class="empty-state">
+        <div class="empty-state-icon">⏳</div>
+        Lancez une analyse pour voir les résultats
+      </div>
+      <div class="pred-table" *ngIf="recentPredictions.length>0">
+        <div class="pred-row-header">
+          <span>Domaine</span><span>Résultat</span><span>Nombre</span><span>Répartition</span>
+        </div>
+        <div class="pred-row-item" *ngFor="let p of recentPredictions">
+          <span class="pred-model-tag" [style.background]="getRoleBg(getModelRole(p.model))" [style.color]="getRoleColor(getModelRole(p.model))">
+            {{ p.model }}
+          </span>
+          <span class="pred-label-text">{{ p.label }}</span>
+          <span class="pred-count-badge">{{ p.count | number }}</span>
+          <div class="pred-bar-bg">
+            <div class="pred-bar-fill" [style.width]="getBarWidth(p.count, getFirstPredCount())" style="background:#6366f1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ════════════════ ALGORITHMES ════════════════ -->
+  <div *ngIf="activeTab==='models'">
+
+    <div class="models-grid">
+      <div class="model-card" *ngFor="let key of getModelKeys()">
+        <div class="model-role-badge" [style.background]="getRoleBg(models[key].role)" [style.color]="getRoleColor(models[key].role)">
+          {{ models[key].role }}
+        </div>
+        <div class="model-name">{{ key }}</div>
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 120 70" width="120" height="70">
+            <path d="M 10 60 A 50 50 0 0 1 110 60" stroke="#e2e8f0" stroke-width="10" fill="none"/>
+            <path d="M 10 60 A 50 50 0 0 1 110 60"
+                  [attr.stroke]="getAccuracyColor(models[key].accuracy)"
+                  stroke-width="10" fill="none"
+                  [style.stroke-dasharray]="(models[key].accuracy * 157) + ' 157'"
+                  stroke-linecap="round"/>
+            <text x="60" y="46" text-anchor="middle" font-size="14" font-weight="800" [attr.fill]="getAccuracyColor(models[key].accuracy)">
+              {{ getAccuracyPct(models[key].accuracy) }}%
+            </text>
+            <text x="60" y="58" text-anchor="middle" font-size="8" fill="#94a3b8">
+              réf. {{ (models[key].baseline*100).toFixed(0) }}%
+            </text>
+          </svg>
+        </div>
+        <div class="model-badges">
+          <span class="badge" [class.badge-success]="models[key].label==='Excellent'||models[key].label==='Bon'" [class.badge-warning]="models[key].label==='Moyen'" [class.badge-danger]="models[key].label==='Faible'||models[key].label==='--'">
+            {{ models[key].label }}
+          </span>
+          <span class="badge" [class.badge-success]="models[key].drop<=2" [class.badge-warning]="models[key].drop>2&&models[key].drop<=5" [class.badge-danger]="models[key].drop>5">
+            ▼ {{ models[key].drop }}%
+          </span>
+        </div>
+        <div class="acc-bar-bg" style="margin-top:10px">
+          <div class="acc-bar" [style.width]="getAccuracyPct(models[key].accuracy)+'%'" [style.background]="getAccuracyColor(models[key].accuracy)"></div>
+        </div>
+        <div class="model-meta">
+          <span>Référence : {{ (models[key].baseline*100).toFixed(0) }}%</span>
+          <span [style.color]="models[key].drop>5?'#ef4444':'#10b981'">Écart : {{ models[key].drop }}%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mlops-card" style="margin-top:20px">
+      <div class="mlops-card-title">📏 Suivi de Performance — Tous les Algorithmes</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead>
+          <tr style="border-bottom:2px solid #f1f5f9">
+            <th style="padding:10px 8px;text-align:left;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase">Algorithme</th>
+            <th style="padding:10px 8px;text-align:left;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase">Domaine</th>
+            <th style="padding:10px 8px;text-align:right;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase">Performance</th>
+            <th style="padding:10px 8px;text-align:right;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase">Référence</th>
+            <th style="padding:10px 8px;text-align:right;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase">État</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let key of getModelKeys()" style="border-bottom:1px solid #f8fafc">
+            <td style="padding:10px 8px;font-weight:600;color:#0f172a;font-size:12px">{{ key }}</td>
+            <td style="padding:10px 8px">
+              <span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600" [style.background]="getRoleBg(models[key].role)" [style.color]="getRoleColor(models[key].role)">
+                {{ models[key].role }}
+              </span>
+            </td>
+            <td style="padding:10px 8px;text-align:right;font-weight:700;color:#0f172a">{{ getAccuracyPct(models[key].accuracy) }}%</td>
+            <td style="padding:10px 8px;text-align:right;color:#64748b">{{ (models[key].baseline*100).toFixed(0) }}%</td>
+            <td style="padding:10px 8px;text-align:right">
+              <span class="badge" [class.badge-success]="models[key].drop<=5" [class.badge-warning]="models[key].drop>5&&models[key].drop<=10" [class.badge-danger]="models[key].drop>10">
+                {{ models[key].drop<=5 ? '✅ Optimal' : models[key].drop<=10 ? '⚠️ En baisse' : '🚨 Dégradé' }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- ════════════════ QUALITÉ DES DONNÉES ════════════════ -->
+  <div *ngIf="activeTab==='drift'">
+
+    <div *ngIf="driftScores.length===0" class="empty-state" style="margin-top:20px">
+      <div class="empty-state-icon">🌊</div>
+      Aucune donnée disponible — lancez une analyse d'abord
+    </div>
+
+    <div class="drift-grid" *ngIf="driftScores.length>0">
+      <div class="drift-card" *ngFor="let d of driftScores">
+        <div class="drift-card-header">
+          <span class="drift-feature-name">{{ d.feature }}</span>
+          <span class="drift-status-pill" [class.pill-ok]="d.status==='ok'" [class.pill-warn]="d.status==='warning'" [class.pill-crit]="d.status==='critical'">
+            {{ d.status==='critical' ? '🚨 Dégradé' : d.status==='warning' ? '⚠️ À surveiller' : '✅ Fiable' }}
+          </span>
+        </div>
+        <div class="drift-score-big" [style.color]="getDriftColor(d.score)">
+          {{ (d.score*100).toFixed(1) }}<span style="font-size:18px">%</span>
+        </div>
+        <div class="drift-bar-bg" style="height:10px;margin-bottom:10px">
+          <div class="drift-bar" [style.width]="getBarWidth(d.score,1)" [style.background]="getDriftColor(d.score)"></div>
+        </div>
+        <div class="drift-thresholds">
+          <span class="thr-ok">0–40% Fiable</span>
+          <span class="thr-warn">40–70% À surveiller</span>
+          <span class="thr-crit">>70% Dégradé</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ════════════════ ALERTES ════════════════ -->
+  <div *ngIf="activeTab==='alerts'">
+
+    <div class="alert-summary">
+      <div class="alert-sum-card critical">
+        <div class="sum-num">{{ getAlertCount('critical') }}</div>
+        <div class="sum-lbl">🔴 Critiques</div>
+      </div>
+      <div class="alert-sum-card warning">
+        <div class="sum-num">{{ getAlertCount('warning') }}</div>
+        <div class="sum-lbl">🟡 Avertissements</div>
+      </div>
+      <div class="alert-sum-card ok">
+        <div class="sum-num">{{ alerts.length === 0 ? '✅' : alerts.length }}</div>
+        <div class="sum-lbl">Total</div>
+      </div>
+    </div>
+
+    <div *ngIf="alerts.length===0" class="empty-state ok-state" style="margin-top:20px">
+      ✅ Tous les systèmes fonctionnent normalement
+    </div>
+
+    <div class="alerts-list" *ngIf="alerts.length>0">
+      <div class="alert-item" *ngFor="let a of alerts" [class.critical]="a.severity==='critical'" [class.warning]="a.severity==='warning'">
+        <div class="alert-header">
+          <span style="font-size:16px">{{ a.severity==='critical' ? '🔴' : '🟡' }}</span>
+          <span class="alert-name">{{ a.name }}</span>
+          <span class="alert-time">{{ a.time }}</span>
+        </div>
+        <div class="alert-msg">{{ a.message }}</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ════════════════ OUTILS TECHNIQUES ════════════════ -->
+  <div *ngIf="activeTab==='tools'">
+    <div class="tools-grid">
+      <a href="http://localhost:9090" target="_blank" class="tool-card prometheus">
+        <div class="tool-icon">🔥</div>
+        <div class="tool-name">Prometheus</div>
+        <div class="tool-desc">Métriques système en temps réel</div>
+        <div class="tool-port">:9090</div>
+      </a>
+      <a href="http://localhost:3000" target="_blank" class="tool-card grafana">
+        <div class="tool-icon">📊</div>
+        <div class="tool-name">Grafana</div>
+        <div class="tool-desc">Tableaux de bord visuels</div>
+        <div class="tool-port">:3000</div>
+      </a>
+      <a href="http://localhost:9093" target="_blank" class="tool-card alertmanager">
+        <div class="tool-icon">🔔</div>
+        <div class="tool-name">Alertmanager</div>
+        <div class="tool-desc">Gestion des alertes</div>
+        <div class="tool-port">:9093</div>
+      </a>
+      <a href="http://localhost:5001" target="_blank" class="tool-card mlflow">
+        <div class="tool-icon">🧪</div>
+        <div class="tool-name">MLflow</div>
+        <div class="tool-desc">Suivi des expériences d'analyse</div>
+        <div class="tool-port">:5001</div>
+      </a>
+      <a href="/api/metrics" target="_blank" class="tool-card metrics">
+        <div class="tool-icon">📈</div>
+        <div class="tool-name">Indicateurs Bruts</div>
+        <div class="tool-desc">Données techniques de performance</div>
+        <div class="tool-port">:5000/metrics</div>
+      </a>
+      <a href="/api/health" target="_blank" class="tool-card health">
+        <div class="tool-icon">💚</div>
+        <div class="tool-name">État du Serveur</div>
+        <div class="tool-desc">Vérification de disponibilité</div>
+        <div class="tool-port">:5000/health</div>
+      </a>
+    </div>
+  </div>
+
+</app-layout>

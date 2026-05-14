@@ -1,0 +1,515 @@
+<div class="app-shell" [class.collapsed]="sidebarCollapsed">
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside class="sidebar" [style.--accent]="accentColor">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+<div class="logo">
+  <img src="/Logo.png" alt="EventZilla">
+</div>      <span class="logo-text">EventZilla</span>
+    </div>
+
+    <!-- User card -->
+    <div class="sidebar-user">
+      <div class="user-avatar" [style.background]="getRoleColor()">
+        {{ getRoleInitial() }}
+      </div>
+      <div class="user-info">
+        <div class="user-name">{{ user?.name }}</div>
+        <div class="user-role">{{ getRoleLabel() }}</div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="sidebar-nav">
+      <div class="nav-label">{{ 'nav.navigation' | t }}</div>
+      <button
+        *ngFor="let item of navItems"
+        class="nav-item"
+        [class.active]="activeTab === item.tab"
+        (click)="selectTab(item.tab)">
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span class="nav-text">{{ item.label }}</span>
+        <span class="nav-indicator" *ngIf="activeTab === item.tab"></span>
+      </button>
+    </nav>
+
+    <!-- Footer -->
+    <div class="sidebar-footer">
+      <div class="status-row">
+        <span class="status-dot"
+              [class.online]="apiStatus==='online'"
+              [class.offline]="apiStatus==='offline'"
+              [class.checking]="apiStatus==='checking'">
+        </span>
+        <span class="status-text">
+          {{ apiStatus === 'online'
+              ? ('nav.api_online' | t)
+              : apiStatus === 'offline'
+                ? ('nav.api_offline' | t)
+                : ('nav.api_checking' | t) }}
+        </span>
+      </div>
+      <button class="btn-logout" (click)="logout()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        {{ 'nav.logout' | t }}
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <div class="main-area">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-btn" (click)="toggleSidebar()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="page-title-block">
+          <h1 class="page-title">{{ title }}</h1>
+          <p class="page-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="topbar-time">{{ currentTime }}</div>
+
+        <!-- Dark / Light toggle -->
+        <button class="theme-toggle" (click)="toggleTheme()"
+                [title]="isDark ? ('theme.light' | t) : ('theme.dark' | t)">
+          <span class="theme-icon" *ngIf="!isDark">🌙</span>
+          <span class="theme-icon" *ngIf="isDark">☀️</span>
+        </button>
+
+        <!-- Notification bell -->
+        <div class="notif-wrapper">
+          <button class="notif-btn" (click)="toggleNotifPanel()" title="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-badge" *ngIf="(unread$ | async) as count">
+              <ng-container *ngIf="count > 0">{{ count > 9 ? '9+' : count }}</ng-container>
+            </span>
+          </button>
+
+          <!-- Notification panel -->
+          <div class="notif-panel" *ngIf="notifPanelOpen">
+            <div class="notif-panel-header">
+              <span class="notif-panel-title">🔔 Notifications</span>
+              <div class="notif-panel-actions">
+                <button class="notif-clear-btn" (click)="notifService.clearForCurrentUser()">
+                  Tout effacer
+                </button>
+              </div>
+            </div>
+
+            <ng-container *ngIf="notifs$ | async as notifs">
+              <div class="notif-empty" *ngIf="notifs.length === 0">
+                <div style="font-size:32px;margin-bottom:8px">🔕</div>
+                <div>Aucune notification</div>
+              </div>
+
+              <div class="notif-list" *ngIf="notifs.length > 0">
+                <div class="notif-item"
+                     *ngFor="let n of notifs"
+                     [class.unread]="!n.read"
+                     [class.notif-success]="n.type==='success'"
+                     [class.notif-warning]="n.type==='warning'"
+                     [class.notif-error]="n.type==='error'"
+                     [class.notif-info]="n.type==='info'"
+                     (click)="notifService.markRead(n.id)">
+                  <div class="notif-item-icon">{{ getNotifIcon(n.type) }}</div>
+                  <div class="notif-item-body">
+                    <div class="notif-item-title">{{ n.title }}</div>
+                    <div class="notif-item-msg">{{ n.message }}</div>
+                    <div class="notif-item-meta">
+                      <span class="notif-time">{{ n.time }}</span>
+                    </div>
+                  </div>
+                  <div class="notif-unread-dot" *ngIf="!n.read"></div>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <!-- Language selector -->
+        <div class="lang-selector">
+          <button class="lang-btn" (click)="toggleLangMenu()">
+            <span class="lang-flag">{{ getCurrentFlag() }}</span>
+            <span class="lang-code">{{ i18n.lang.toUpperCase() }}</span>
+            <span class="lang-arrow" [class.open]="langMenuOpen">▾</span>
+          </button>
+          <div class="lang-dropdown" *ngIf="langMenuOpen">
+            <button
+              *ngFor="let l of langs"
+              class="lang-option"
+              [class.active]="i18n.lang === l.code"
+              (click)="switchLang(l.code)">
+              <span class="lang-flag">{{ l.flag }}</span>
+              <span>{{ l.label }}</span>
+              <span class="lang-check" *ngIf="i18n.lang === l.code">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- User Chat button -->
+        <button class="uchat-fab-btn" (click)="toggleUserChat()"
+                [class.active]="userChatOpen" title="Chat équipe">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span class="notif-badge" *ngIf="userChat.totalUnread > 0">
+            {{ userChat.totalUnread > 9 ? '9+' : userChat.totalUnread }}
+          </span>
+        </button>
+
+        <div class="topbar-avatar" [style.background]="getRoleColor()">
+          {{ getRoleInitial() }}
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══ USER CHAT PANEL ═══ -->
+    <div class="uchat-panel" [class.open]="userChatOpen">
+      <div class="uchat-header">
+        <div class="uchat-header-left">
+          <div class="uchat-avatar">💬</div>
+          <div>
+            <div class="uchat-title">Chat Équipe</div>
+            <div class="uchat-status">
+              <span class="uchat-dot" [class.online]="(userChat.connected$ | async)"></span>
+              {{ (userChat.connected$ | async) ? 'Connecté' : 'Hors ligne' }}
+            </div>
+          </div>
+        </div>
+        <button class="chat-close" (click)="toggleUserChat()">✕</button>
+      </div>
+
+      <div class="uchat-layout">
+        <!-- Sidebar conversations -->
+        <div class="uchat-sidebar">
+          <!-- Général -->
+          <div class="uchat-conv"
+               [class.active]="activeChatWith==='all'"
+               (click)="selectConversation('all')">
+            <div class="uchat-conv-avatar" style="background:#6366f1">G</div>
+            <div class="uchat-conv-info">
+              <div class="uchat-conv-name">Général</div>
+              <div class="uchat-conv-last">Tous les membres</div>
+            </div>
+            <span class="uchat-unread" *ngIf="userChat.unreadCount('all') > 0">
+              {{ userChat.unreadCount('all') }}
+            </span>
+          </div>
+
+          <!-- Tous les responsables (connectés ou non) -->
+          <div class="uchat-section-label">Équipe</div>
+          <ng-container *ngIf="(userChat.onlineUsers$ | async) as online">
+            <div class="uchat-conv"
+                 *ngFor="let member of allMembers"
+                 [class.active]="activeChatWith === member.role"
+                 [class.hidden-self]="member.role === userChat.getCurrentRole()"
+                 (click)="selectConversation(member.role)">
+              <div class="uchat-conv-avatar-wrap">
+                <div class="uchat-conv-avatar" [style.background]="userChat.getRoleColor(member.role)">
+                  {{ userChat.getRoleInitial(member.role) }}
+                </div>
+                <span class="uchat-online-dot"
+                      [class.is-online]="isOnline(online, member.role)">
+                </span>
+              </div>
+              <div class="uchat-conv-info">
+                <div class="uchat-conv-name">{{ member.name }}</div>
+                <div class="uchat-conv-last" [style.color]="isOnline(online, member.role) ? '#10b981' : '#94a3b8'">
+                  {{ isOnline(online, member.role) ? 'En ligne' : 'Hors ligne' }}
+                </div>
+              </div>
+              <span class="uchat-unread" *ngIf="userChat.unreadCount(member.role) > 0">
+                {{ userChat.unreadCount(member.role) }}
+              </span>
+            </div>
+          </ng-container>
+        </div>
+
+        <!-- Zone messages -->
+        <div class="uchat-main">
+          <div class="uchat-conv-header">
+            <div class="uchat-conv-avatar-sm"
+                 [style.background]="activeChatWith==='all' ? '#6366f1' : userChat.getRoleColor(activeChatWith)">
+              {{ activeChatWith === 'all' ? 'G' : userChat.getRoleInitial(activeChatWith) }}
+            </div>
+            <span class="uchat-conv-title">{{ getConversationLabel(activeChatWith) }}</span>
+            <!-- Bouton appel (seulement en conversation privée) -->
+            <button class="call-start-btn"
+                    *ngIf="activeChatWith !== 'all'"
+                    (click)="callService.startCall(activeChatWith, userChat.getRoleLabel(activeChatWith))"
+                    [disabled]="(callService.state$ | async) !== 'idle'"
+                    title="Appeler">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="uchat-body" #userChatBody>
+            <div *ngIf="userChat.getConversation(activeChatWith).length === 0" class="uchat-no-msg">
+              <div style="font-size:28px;margin-bottom:6px">💬</div>
+              Aucun message — commencez la conversation !
+            </div>
+            <div class="uchat-msg"
+                 *ngFor="let m of userChat.getConversation(activeChatWith)"
+                 [class.mine]="m.from === userChat.getCurrentRole()"
+                 [class.theirs]="m.from !== userChat.getCurrentRole()">
+              <div class="uchat-msg-meta" *ngIf="m.from !== userChat.getCurrentRole()">
+                <span class="uchat-msg-author" [style.color]="userChat.getRoleColor(m.from)">
+                  {{ m.fromName }}
+                </span>
+              </div>
+              <!-- Message texte -->
+              <div class="uchat-bubble" *ngIf="!m.type || m.type==='text'">{{ m.text }}</div>
+              <!-- Message appel -->
+              <div class="uchat-bubble call-bubble"
+                   *ngIf="m.type==='call'"
+                   [class.call-missed]="m.callDuration==='manqué'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.8">
+                  <path *ngIf="m.callDuration!=='manqué'" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                  <path *ngIf="m.callDuration==='manqué'" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2zM1 1l22 22" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                {{ m.callDuration === 'manqué' ? 'Appel manqué' : 'Appel vocal · ' + m.callDuration }}
+              </div>
+              <!-- Message audio -->
+              <div class="uchat-bubble audio-bubble" *ngIf="m.type==='audio'">
+                <div class="audio-player" *ngIf="m.audioUrl">
+                  <button class="audio-play-btn" (click)="playAudio($event, m.audioUrl!)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                  </button>
+                  <div class="audio-wave-static">
+                    <span *ngFor="let h of [4,7,10,6,9,5,8,11,7,4,6,9,5,8,10,6]"
+                          [style.height]="h+'px'"></span>
+                  </div>
+                  <span class="audio-dur">{{ m.audioDuration }}s</span>
+                </div>
+                <!-- Placeholder pour les messages reçus (pas de blob local) -->
+                <div class="audio-placeholder" *ngIf="!m.audioUrl">
+                  🎙️ {{ m.text }}
+                </div>
+              </div>
+              <div class="uchat-msg-time">{{ m.time }}</div>
+            </div>
+          </div>
+
+          <div class="uchat-footer">
+            <!-- Barre d'enregistrement vocal -->
+            <ng-container *ngIf="isVoiceRecording">
+              <button class="voice-cancel" (click)="cancelVoiceRecording()" title="Annuler">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+              <div class="voice-bar">
+                <div class="voice-stop-btn" (click)="stopVoiceRecording(true)">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  </svg>
+                </div>
+                <div class="voice-wave">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="voice-timer">{{ formatVoiceTimer(voiceTimer) }}</div>
+              </div>
+              <button class="chat-send" (click)="stopVoiceRecording(true)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </ng-container>
+
+            <!-- Footer normal -->
+            <ng-container *ngIf="!isVoiceRecording">
+              <!-- Mic button -->
+              <button class="mic-btn"
+                      [class.recording]="isRecording"
+                      (click)="startVoiceRecording()"
+                      title="Message vocal"
+                      [disabled]="!(userChat.connected$ | async)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="23"/>
+                  <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
+              </button>
+              <input class="chat-input" type="text" [(ngModel)]="userChatInput"
+                     [placeholder]="'Message ' + getConversationLabel(activeChatWith) + '...'"
+                     (keydown)="onUserChatKey($event)"
+                     [disabled]="!(userChat.connected$ | async)" />
+              <button class="chat-send" (click)="sendUserMessage()"
+                      [disabled]="!userChatInput.trim() || !(userChat.connected$ | async)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CHATBOT PANEL ═══ -->
+    <div class="chat-panel" [class.open]="chatOpen">
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <div class="chat-avatar">🤖</div>
+          <div>
+            <div class="chat-title">Assistant EventZilla</div>
+            <div class="chat-status">IA · Toujours disponible</div>
+          </div>
+        </div>
+        <button class="chat-close" (click)="toggleChat()">✕</button>
+      </div>
+
+      <div class="chat-body" #chatBody>
+        <div class="chat-msg" *ngFor="let m of chatMessages"
+             [class.user]="m.role==='user'"
+             [class.bot]="m.role==='bot'">
+          <div class="chat-bubble" [innerHTML]="renderText(m.text)"></div>
+          <div class="chat-time">{{ m.time }}</div>
+        </div>
+        <div class="chat-typing" *ngIf="chatTyping">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="chat-footer">
+        <button class="mic-btn"
+                [class.recording]="isRecordingBot"
+                (click)="toggleVoiceBot()"
+                [title]="isRecordingBot ? 'Arrêter' : 'Message vocal'">
+          <svg *ngIf="!isRecordingBot" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+          <span *ngIf="isRecordingBot" class="mic-pulse">●</span>
+        </button>
+        <input class="chat-input" type="text" [(ngModel)]="chatInput"
+               [placeholder]="isRecordingBot ? '🎙️ Dictez votre question...' : 'Posez votre question...'"
+               (keydown)="onChatKey($event)" />
+        <button class="chat-send" (click)="sendMessage()" [disabled]="!chatInput.trim()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chatbot FAB button -->
+    <button class="chat-fab" (click)="toggleChat()" [title]="chatOpen ? 'Fermer' : 'Assistant IA'"
+            [class.active]="chatOpen">
+      <span *ngIf="!chatOpen">🤖</span>
+      <span *ngIf="chatOpen">✕</span>
+    </button>
+
+    <!-- Content slot -->
+    <main class="page-content">
+      <ng-content></ng-content>
+    </main>
+
+    <!-- ═══ CALL OVERLAYS ═══ -->
+    <ng-container *ngIf="callService.state$ | async as callState">
+
+      <!-- Appel sortant (calling) -->
+      <div class="call-overlay calling" *ngIf="callState === 'calling'">
+        <div class="call-card">
+          <div class="call-avatar-ring">
+            <div class="call-avatar" [style.background]="userChat.getRoleColor((callService.callInfo$ | async)?.to || '')">
+              {{ userChat.getRoleInitial((callService.callInfo$ | async)?.to || '') }}
+            </div>
+          </div>
+          <div class="call-name">{{ userChat.getRoleLabel((callService.callInfo$ | async)?.to || '') }}</div>
+          <div class="call-status">Appel en cours...</div>
+          <div class="call-actions">
+            <button class="call-btn hangup" (click)="callService.endCall()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.71 16.67C20.66 13.78 16.54 12 12 12 7.46 12 3.34 13.78.29 16.67c-.18.18-.29.43-.29.71 0 .28.11.53.29.71l2.48 2.48c.18.18.43.29.71.29.27 0 .52-.11.7-.28.79-.74 1.69-1.36 2.66-1.85.33-.16.56-.5.56-.9v-3.1c1.45-.48 3-.73 4.6-.73 1.6 0 3.15.25 4.6.72v3.1c0 .4.23.74.56.9.98.49 1.87 1.12 2.66 1.85.18.18.43.28.7.28.28 0 .53-.11.71-.29l2.48-2.48c.18-.18.29-.43.29-.71 0-.28-.11-.53-.29-.71z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Appel entrant (receiving) -->
+      <div class="call-overlay receiving" *ngIf="callState === 'receiving'">
+        <div class="call-card">
+          <div class="call-avatar-ring incoming">
+            <div class="call-avatar" [style.background]="userChat.getRoleColor((callService.callInfo$ | async)?.from || '')">
+              {{ userChat.getRoleInitial((callService.callInfo$ | async)?.from || '') }}
+            </div>
+          </div>
+          <div class="call-name">{{ (callService.callInfo$ | async)?.fromName }}</div>
+          <div class="call-status">Appel entrant...</div>
+          <div class="call-actions">
+            <button class="call-btn accept" (click)="callService.acceptCall()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+            </button>
+            <button class="call-btn hangup" (click)="callService.rejectCall()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.71 16.67C20.66 13.78 16.54 12 12 12 7.46 12 3.34 13.78.29 16.67c-.18.18-.29.43-.29.71 0 .28.11.53.29.71l2.48 2.48c.18.18.43.29.71.29.27 0 .52-.11.7-.28.79-.74 1.69-1.36 2.66-1.85.33-.16.56-.5.56-.9v-3.1c1.45-.48 3-.73 4.6-.73 1.6 0 3.15.25 4.6.72v3.1c0 .4.23.74.56.9.98.49 1.87 1.12 2.66 1.85.18.18.43.28.7.28.28 0 .53-.11.71-.29l2.48-2.48c.18-.18.29-.43.29-.71 0-.28-.11-.53-.29-.71z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- En appel (in-call) -->
+      <div class="call-overlay in-call" *ngIf="callState === 'in-call'">
+        <div class="call-card">
+          <div class="call-avatar" style="width:56px;height:56px;font-size:22px"
+               [style.background]="userChat.getRoleColor(getRemoteRole())">
+            {{ userChat.getRoleInitial(getRemoteRole()) }}
+          </div>
+          <div class="call-name">{{ userChat.getRoleLabel(getRemoteRole()) }}</div>
+          <div class="call-timer">{{ callService.formatDuration((callService.callDuration$ | async) || 0) }}</div>
+          <div class="call-actions">
+            <button class="call-btn mute" [class.muted]="callService.isMuted" (click)="callService.toggleMute()" title="Muet">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+                <line *ngIf="callService.isMuted" x1="1" y1="1" x2="23" y2="23" stroke="#ef4444" stroke-width="2.5"/>
+              </svg>
+            </button>
+            <button class="call-btn hangup" (click)="callService.endCall()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.71 16.67C20.66 13.78 16.54 12 12 12 7.46 12 3.34 13.78.29 16.67c-.18.18-.29.43-.29.71 0 .28.11.53.29.71l2.48 2.48c.18.18.43.29.71.29.27 0 .52-.11.7-.28.79-.74 1.69-1.36 2.66-1.85.33-.16.56-.5.56-.9v-3.1c1.45-.48 3-.73 4.6-.73 1.6 0 3.15.25 4.6.72v3.1c0 .4.23.74.56.9.98.49 1.87 1.12 2.66 1.85.18.18.43.28.7.28.28 0 .53-.11.71-.29l2.48-2.48c.18-.18.29-.43.29-.71 0-.28-.11-.53-.29-.71z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </ng-container>
+
+  </div>
+</div>

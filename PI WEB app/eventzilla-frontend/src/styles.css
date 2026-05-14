@@ -1,0 +1,251 @@
+/* ═══════════════════════════════════════════════════════
+   EVENTZILLA — Global Design System
+   ═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ── Light mode variables (default) ── */
+:root {
+  --primary:        #6366f1;
+  --primary-dark:   #4f46e5;
+  --primary-light:  #e0e7ff;
+  --secondary:      #8b5cf6;
+  --success:        #10b981;
+  --warning:        #f59e0b;
+  --danger:         #ef4444;
+  --info:           #3b82f6;
+
+  /* Surfaces */
+  --bg:             #f1f5f9;
+  --surface:        #ffffff;
+  --surface-2:      #f8fafc;
+  --surface-3:      #f1f5f9;
+
+  /* Borders */
+  --border:         #e2e8f0;
+  --border-light:   #f1f5f9;
+
+  /* Text */
+  --text-1:         #0f172a;
+  --text-2:         #475569;
+  --text-3:         #94a3b8;
+
+  /* Inputs */
+  --input-bg:       #fafafa;
+  --input-border:   #e2e8f0;
+  --input-text:     #0f172a;
+
+  /* Misc */
+  --sidebar-w:      260px;
+  --topbar-h:       64px;
+  --radius:         12px;
+  --shadow-sm:      0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-md:      0 4px 20px rgba(0,0,0,0.1);
+  --transition:     all 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Dark mode variables ── */
+[data-theme="dark"] {
+  --bg:             #0f172a;
+  --surface:        #1e293b;
+  --surface-2:      #1e293b;
+  --surface-3:      #0f172a;
+
+  --border:         #334155;
+  --border-light:   #1e293b;
+
+  --text-1:         #f1f5f9;
+  --text-2:         #94a3b8;
+  --text-3:         #64748b;
+
+  --input-bg:       #0f172a;
+  --input-border:   #334155;
+  --input-text:     #f1f5f9;
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #334155; }
+
+/* ════════════════════════════════════════════════
+   GLOBAL DARK MODE OVERRIDES
+   (must be here — Angular scopes component CSS)
+   ════════════════════════════════════════════════ */
+
+/* ── App shell ── */
+[data-theme="dark"] .app-shell  { background: var(--bg); }
+[data-theme="dark"] .main-area  { background: var(--bg); }
+[data-theme="dark"] .page-content { background: var(--bg); }
+
+/* ── Sidebar ── */
+[data-theme="dark"] .sidebar {
+  background: #020617;
+  border-right: 1px solid #1e293b;
+}
+[data-theme="dark"] .sidebar-user {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.06);
+}
+[data-theme="dark"] .nav-item:hover { background: rgba(255,255,255,0.06); }
+
+/* ── Topbar ── */
+[data-theme="dark"] .topbar {
+  background: #1e293b;
+  border-bottom-color: #334155;
+}
+[data-theme="dark"] .page-title   { color: #f1f5f9; }
+[data-theme="dark"] .page-subtitle { color: #64748b; }
+[data-theme="dark"] .toggle-btn {
+  background: #0f172a;
+  border-color: #334155;
+  color: #94a3b8;
+}
+[data-theme="dark"] .toggle-btn:hover { background: #1e293b; color: #f1f5f9; }
+[data-theme="dark"] .topbar-time {
+  background: #0f172a;
+  border-color: #334155;
+  color: #94a3b8;
+}
+[data-theme="dark"] .theme-toggle {
+  background: #0f172a;
+  border-color: #334155;
+}
+[data-theme="dark"] .theme-toggle:hover { background: #1e293b; border-color: #475569; }
+
+/* ── Cards ── */
+[data-theme="dark"] .card,
+[data-theme="dark"] .kpi-card,
+[data-theme="dark"] .mlops-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] .card-title,
+[data-theme="dark"] .kpi-value,
+[data-theme="dark"] .mlops-card-title { color: var(--text-1) !important; }
+[data-theme="dark"] .card-subtitle,
+[data-theme="dark"] .kpi-label        { color: var(--text-3) !important; }
+[data-theme="dark"] .mlops-card-title { border-bottom-color: var(--border) !important; }
+
+/* ── Forms ── */
+[data-theme="dark"] .field label { color: var(--text-2) !important; }
+[data-theme="dark"] .field input,
+[data-theme="dark"] .field select {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--input-text) !important;
+}
+[data-theme="dark"] .field input::placeholder { color: #475569; }
+
+/* ── Result box ── */
+[data-theme="dark"] .result-box {
+  background: var(--surface-3) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] .result-box span,
+[data-theme="dark"] .result-box div { color: var(--text-2); }
+
+/* ── Model blocks ── */
+[data-theme="dark"] .model-block {
+  background: var(--surface-3) !important;
+  border-color: var(--border-light) !important;
+}
+[data-theme="dark"] .model-block-name { color: var(--text-3) !important; }
+[data-theme="dark"] .model-meta       { color: var(--text-3) !important; }
+
+/* ── Progress bars ── */
+[data-theme="dark"] .acc-bar-bg,
+[data-theme="dark"] .drift-bar-bg,
+[data-theme="dark"] .pred-bar-bg,
+[data-theme="dark"] .score-bar-bg,
+[data-theme="dark"] .prob-bar-bg { background: #334155 !important; }
+
+/* ── Drift ── */
+[data-theme="dark"] .drift-name { color: var(--text-2) !important; }
+
+/* ── Predictions ── */
+[data-theme="dark"] .pred-label  { color: var(--text-2) !important; }
+[data-theme="dark"] .pred-count  { background: var(--surface-3) !important; color: var(--text-1) !important; }
+
+/* ── Alerts ── */
+[data-theme="dark"] .alert-item.critical { background: rgba(239,68,68,0.12) !important; }
+[data-theme="dark"] .alert-item.warning  { background: rgba(245,158,11,0.12) !important; }
+[data-theme="dark"] .alert-name { color: var(--text-1) !important; }
+[data-theme="dark"] .alert-msg  { color: var(--text-3) !important; }
+
+/* ── Empty state ── */
+[data-theme="dark"] .empty-state { color: var(--text-3) !important; }
+
+/* ── Buttons ── */
+[data-theme="dark"] .btn-secondary {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text-2) !important;
+}
+[data-theme="dark"] .btn-secondary:hover { background: var(--surface-3) !important; }
+[data-theme="dark"] .btn-refresh {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text-2) !important;
+}
+[data-theme="dark"] .btn-refresh:hover { background: var(--surface-3) !important; }
+
+/* ── Tables ── */
+[data-theme="dark"] table th { color: var(--text-3) !important; }
+[data-theme="dark"] table td { color: var(--text-2) !important; border-color: var(--border-light) !important; }
+
+/* ── Power BI ── */
+[data-theme="dark"] .powerbi-wrapper {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+/* ── ROI / advice boxes ── */
+[data-theme="dark"] .advice-box,
+[data-theme="dark"] .roi-preview {
+  background: rgba(16,185,129,0.08) !important;
+  border-color: rgba(16,185,129,0.2) !important;
+  color: #6ee7b7 !important;
+}
+
+/* ── Forecast table ── */
+[data-theme="dark"] .forecast-table {
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] .forecast-table th {
+  background: var(--surface-3) !important;
+  color: var(--text-3) !important;
+}
+[data-theme="dark"] .forecast-table td {
+  border-color: var(--border-light) !important;
+  color: var(--text-2) !important;
+}
+
+/* ── Inline styles override (text colors in templates) ── */
+[data-theme="dark"] [style*="color: #0f172a"],
+[data-theme="dark"] [style*="color:#0f172a"] { color: #f1f5f9 !important; }
+[data-theme="dark"] [style*="color: #374151"],
+[data-theme="dark"] [style*="color:#374151"] { color: #94a3b8 !important; }
+[data-theme="dark"] [style*="color: #64748b"],
+[data-theme="dark"] [style*="color:#64748b"] { color: #64748b !important; }
+[data-theme="dark"] [style*="background: #f8fafc"],
+[data-theme="dark"] [style*="background:#f8fafc"],
+[data-theme="dark"] [style*="background: #fdf2f8"],
+[data-theme="dark"] [style*="background:#fdf2f8"] {
+  background: rgba(255,255,255,0.04) !important;
+}

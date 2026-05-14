@@ -1,0 +1,85 @@
+<div class="login-page">
+
+  <canvas class="star-canvas" #starCanvas></canvas>
+  <div class="orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="login-left">
+    <div class="brand-center">
+      <div class="brand-logo-wrap">
+        <img src="/Logo.png" alt="EventZilla" class="brand-logo-img" />
+      </div>
+      <p class="brand-tagline">Every great event<br>starts with the right decision.</p>
+      <span class="brand-name">EventZilla</span>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-card">
+
+      <div class="login-lang">
+        <button class="login-lang-btn" *ngFor="let l of loginLangs" [class.active]="i18n.lang === l.code"
+          (click)="i18n.setLang(l.code)">
+          {{ l.flag }}
+        </button>
+      </div>
+
+      <div class="card-header">
+        <h2>{{ 'login.welcome' | t }}</h2>
+        <p>{{ 'login.subtitle' | t }}</p>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          {{ 'login.email' | t }}
+        </label>
+        <input type="email" [(ngModel)]="email" [placeholder]="'login.email' | t" [class.error]="error"
+          (focus)="error=''" />
+      </div>
+
+      <div class="form-group">
+        <label>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          {{ 'login.password' | t }}
+        </label>
+        <input type="password" [(ngModel)]="password" placeholder="••••••••••" [class.error]="error"
+          (keyup.enter)="onLogin()" (focus)="error=''" />
+      </div>
+
+      <div class="error-banner" *ngIf="error">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        {{ error }}
+      </div>
+
+      <button class="btn-login" (click)="onLogin()" [disabled]="loading" [class.loading]="loading">
+        <span class="btn-text" *ngIf="!loading">
+          {{ 'login.btn' | t }}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </span>
+        <span class="btn-spinner" *ngIf="loading">
+          <span class="spinner"></span>
+          {{ 'login.connecting' | t }}
+        </span>
+      </button>
+
+    </div>
+  </div>
+
+</div>
