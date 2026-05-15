@@ -44260,3 +44260,40 @@ AttributeError: 'LogisticRegression' object has no attribute 'multi_class'
 2026-05-14 08:37:13,837 [INFO] [SOCKET] user_leave  role=finance
 2026-05-14 08:37:28,679 [INFO] [SOCKET] connect  sid=uWUYChVub2ZTPetvAAAD  role=produit  name=Responsable Produit
 2026-05-14 08:37:28,705 [INFO] [SOCKET] user_join  role=produit  name=Responsable Produit  sid=uWUYChVub2ZTPetvAAAD
+2026-05-15 11:59:53,313 [INFO]   OK loaded: Qualite - Classification
+2026-05-15 11:59:53,569 [INFO]   OK loaded: Qualite - Regression
+2026-05-15 11:59:53,776 [INFO]   OK loaded: Qualite - Clustering
+2026-05-15 11:59:53,783 [INFO]   OK loaded: Qualite - Scaler Reg
+2026-05-15 11:59:53,788 [INFO]   OK loaded: Qualite - Scaler Clust
+2026-05-15 11:59:53,797 [INFO]   OK loaded: Finance - KMeans
+2026-05-15 11:59:53,803 [INFO]   OK loaded: Finance - Scaler
+2026-05-15 11:59:53,930 [INFO]   OK loaded: Produit - HistGBM
+2026-05-15 11:59:53,977 [INFO]   OK loaded: Produit - XGBoost
+2026-05-15 11:59:53,988 [INFO]   OK loaded: Produit - Reg Scaler
+2026-05-15 11:59:54,003 [INFO]   OK loaded: Produit - Best CLF (MLops)
+2026-05-15 11:59:54,010 [INFO]   OK loaded: Produit - CLF Scaler (MLops)
+2026-05-15 11:59:54,056 [INFO]   OK loaded: Produit - CLF Encoding (MLops)
+2026-05-15 11:59:54,083 [INFO]   OK loaded: Produit - Best REG (MLops)
+2026-05-15 11:59:54,111 [INFO]   OK loaded: Produit - KMeans (MLops)
+2026-05-15 11:59:54,137 [INFO]   OK loaded: Produit - GMM (MLops)
+2026-05-15 11:59:54,366 [INFO]   OK loaded: Produit - IsolationForest (MLops)
+2026-05-15 11:59:54,373 [INFO]   OK loaded: Produit - CL Scaler (MLops)
+2026-05-15 11:59:54,382 [INFO]   OK loaded: Produit - CL5 bundle
+2026-05-15 11:59:54,395 [INFO]   OK loaded: Marketing - Classification CAC
+2026-05-15 11:59:54,402 [INFO]   OK loaded: Marketing - Scaler CLF
+2026-05-15 11:59:54,830 [INFO]   OK loaded: Marketing - Regression Conversion
+2026-05-15 11:59:54,840 [INFO]   OK loaded: Marketing - Scaler REG
+2026-05-15 11:59:54,847 [INFO]   OK loaded: Marketing - KMeans Canaux
+2026-05-15 11:59:54,856 [INFO]   OK loaded: Marketing - Scaler CLUST
+2026-05-15 11:59:54,886 [INFO] ============================================================
+2026-05-15 11:59:54,886 [INFO] EventZilla ML API v4.0 — Monitoring + Socket.IO Enabled
+2026-05-15 11:59:54,887 [INFO] Metrics:   http://localhost:5000/metrics
+2026-05-15 11:59:54,888 [INFO] Health:    http://localhost:5000/health
+2026-05-15 11:59:54,889 [INFO] Socket.IO: http://localhost:5000/socket.io
+2026-05-15 11:59:54,889 [INFO] Qualite:   /predict/classification, /predict/regression, /predict/clustering
+2026-05-15 11:59:54,890 [INFO] Finance:   /audit, /forecast
+2026-05-15 11:59:54,891 [INFO] Produit:   /produit/classification, /produit/regression, /produit/clustering, /produit/anomaly
+2026-05-15 11:59:54,891 [INFO] Marketing: /marketing/classification, /marketing/regression, /marketing/clustering, /marketing/forecast
+2026-05-15 11:59:54,892 [INFO] ============================================================
+2026-05-15 12:01:15,579 [INFO] [SOCKET] connect  sid=iBdbjX32ARaKcS8CAAAB  role=produit  name=Responsable Produit
+2026-05-15 12:01:15,727 [INFO] [SOCKET] user_join  role=produit  name=Responsable Produit  sid=iBdbjX32ARaKcS8CAAAB

@@ -550,7 +550,7 @@ def home():
 @app.route("/predict/classification", methods=["POST"])
 def predict_classification():
     try:
-        data = request.get_json()
+        data = request.get_json() or {}
         records = data if isinstance(data, list) else [data]
         results = []
         for record in records:
@@ -582,7 +582,7 @@ def predict_classification():
 @app.route("/predict/regression", methods=["POST"])
 def predict_regression():
     try:
-        data = request.get_json()
+        data = request.get_json() or {}
         records = data if isinstance(data, list) else [data]
         results = []
         for record in records:
@@ -613,7 +613,7 @@ def predict_regression():
 @app.route("/predict/clustering", methods=["POST"])
 def predict_clustering():
     try:
-        data = request.get_json()
+        data = request.get_json() or {}
         records = data if isinstance(data, list) else [data]
         cluster_labels = {
             0:"Segment A - Excellents",1:"Segment B - Bons",2:"Segment C - Moyens",
@@ -639,7 +639,7 @@ def predict_clustering():
 @app.route("/predict/all", methods=["POST"])
 def predict_all():
     try:
-        data = request.get_json()
+        data = request.get_json() or {}
         records = data if isinstance(data, list) else [data]
         results = []
         for record in records:
@@ -668,7 +668,7 @@ def predict_all():
 @app.route("/audit", methods=["POST"])
 def audit():
     try:
-        data = request.get_json()
+        data = request.get_json() or {}
         rev = float(data.get('revenue', 0))
         mkt = float(data.get('marketing_spend', 1))
         roi = (rev / mkt) if mkt > 0 else 0
@@ -692,7 +692,7 @@ def audit():
 @app.route("/forecast", methods=["POST"])
 def forecast():
     try:
-        data = request.get_json()
+        data = request.get_json() or {}
         mkt = float(data.get('marketing_spend', 10000))
         from datetime import timedelta
         base_revenue = mkt * 4.5
@@ -865,7 +865,7 @@ def produit_classification():
     except Exception as e:
         ERROR_COUNT.labels(endpoint="produit_classification", error_type=type(e).__name__).inc()
         logger.error(f"[ERROR] /produit/classification: {e}\n{traceback.format_exc()}")
-        return jsonify({"error": str(e), "traceback": traceback.format_exc(), "status": "error"}), 500
+        return jsonify({"error": str(e), "status": "error"}), 500
 
 
 @app.route("/produit/regression", methods=["POST"])
@@ -934,7 +934,7 @@ def produit_clustering():
         7: "Segment en Croissance (Expansion rapide)",
     }
     try:
-        data = request.get_json()
+        data = request.get_json() or {}
         result = {}
         if kmeans_p is not None and cl_scaler_produit is not None:
             feat_vec = build_mlops_feature_vec(data)
@@ -984,7 +984,7 @@ def produit_anomaly():
     if isofor_p is None:
         return jsonify({"error": "IsolationForest model non charge"}), 503
     try:
-        data = request.get_json()
+        data = request.get_json() or {}
         feat_vec = build_mlops_feature_vec(data)
         X = np.array(feat_vec, dtype=float).reshape(1, -1)
         if cl_scaler_produit is not None:
@@ -1050,7 +1050,7 @@ def marketing_classification():
     if clf_mkt is None:
         return jsonify({"error": "Modele Marketing Classification non charge — clf_mkt.pkl introuvable"}), 503
     try:
-        data = request.get_json()
+        data = request.get_json() or {}
         records = data if isinstance(data, list) else [data]
         results = []
         for record in records:
@@ -1073,7 +1073,7 @@ def marketing_regression():
     if reg_mkt is None:
         return jsonify({"error": "Modele Marketing Regression non charge — reg_mkt.pkl introuvable"}), 503
     try:
-        data = request.get_json()
+        data = request.get_json() or {}
         records = data if isinstance(data, list) else [data]
         results = []
         for record in records:
@@ -1101,7 +1101,7 @@ def marketing_clustering():
         4: "Canal Critique — CAC tres eleve, a optimiser",
     }
     try:
-        data = request.get_json()
+        data = request.get_json() or {}
         records = data if isinstance(data, list) else [data]
         results = []
         for record in records:
